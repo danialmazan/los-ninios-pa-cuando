@@ -1,0 +1,127 @@
+# Decisions
+
+Agreed in the design interview of 8 December 2026. Terms in **bold** are defined in [GLOSSARY.md](../GLOSSARY.md). Research behind them is in [docs/research/](research/).
+
+## Framing
+
+- The central question is whether women are having children **Later**, **Fewer** or **None**, and which women. Every section says which of the three it explains.
+- The three add up: the change in **Children per woman** = **Later** + the change in **Completed cohort fertility**, which splits into **None** and **Fewer**. The split is a **Component**. **Later** is shown as a range.
+- The site opens with the familiar period figure and answers with cohorts. Moving from one to the other is part of the story.
+- Women are the main focus. Men appear as a secondary view where the data allow: fathers' age, men's childlessness, men's desired number of children. These views move to v2 (outline sign-off, 9 December 2026).
+- The story is national, with a light regional layer by autonomous community: **Children per woman**, mean age at birth, share of **Births** to women **Born abroad**. It is descriptive only, with no province level and no regional analysis of **Correlates**.
+- International figures are context only, with a fixed set of peers: Italy, Portugal, Greece, France, Germany, Sweden, Japan, South Korea and the EU average. They cover the trend, childlessness by **Cohort**, mean age at first birth, and desired vs actual children.
+
+## Evidence
+
+- Every explanatory claim carries a visible tier: **Component**, **Correlate** or **Cause**. "Driver" is used only for a **Cause**.
+- The project has one causal result of its own, the cheque-bebé. We estimate only the births side: conceptions by month around July 2007 and around the 2010 cancellation, adjusted for seasonality. Effects on abortions are cited from González (2013) and González & Trommlerová (2023). The COVID dip gets a descriptive note.
+- **Scenarios** only hold something constant: an age pattern, a population mix, a **Cohort**'s family sizes, or Spain-born women only. The cheque-bebé is the only addition. No slider implies a cause (for example rents). The final list is chosen after the analysis.
+- Every **Modelled** figure looks visibly different from **Observed** ones (dashed or hatched, and labelled) and traces to its source.
+- Survey estimates show weighted, design-based intervals, and small cells show "too few cases". Register rates are shown without intervals. Rare countries of birth are grouped. The thresholds are set in the methodology.
+- Work, income and housing are measured before the birth:
+  - fertility survey life histories, with event-history models
+  - ECV four-year panels, comparing a newborn with the household's income and housing the year before
+  - current income and housing from the fertility survey, descriptive only and flagged for reverse causality
+  - EPA is not used for fertility estimates
+
+  All of these are **Correlates**.
+- **Reported reasons** are shown as what women say, side by side with the measured **Correlates**.
+
+## Sources and methods
+
+- **Headline number.** The headline **Children per woman** is INE's official figure.
+  - Period figures by birth order and subgroup for 1975–2025 are computed from INE birth microdata and ECP population, using HFD methods, and checked against HFD.
+  - HFD supplies the years before 1975 and the cohort measures.
+- **None and Fewer.** Levels come from the censuses (1991 and 2011) for women born up to 1966, and from the 2018 and 2025 fertility surveys for women born 1967 on. Survey levels are calibrated to the register's completed fertility and flagged **Modelled** (ADR 0002, amended 9 December 2026). HFD's register-based parity data are only a cross-check, because the register over-reports first births.
+- **Time span.**
+  - A long-run chart covers 1922–2025, with years before 1975 flagged as lower quality.
+  - The detailed analysis covers 1975–2025.
+  - Completed **Cohorts** are those born 1907–1983.
+- **Projections** cover the 1984–1990 **Cohorts**. The method is Bayesian, in the style of Schmertmann et al., with a "current rates continue" line for reference. Childlessness is anchored to the 2025 survey. They come in v2.
+- **Migration.**
+  - Rates use country of birth only, 2007–2025.
+  - Before 2007 the site shows only the share of **Births** to **Foreign national** mothers (1996+), labelled as nationality.
+  - The break in 2025, when these variables start coming from the Padrón, is flagged.
+  - Individual countries are shown where the population counts allow; the rest are grouped into regions.
+  - The change among women **Born abroad** is split into country mix and change within each country. A "Spain-born only" **Scenario** is shown.
+- **Arrival and second generation.** One broad comparison: women who arrived before age 15 vs at 15 or later. The second generation is left out, and the site says the data can't answer it reliably: the 2018 survey has 201 cases, and 35% of women have no data on their parents.
+- **Partnerships.**
+  - **Marital status** comes from the register: births outside marriage since 1975.
+  - **Partnership status** (four categories) comes only from the surveys.
+  - The split between how many women are in each partnership status and fertility within each status uses survey life histories of Spain-born women only.
+- **Education.** The main view is **Completed cohort fertility** and childlessness by education across **Cohorts** (censuses, surveys, CFE). Register rates for 2016–2023 are a recent complement.
+- **Both partners.** From the 2011 Census and the survey's partner variables; co-resident couples only.
+- **Desires.** **Ideal number**, **Desired number**, **Intended number** and **Gap** are defined in the glossary. The **Gap** is final only for women aged 40 and over.
+- **The "now" rule.** Any sentence or chart about the present uses the latest source. The 2018 survey appears only as an earlier point in a trend, or as the "before" in a 2018 → 2025 change. The 1985, 1999 and 2018 surveys are made comparable for a few indicators, using women aged 18–49.
+- **Additional sources.**
+  - Added: CFE, the HFD monthly series (STFF), Eurostat, the VID Data Sheet 2026 and the OECD Family Database.
+  - Added only if needed: the GGP harmonised histories (Spain 2006) and CIS study 3475.
+  - Not used: IPUMS and Eurostat's restricted microdata.
+- **HFD access.** The user downloaded the full HFD zip on 2026-12-08 to `data-raw/hfd/HFD.zip` (SHA-256 `2eca6cf3…af52e`). It is never committed. The site credits HFD (CC BY 4.0) with the download date.
+
+## Release
+
+- **v1** is published before Christmas, with a target of Tuesday 22 December 2026. Contents:
+  1. the familiar number, 1922–2025
+  2. **Later**
+  3. **None** and **Fewer** ("100 women" by **Cohort**)
+  4. the education gap
+  5. women **Born abroad**
+  6. wanted vs had
+  7. the cheque-bebé
+  8. "your birth year"
+  9. the regional view
+
+  If time runs short, cut 9 first and then 7. v1 has no **Projections**. The order on the site is set in [OUTLINE.md](OUTLINE.md): the regional view sits after women **Born abroad**, and the cheque-bebé is its own chapter.
+- **Fertility survey 2025.**
+  - v1 is built on the provisional tables (29 Sep) and switches to the final tables on 17 Dec.
+  - If the microdata arrive with the final tables, as INE says, v1 uses them only to improve figures already on the site: country of birth, childlessness by **Cohort**, and the **Gap** by education and **Partnership status**.
+  - From the start, the survey code is written against the 2018 microdata layout.
+- **v2** (mid-to-late January 2027) adds:
+  - the **Partnership status** split
+  - job and contract histories
+  - ECV income and housing
+  - both partners
+  - the arrival comparison
+  - **Projections**
+  - register rates by education
+  - men's views (childlessness, desired number, fathers' age)
+- **v1.1** follows when INE fills in education for 2024–25 births.
+- **Schedule.** There is no day-by-day plan. Work proceeds step by step as the user is available, with a sign-off after each phase: feasibility → methodology and plan → findings → story and design → build.
+- **Updates.** A one-command pipeline is refreshed by hand when INE publishes. The site shows a "data up to" date.
+
+## Site
+
+- **Language.** Spanish first: the site always opens in ES. The English translation is complete, including the methodology.
+- **Title and address.** The brand "¿Y los niños pa' cuándo?" is not translated. The tagline is "Más tarde, menos o ninguno" / "Later, fewer or none". The address is `danielalmazan.com/los-ninos-pa-cuando/`.
+- **Quality bar.** Visually stunning and led by charts, easy for the general public, and rich in data.
+- **Visual rules.**
+  - The headline states the finding, with notes placed directly on the chart.
+  - Human-scale units such as "100 women".
+  - One fixed colour for each family size: 0, 1, 2, 3+.
+  - Animated transitions, with a fallback for reduced motion.
+  - One idea per screen, with detail on demand.
+- **Visual direction: "Libro de familia"** (chosen 10 December 2026 over "Parchís"; both are in `design/directions.html`). The site looks like the official family register, without its coat of arms or cover.
+  - **Type.** Ibarra Real Nova for the title, headlines and large numbers. Commissioner for text and labels.
+  - **Light and dark.** Light is the inside page, pale green paper with blue ink. Dark is the cover, blue with gold lines.
+  - **Family sizes.** One, two and three or more are steps of one blue; none is stamp magenta, which is used for nothing else. In dark mode the blues run the other way, so three or more is always the step that stands out most.
+  - **Observed, Modelled and missing.** **Observed** is solid ink, **Modelled** is hatched or dashed, and missing data is an empty dashed field.
+  - **"100 women".** One hundred register pages, with a line filled in for each child.
+  - **Many years at once.** Every year is a fine line and the chosen year is bold. The opening seal is drawn from the same age curves.
+  - **Later, Fewer, None.** Three form checkboxes under each headline mark what the figure explains.
+- **Personal entry point.** The reader's birth year is asked for (optionally) in the opening and carries through the **Cohort** charts. The article closes with a "Tu año" card for that birth year, shareable as an image.
+- **Chart menu.** Each chart has a link to the current view, a PNG and a CSV, with **Modelled** values flagged.
+- **Site form.** A long-form article with normal scrolling and a chapter menu, not a scroll story ([ADR 0003](adr/0003-long-form-article-not-scroll-story.md)).
+  - Each figure stands alone, with its own controls, step or play animations, URL state and share menu, and works in light and dark.
+  - The frontend base is a_todo_gasto, plus the header and home crumb from the current guidelines.
+  - A short scroll-driven opening may be tried in the visual directions, but it isn't required.
+- The site follows [SITE_DESIGN_GUIDELINES.md](SITE_DESIGN_GUIDELINES.md).
+
+## Tech and repository
+
+- **Pipeline.** R 4.5.1 with renv and targets, following nos_representan: `data-raw/` is gitignored, and the web export is versioned, with provenance and size budgets.
+- **Languages.** Internal docs, code and comments are in English. The site uses Spain Spanish and British English.
+- **Repository.**
+  - Local git on `main`, with no remote until the user says so.
+  - The repository goes public at launch, with its own GitHub Pages workflow (the a_todo_gasto pattern).
+  - Raw and licence-restricted data are never committed.

@@ -1,0 +1,340 @@
+# Every raw source used by the pipeline. scripts/acquire.R downloads each one
+# into data-raw/<key> (git-ignored) and records bytes, SHA-256 and dates in
+# data/sources.lock.json. Keys are paths under data-raw/.
+
+mnp_nacimientos:
+  licence: INE (reuse with attribution, https://www.ine.es/aviso_legal)
+  citation: INE, Movimiento Natural de la Población. Estadística de Nacimientos, microdatos.
+  files:
+    - key: mnp/nacim_1975.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 75.zip"
+    - key: mnp/nacim_1976.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 76.zip"
+    - key: mnp/nacim_1977.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 77.zip"
+    - key: mnp/nacim_1978.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 78.zip"
+    - key: mnp/nacim_1979.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 79.zip"
+    - key: mnp/nacim_1980.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 80.zip"
+    - key: mnp/nacim_1981.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 81.zip"
+    - key: mnp/nacim_1982.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 82.zip"
+    - key: mnp/nacim_1983.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 83.zip"
+    - key: mnp/nacim_1984.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 84.zip"
+    - key: mnp/nacim_1985.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 85.zip"
+    - key: mnp/nacim_1986.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 86.zip"
+    - key: mnp/nacim_1987.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 87.zip"
+    - key: mnp/nacim_1988.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 88.zip"
+    - key: mnp/nacim_1989.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 89.zip"
+    - key: mnp/nacim_1990.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 90.zip"
+    - key: mnp/nacim_1991.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 91.zip"
+    - key: mnp/nacim_1992.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 92.zip"
+    - key: mnp/nacim_1993.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 93.zip"
+    - key: mnp/nacim_1994.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 94.zip"
+    - key: mnp/nacim_1995.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 95.zip"
+    - key: mnp/nacim_1996.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 96.zip"
+    - key: mnp/nacim_1997.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 97.zip"
+    - key: mnp/nacim_1998.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 98.zip"
+    - key: mnp/nacim_1999.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 99.zip"
+    - key: mnp/nacim_2000.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 00.zip"
+    - key: mnp/nacim_2001.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 01.zip"
+    - key: mnp/nacim_2002.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 02.zip"
+    - key: mnp/nacim_2003.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 03.zip"
+    - key: mnp/nacim_2004.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 04.zip"
+    - key: mnp/nacim_2005.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 05.zip"
+    - key: mnp/nacim_2006.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 06.zip"
+    - key: mnp/nacim_2007.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos07.zip"
+    - key: mnp/nacim_2008.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos08.zip"
+    - key: mnp/nacim_2009.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos09.zip"
+    - key: mnp/nacim_2010.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos10.zip"
+    - key: mnp/nacim_2011.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos11.zip"
+    - key: mnp/nacim_2012.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos12.zip"
+    - key: mnp/nacim_2013.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos13.zip"
+    - key: mnp/nacim_2014.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos14.zip"
+    - key: mnp/nacim_2015.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos15.zip"
+    - key: mnp/nacim_2016.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos16.zip"
+    - key: mnp/nacim_2017.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos17.zip"
+    - key: mnp/nacim_2018.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos18.zip"
+    - key: mnp/nacim_2019.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos19.zip"
+    - key: mnp/nacim_2020.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos20.zip"
+    - key: mnp/nacim_2021.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos21.zip"
+    - key: mnp/nacim_2022.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos22.zip"
+    - key: mnp/nacim_2023.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos23.zip"
+    - key: mnp/nacim_2024.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos24.zip"
+    - key: mnp/nacim_2025.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos25.zip"
+    - key: mnp/layout_75_79.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/disreg nac 75-79.zip"
+    - key: mnp/layout_80_95.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/disreg nac 80-95.zip"
+    - key: mnp/layout_96_06.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/disreg nac 96.zip"
+    - key: mnp/layout_07_15.zip
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/disreg_nacimientos.zip"
+    - key: mnp/layout_2016.xlsx
+      url: "https://www.ine.es/ftp/microdatos/mnp_nacim/dr_MNPnacim_Desde2016.xlsx"
+
+ine_tables:
+  licence: INE (reuse with attribution, https://www.ine.es/aviso_legal)
+  citation: INE, INEbase (Indicadores Demográficos Básicos; Estadística Continua de Población; Movimiento Natural de la Población).
+  files:
+    - key: ine/t1406.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1406.csv"
+      note: "IDB ASFR single age x order x nationality"
+    - key: ine/t1407.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1407.csv"
+      note: "IDB ICF by order x nationality"
+    - key: ine/t1410.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1410.csv"
+      note: "IDB % births to non-married mothers"
+    - key: ine/t1441.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1441.csv"
+      note: "IDB ICF by CCAA x order x nationality"
+    - key: ine/t1579.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1579.csv"
+      note: "IDB mean age at maternity by order x nationality"
+    - key: ine/t1580.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1580.csv"
+      note: "IDB mean age at maternity by CCAA"
+    - key: ine/t58930.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/58930.csv"
+      note: "MNP births by mother's country of birth"
+    - key: ine/t56934.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/56934.csv"
+      note: "ECP population by sex x single age (national)"
+    - key: ine/t56937.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/56937.csv"
+      note: "ECP population by country of birth x 5-year age x sex"
+    - key: ine/t56938.csv
+      url: "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/56938.csv"
+      note: "ECP population by sex x single age x nationality x country of birth groups"
+
+ef_microdata:
+  licence: INE (reuse with attribution, https://www.ine.es/aviso_legal)
+  citation: INE, Encuesta de Fecundidad 1985, 1999 y 2018, microdatos.
+  files:
+    - key: ef/datos_fecun_85.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/datos_fecun_85.zip"
+    - key: ef/diseno_fecun_85.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/diseno_fecun_85.zip"
+    - key: ef/datos_fecun_99.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/datos_fecun_99.zip"
+    - key: ef/diseno_fecun_99.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/diseno_fecun_99.zip"
+    - key: ef/Mujeres_Individual.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/Mujeres_Individual.zip"
+    - key: ef/Hombres_Individual.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/Hombres_Individual.zip"
+    - key: ef/Mujeres_Tabla_Hijos.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/Mujeres_Tabla_Hijos.zip"
+    - key: ef/Hombres_Tabla_Hijos.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/Hombres_Tabla_Hijos.zip"
+    - key: ef/dr_EFindividual_2018.xlsx
+      url: "https://www.ine.es/ftp/microdatos/fecun/dr_EFindividual_2018.xlsx"
+    - key: ef/dr_EFhijos_2018.xlsx
+      url: "https://www.ine.es/ftp/microdatos/fecun/dr_EFhijos_2018.xlsx"
+
+ef2025_provisional_tables:
+  licence: INE (reuse with attribution, https://www.ine.es/aviso_legal)
+  citation: INE, Encuesta de Fecundidad 2025, datos avance (29 September 2026).
+  note: Absolute-value tables for women (80339-80356) and men (80375-80392); relative versions are derived.
+  files:
+    - key: ef2025/tpx80339.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80339.csv"
+      note: "Mujeres de 18 a 55 años según el número de hijos que tienen y edad."
+    - key: ef2025/tpx80340.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80340.csv"
+      note: "Mujeres de 18 a 55 años según el número de hijos que tienen y nacionalidad."
+    - key: ef2025/tpx80341.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80341.csv"
+      note: "Mujeres de 18 a 55 años según el número de hijos que tienen y estado civil."
+    - key: ef2025/tpx80342.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80342.csv"
+      note: "Mujeres de 18 a 55 años según el número de hijos que tienen y situación laboral."
+    - key: ef2025/tpx80343.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80343.csv"
+      note: "Mujeres de 18 a 55 años según el número de hijos que tienen y nivel de estudios completado."
+    - key: ef2025/tpx80344.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80344.csv"
+      note: "Mujeres de 18 a 55 años según el número de hijos que tienen y nivel de ingresos."
+    - key: ef2025/tpx80345.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80345.csv"
+      note: "Mujeres de 18 a 55 años según si tienen hijos o no, situación sentimental y edad."
+    - key: ef2025/tpx80346.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80346.csv"
+      note: "Mujeres de 18 a 55 años que han tenido hijos según el motivo más importante al primer hijo y edad."
+    - key: ef2025/tpx80347.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80347.csv"
+      note: "Mujeres de 18 a 55 años que no están embarazadas y no han tenido hijos según el motivo más importante por el que no han tenido hijos y edad."
+    - key: ef2025/tpx80348.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80348.csv"
+      note: "Mujeres de 18 a 55 años que han tenido menos hijos de los que deseaban tener según el motivo más importante de este hecho y edad."
+    - key: ef2025/tpx80349.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80349.csv"
+      note: "Mujeres de 18 a 55 años según el número de hijos que tienen, intención de tener hijos en los próximos 3 años y edad."
+    - key: ef2025/tpx80350.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80350.csv"
+      note: "Mujeres de 18 a 55 años que no tienen intención de tener hijos en los próximos 3 años según el motivo más importante de esta decisión y edad."
+    - key: ef2025/tpx80351.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80351.csv"
+      note: "Mujeres de 18 a 55 años que tienen intención de tener hijos en los próximos 3 años según el motivo más importante de esta decisión y edad."
+    - key: ef2025/tpx80352.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80352.csv"
+      note: "Mujeres de 18 a 55 años según si tienen hijos o no, el número de hijos deseado y edad."
+    - key: ef2025/tpx80353.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80353.csv"
+      note: "Mujeres de 18 a 55 años que no están embarazadas,  no tienen hijos y no desean tenerlos según el motivo más importante por el que no han tenido hijos y edad."
+    - key: ef2025/tpx80354.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80354.csv"
+      note: "Mujeres de 18 a 55 años según el tipo de incentivo a la natalidad que reclaman al estado y edad."
+    - key: ef2025/tpx80355.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80355.csv"
+      note: "Mujeres de 18 a 55 años que han buscado alguna vez un embarazo según si se han sometido alguna vez o están sometiéndose a un tratamiento de reproducción asistida, tipo de tratamiento y edad."
+    - key: ef2025/tpx80356.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80356.csv"
+      note: "Mujeres de 18 a 55 años que se han sometido alguna vez o están sometiéndose a un tratamiento de reproducción asistida, tipo de tratamiento y edad al primer tratamiento."
+    - key: ef2025/tpx80375.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80375.csv"
+      note: "Hombres de 18 a 55 años según el número de hijos que tienen y edad."
+    - key: ef2025/tpx80376.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80376.csv"
+      note: "Hombres de 18 a 55 años según el número de hijos que tienen y nacionalidad."
+    - key: ef2025/tpx80377.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80377.csv"
+      note: "Hombres de 18 a 55 años según el número de hijos que tienen y estado civil."
+    - key: ef2025/tpx80378.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80378.csv"
+      note: "Hombres de 18 a 55 años según el número de hijos que tienen y situación laboral."
+    - key: ef2025/tpx80379.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80379.csv"
+      note: "Hombres de 18 a 55 años según el número de hijos que tienen y nivel de estudios completado."
+    - key: ef2025/tpx80380.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80380.csv"
+      note: "Hombres de 18 a 55 años según el número de hijos que tienen y nivel de ingresos."
+    - key: ef2025/tpx80381.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80381.csv"
+      note: "Hombres de 18 a 55 años según si tienen hijos o no, situación sentimental y edad."
+    - key: ef2025/tpx80382.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80382.csv"
+      note: "Hombres de 18 a 55 años que han tenido hijos según el motivo más importante al primer hijo y edad."
+    - key: ef2025/tpx80383.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80383.csv"
+      note: "Hombres de 18 a 55 años que no han tenido hijos y si tienen una pareja femenina ésta no está embarazada, según el motivo más importante por el que no han tenido hijos y edad."
+    - key: ef2025/tpx80384.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80384.csv"
+      note: "Hombres de 18 a 55 años que han tenido menos hijos de los que deseaban tener según el motivo más importante de este hecho y edad."
+    - key: ef2025/tpx80385.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80385.csv"
+      note: "Hombres de 18 a 55 años según el número de hijos que tienen, intención de tener hijos en los próximos 3 años y edad."
+    - key: ef2025/tpx80386.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80386.csv"
+      note: "Hombres de 18 a 55 años que no tienen intención de tener hijos en los próximos 3 años según el motivo más importante de esta decisión y edad."
+    - key: ef2025/tpx80387.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80387.csv"
+      note: "Hombres de 18 a 55 años que tienen intención de tener hijos en los próximos 3 años según el motivo más importante de esta decisión y edad."
+    - key: ef2025/tpx80388.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80388.csv"
+      note: "Hombres de 18 a 55 años según si tienen hijos o no, el número de hijos deseado y edad."
+    - key: ef2025/tpx80389.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80389.csv"
+      note: "Hombres de 18 a 55 años que no tienen hijos, si tienen una pareja femenina ésta no está embarazada y no desean tener hijos, según el motivo más importante por el que no han tenido hijos y edad."
+    - key: ef2025/tpx80390.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80390.csv"
+      note: "Hombres de 18 a 55 años según el tipo de incentivo a la natalidad que reclaman al estado y edad."
+    - key: ef2025/tpx80391.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80391.csv"
+      note: "Hombres de 18 a 55 años que han buscado alguna vez un embarazo según si se han sometido alguna vez o están sometiéndose a un tratamiento de reproducción asistida, tipo de tratamiento y edad."
+    - key: ef2025/tpx80392.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80392.csv"
+      note: "Hombres de 18 a 55 años que se han sometido alguna vez o están sometiéndose a un tratamiento de reproducción asistida, tipo de tratamiento y edad al primer tratamiento."
+
+census_microdata:
+  licence: INE (reuse with attribution, https://www.ine.es/aviso_legal)
+  citation: INE, Censos de Población y Viviendas 1991 y 2011, microdatos.
+  files:
+    - key: census/cen91_per_2.zip
+      url: "https://www.ine.es/ftp/microdatos/censopv/cen91_p/cen91_per_2.zip"
+    - key: census/disreg_per_cen91.zip
+      url: "https://www.ine.es/ftp/microdatos/censopv/cen91_p/disreg_per_cen91.zip"
+    - key: census/cen11_personas_nacional.zip
+      url: "https://www.ine.es/ftp/microdatos/censopv/cen11/Microdatos_personas_nacional.zip"
+    - key: census/cen11_personas_layout.xls
+      url: "https://www.ine.es/ftp/microdatos/censopv/cen11/Personas detallado_WEB.xls"
+
+hfd_stff:
+  licence: CC BY 4.0
+  citation: Human Fertility Database. Max Planck Institute for Demographic Research (Germany) and Vienna Institute of Demography (Austria). Available at www.humanfertility.org (data downloaded on {date}).
+  files:
+    - key: hfd/ESPstffout.csv
+      url: "https://www.humanfertility.org/File/GetDocumentFree/STFF/countries/ESPstffout.csv"
+    - key: hfd/ESPstffadjout.csv
+      url: "https://www.humanfertility.org/File/GetDocumentFree/STFF/countries/adj/ESPstffadjout.csv"
+
+hfd_full:
+  licence: CC BY 4.0 (do not pass copies on; refer users to humanfertility.org)
+  citation: Human Fertility Database. Max Planck Institute for Demographic Research (Germany) and Vienna Institute of Demography (Austria). Available at www.humanfertility.org (data downloaded on 2026-12-08).
+  manual: true
+  files:
+    - key: hfd/HFD.zip
+      url: "https://www.humanfertility.org/File/Download/Files/zip/HFD.zip"
+      downloaded: "2026-12-08"
+
+eurostat:
+  licence: Eurostat (reuse with attribution, Commission Decision 2011/833/EU)
+  citation: Eurostat, Fertility indicators (demo_find).
+  files:
+    - key: eurostat/demo_find.csv
+      url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_find/A..ES+IT+PT+EL+FR+DE+SE+EU27_2020?format=SDMX-CSV&startPeriod=1960"
+
+ef2018_published_tables:
+  licence: INE (reuse with attribution, https://www.ine.es/aviso_legal)
+  citation: INE, Encuesta de Fecundidad 2018, resultados definitivos (9 April 2019).
+  note: Women by number of children, marital status and age (30239). Used to check our reading of the microdata. INE counts her own and her partner's children.
+  files:
+    - key: ef2018/tpx30239.csv
+      url: "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/30239.csv"

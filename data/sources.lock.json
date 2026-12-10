@@ -1,0 +1,972 @@
+{
+  "files": [
+    {
+      "key": "census/cen11_personas_layout.xls",
+      "url": "https://www.ine.es/ftp/microdatos/censopv/cen11/Personas detallado_WEB.xls",
+      "bytes": 80384,
+      "sha256": "cf24eb28fc7bc013388fa60e9d6a4e21ac6e50941f6a2a0b1514e9986638d4b3",
+      "retrieved": "2026-12-08",
+      "group": "census_microdata"
+    },
+    {
+      "key": "census/cen11_personas_nacional.zip",
+      "url": "https://www.ine.es/ftp/microdatos/censopv/cen11/Microdatos_personas_nacional.zip",
+      "bytes": 155860498,
+      "sha256": "6ba1d5068358f0e38eeebf5618945e66725b5ef979f7a58d4f13ade8719330d0",
+      "retrieved": "2026-12-08",
+      "group": "census_microdata"
+    },
+    {
+      "key": "census/cen91_per_2.zip",
+      "url": "https://www.ine.es/ftp/microdatos/censopv/cen91_p/cen91_per_2.zip",
+      "bytes": 10942956,
+      "sha256": "40363049ee277e5c962173481c19196e91527cafaf9129c068ab38350f58402b",
+      "retrieved": "2026-12-08",
+      "group": "census_microdata"
+    },
+    {
+      "key": "census/disreg_per_cen91.zip",
+      "url": "https://www.ine.es/ftp/microdatos/censopv/cen91_p/disreg_per_cen91.zip",
+      "bytes": 682040,
+      "sha256": "21566bcb0685d7a1bac8407029ff6421d46c207195e425e2c0452e40686b44c8",
+      "retrieved": "2026-12-08",
+      "group": "census_microdata"
+    },
+    {
+      "key": "ef/datos_fecun_85.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/datos_fecun_85.zip",
+      "bytes": 654738,
+      "sha256": "0e0fbcfc92eda0a6fda8f381b358efaf2ebe769384aacc717dcfd5de99cac701",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef/datos_fecun_99.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/datos_fecun_99.zip",
+      "bytes": 2076448,
+      "sha256": "b76834b45815a9f00bde1fc7e84cc915866e443e8f9b7d488c647e8690bfadaf",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef/diseno_fecun_85.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/diseno_fecun_85.zip",
+      "bytes": 23217,
+      "sha256": "c887e0512600efeb26f3d242338f79fe8930e5dd0c802b6718a43e68d177ea32",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef/diseno_fecun_99.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/diseno_fecun_99.zip",
+      "bytes": 51685,
+      "sha256": "cbd748251347b137c17d175f9d597151fa18635698f87f057c9d70e0d0c8299f",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef/dr_EFhijos_2018.xlsx",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/dr_EFhijos_2018.xlsx",
+      "bytes": 35206,
+      "sha256": "0eeb4dd8d3e27563d8ead03d9e5c89e94251aefbae2467ab4e501052b4bd5f5c",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef/dr_EFindividual_2018.xlsx",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/dr_EFindividual_2018.xlsx",
+      "bytes": 126814,
+      "sha256": "7bb08a6d82e8a110d9706c9298e886b6da38219e6879e0345172728031d8330c",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef/Hombres_Individual.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/Hombres_Individual.zip",
+      "bytes": 3717360,
+      "sha256": "27d2127e3b71291807b69077706f290692bb889d4e865a1c53861953dfa8b305",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef/Hombres_Tabla_Hijos.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/Hombres_Tabla_Hijos.zip",
+      "bytes": 216259,
+      "sha256": "ab0a49d0fa3020d431345deff439089e6836d36c2ce2fad8abe7dbad3eeef2b2",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef/Mujeres_Individual.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/Mujeres_Individual.zip",
+      "bytes": 19607255,
+      "sha256": "78261c9134a5b16df78b0f2fa44f49582f22fc9731f47e4bb8987410924f839c",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef/Mujeres_Tabla_Hijos.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/Mujeres_Tabla_Hijos.zip",
+      "bytes": 1232558,
+      "sha256": "77be0894b05ddc0fe59818da42a82b606ac46ac8b6b5eda3f86c5347fc97d7ff",
+      "retrieved": "2026-12-08",
+      "group": "ef_microdata"
+    },
+    {
+      "key": "ef2018/tpx30239.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/30239.csv",
+      "bytes": 7807,
+      "sha256": "b66671afb5302596ea85dae318b7aa46dc76eaf027b9fc0f45437bc4e4bf3a0f",
+      "retrieved": "2026-12-08",
+      "group": "ef2018_published_tables"
+    },
+    {
+      "key": "ef2025/tpx80339.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80339.csv",
+      "bytes": 2405,
+      "sha256": "153b79c2958809b3ed0579c8a05beb5179b43a02746d74eda88ea8eaa42a3b16",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80340.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80340.csv",
+      "bytes": 811,
+      "sha256": "7b1ff7b65220ebd526b7f6b43eed9fe91541a15a59dbdac6e85a9de19f51afdc",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80341.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80341.csv",
+      "bytes": 1566,
+      "sha256": "4ad6f6356d7e76d959ab4878b9c587dd303c76340912b00cf350c10bfc7a17d5",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80342.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80342.csv",
+      "bytes": 1904,
+      "sha256": "ccec651f4eee8a0e45bed5dfea7637793dbf4e1f44e43c5eff95e9b1c1120936",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80343.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80343.csv",
+      "bytes": 2309,
+      "sha256": "cf2cd397eb93fc0e8097df2761429488939592bfb861b04288ac9bb8e3559ec4",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80344.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80344.csv",
+      "bytes": 2565,
+      "sha256": "9347a2d4bbb9c555499e5b1cde267e995509308749c53f1abd9bca7c974a8319",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80345.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80345.csv",
+      "bytes": 5694,
+      "sha256": "cf89fd3b5056acfcd66d683d827b2e4a5a99cbb69e5d89f9510b2058a9441478",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80346.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80346.csv",
+      "bytes": 2114,
+      "sha256": "ae7ae7ab63f6d44ae5ba427e01a2f15c2ea248803b78d65125d6e73d9c1448e5",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80347.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80347.csv",
+      "bytes": 4345,
+      "sha256": "0f55b75c04815a8c6294e852b8398700af71481402d745846094085ecda1971b",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80348.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80348.csv",
+      "bytes": 3960,
+      "sha256": "f6ec5d5e1deb30b27617cfbfc437df7490426f6b311491639887c8fb019eb091",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80349.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80349.csv",
+      "bytes": 9417,
+      "sha256": "c439b7fa34d94796e931590399d72b2c3fe45eea64579ff68bc65d0137403bac",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80350.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80350.csv",
+      "bytes": 5353,
+      "sha256": "25552b70496488d92627510aa01d376eb4961ee8ebbd32ddb1579e30ddbf85ca",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80351.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80351.csv",
+      "bytes": 3610,
+      "sha256": "72f5d1b925d2f2753b87e09a582c13c0eebafe9ebcc0eb0a1f38a0aba37d85b8",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80352.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80352.csv",
+      "bytes": 7372,
+      "sha256": "1219fb7473595b7d621922558dcb35d43a2d6818e146b1a1d1e360c6dd8c0bcd",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80353.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80353.csv",
+      "bytes": 4281,
+      "sha256": "83a350b4849869cab327b8a2adf46faa036343306a2737e95b356f9c11a25305",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80354.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80354.csv",
+      "bytes": 10461,
+      "sha256": "9fe9305f5ea05d5d1d258272d1ceea29b8d26545036d34a516f990ba75e4ee9d",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80355.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80355.csv",
+      "bytes": 3105,
+      "sha256": "2088705c2c2a414d25ca35e470ed99a6e1e176e2ae565943a975ec99440aa984",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80356.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80356.csv",
+      "bytes": 1516,
+      "sha256": "b1ea3d493d94a9bbadd941909e105aca9a2fea4d4e925195d60dd0ed6a704242",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80375.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80375.csv",
+      "bytes": 2079,
+      "sha256": "594ad15dc380a2443e142f9d6e900bf1e03ce52bd14eeae99cdf8bbdafba9def",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80376.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80376.csv",
+      "bytes": 713,
+      "sha256": "02c447f9d79eb656ec4020ca42e276d869096219d693090a2880178d2523e37d",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80377.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80377.csv",
+      "bytes": 1342,
+      "sha256": "8eccb74349d5a7158717590281de297cc717f7668de48666d2cbedc8719db57e",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80378.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80378.csv",
+      "bytes": 1656,
+      "sha256": "dd43d21548e9e19a5d6bbc28bb7bfeccc7127ebb677e016f24227ddec3b4df3f",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80379.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80379.csv",
+      "bytes": 2004,
+      "sha256": "a4b573db30be5dce0e998ed5f20191b442332726ce2e570e6e29f71e80fec3fb",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80380.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80380.csv",
+      "bytes": 2224,
+      "sha256": "dda0394934f460f117315b72467dc7e53049edfab9058ade6fd6e6f25aa83349",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80381.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80381.csv",
+      "bytes": 5628,
+      "sha256": "88de394fddd37a94ff9e054a3fb1995874d7a2e87e4683099d6ea3f18d726c8b",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80382.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80382.csv",
+      "bytes": 1839,
+      "sha256": "e0a07f1a52af75b763285ba60b1ca3ce8afd9217ba68ec09eaf44736087d0dab",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80383.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80383.csv",
+      "bytes": 4310,
+      "sha256": "0acabc5718c8fa9bd4c524099fc46024472655f4fed288c1d402da9d7d45cd99",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80384.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80384.csv",
+      "bytes": 3445,
+      "sha256": "0142f4692acb1feee89af364086e3f16f022b81877a2ac8e17ac99fb56b04e23",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80385.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80385.csv",
+      "bytes": 6985,
+      "sha256": "03de2cf450a1e2713b00ab2a38ff208a128a8a33fee948e75fef39020c1f25c6",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80386.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80386.csv",
+      "bytes": 5285,
+      "sha256": "da7a1d27d1a9ba177a18d7f73c692feaa2b292bdc2b9587a441c2c4e1aead967",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80387.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80387.csv",
+      "bytes": 2637,
+      "sha256": "a02d2de01dda4591ebcc52e75c5beb190f75b06983d549c7c192d285781d03f9",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80388.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80388.csv",
+      "bytes": 7324,
+      "sha256": "fcc49c47659d443c732d35ea56de697345436b60c93320077fb1b83e31a65bf3",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80389.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80389.csv",
+      "bytes": 4225,
+      "sha256": "5dea334ba5b459bc41e83ea888196f3cd241ccc49c222a43ad70ba57007acaeb",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80390.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80390.csv",
+      "bytes": 10467,
+      "sha256": "e6df59dc5e7800b1d08f84eb719ea593c022e8bff7a38d5ebb348e37b6d0c46d",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80391.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80391.csv",
+      "bytes": 2645,
+      "sha256": "f1c49d0a92529168cee9bdc2319aa72abc7508f8c2f11b4105a16618313d2ea7",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "ef2025/tpx80392.csv",
+      "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80392.csv",
+      "bytes": 1506,
+      "sha256": "cc5a8e6dcd30517fb3bf6ae01a56c63f89b3ab89b23927bf8f58a30df8bc43df",
+      "retrieved": "2026-12-08",
+      "group": "ef2025_provisional_tables"
+    },
+    {
+      "key": "eurostat/demo_find.csv",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_find/A..ES+IT+PT+EL+FR+DE+SE+EU27_2020?format=SDMX-CSV&startPeriod=1960",
+      "bytes": 210253,
+      "sha256": "b3e377cf00efea4e32faadf7d929870cfe9f46632cb477619ca8650ef784ad3d",
+      "retrieved": "2026-12-08",
+      "group": "eurostat"
+    },
+    {
+      "key": "hfd/ESPstffadjout.csv",
+      "url": "https://www.humanfertility.org/File/GetDocumentFree/STFF/countries/adj/ESPstffadjout.csv",
+      "bytes": 2667,
+      "sha256": "5b7937028e11e31d1538cf5602b6d80a41fa10e437ba97abd4fef86c2193fda7",
+      "retrieved": "2026-12-08",
+      "group": "hfd_stff"
+    },
+    {
+      "key": "hfd/ESPstffout.csv",
+      "url": "https://www.humanfertility.org/File/GetDocumentFree/STFF/countries/ESPstffout.csv",
+      "bytes": 4297,
+      "sha256": "e5c822edee4086a5c60bcc016372c798650d819b9e9c872ff90e536d53810e71",
+      "retrieved": "2026-12-08",
+      "group": "hfd_stff"
+    },
+    {
+      "key": "hfd/HFD.zip",
+      "url": "https://www.humanfertility.org/File/Download/Files/zip/HFD.zip",
+      "bytes": 39122975,
+      "sha256": "2eca6cf3d2285847a1443655e82e9b4c86101aaf019d97a8aa4b50243b4af52e",
+      "retrieved": "2026-12-08",
+      "group": "hfd_full"
+    },
+    {
+      "key": "ine/t1406.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1406.csv",
+      "bytes": 1543716,
+      "sha256": "3558fbfb875f50fa3c38f07387ea4aa89f7e359784acb447e4019e2bed2b1ee6",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "ine/t1407.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1407.csv",
+      "bytes": 36797,
+      "sha256": "c92a4ffe82d7dfc7ce91a7afe66b6fd98b825d72ff29f8d7a000e05c59b32f3a",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "ine/t1410.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1410.csv",
+      "bytes": 6136,
+      "sha256": "2edd6e66325f5eec53ed218d1b448ea77d61bd35f0e60acf1cd8229c276c6c7e",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "ine/t1441.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1441.csv",
+      "bytes": 767051,
+      "sha256": "b0190d02176f8dbf6970d3390e0a66d1790fe777a98254cf9e43dd28c5437141",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "ine/t1579.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1579.csv",
+      "bytes": 37285,
+      "sha256": "70f15a10e11a1cb0f1b6726c7241a2d5ef58ba45419b2b396b65c40944b2da40",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "ine/t1580.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1580.csv",
+      "bytes": 777895,
+      "sha256": "0405d2bb1bcd178984b3bc88c0a600d7f3bdad72028b1865b54cd736fde942b9",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "ine/t56934.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/56934.csv",
+      "bytes": 3071884,
+      "sha256": "8deca743e6190e943544d8e01453643c870205a454d94c1e7578f4566fe66025",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "ine/t56937.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/56937.csv",
+      "bytes": 25129485,
+      "sha256": "95a21e1070eb8842e2e837a943f915b9721452f5ffba61978ce0304fd6006cbd",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "ine/t56938.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/56938.csv",
+      "bytes": 352898799,
+      "sha256": "e957c01e4d33dc7dd4558e444eb16af92893681079210a63111c0df4a76c90de",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "ine/t58930.csv",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/58930.csv",
+      "bytes": 536805,
+      "sha256": "2e2c857c53fb2816c47ee1a866219d08dd9bdcfc95acf597b8a25bb9ddb349bf",
+      "retrieved": "2026-12-08",
+      "group": "ine_tables"
+    },
+    {
+      "key": "mnp/layout_07_15.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/disreg_nacimientos.zip",
+      "bytes": 65515,
+      "sha256": "47f6ba25e133d2e7b53b729831a6fe4a8486cbf10215704e3bf5805114bc4b9b",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/layout_2016.xlsx",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/dr_MNPnacim_Desde2016.xlsx",
+      "bytes": 49225,
+      "sha256": "68b1e4233fc0486f755d99e60321d66e8c9f4c1b94a3d978baa9b36bbaf18519",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/layout_75_79.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/disreg nac 75-79.zip",
+      "bytes": 10944,
+      "sha256": "7f21f409afd0333290663a24628fcd2b301e0f87ed931c824802b56693d11517",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/layout_80_95.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/disreg nac 80-95.zip",
+      "bytes": 12430,
+      "sha256": "dc91907c287c056d5860d2a6225ec0e25e3daf189000be15682868b4df869f58",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/layout_96_06.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/disreg nac 96.zip",
+      "bytes": 18393,
+      "sha256": "6ab326ae0aedde709ff668f9ce5c6df35e02561be288c410c3324ab598222740",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1975.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 75.zip",
+      "bytes": 8108045,
+      "sha256": "13551ff637c061852a9159b9475b110e9c8177653628e42ca884d9ec4bc59b92",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1976.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 76.zip",
+      "bytes": 8174308,
+      "sha256": "4bc97f3137a4522644b03e41417890c155aa0b17fc1c76246bb4bdf32431b43a",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1977.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 77.zip",
+      "bytes": 7905392,
+      "sha256": "0a4a66ec5b8a0bd3c31cf1413b241f24f40215d65bed72947f36f01bd1dab06f",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1978.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 78.zip",
+      "bytes": 7688757,
+      "sha256": "64551afbe1f6f208557275fa72a34e09c08cedf1b55e944d68013bc459e90fc6",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1979.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 79.zip",
+      "bytes": 7292127,
+      "sha256": "339e0d7a0c3068ef82233aa748b0d301fdcef6715d957fe6bb05022ef6c9f8d6",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1980.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 80.zip",
+      "bytes": 9365244,
+      "sha256": "eb6a72f941f1546a1cba65a0ae67f04cffa9509364400694185feccfa0d6b52e",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1981.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 81.zip",
+      "bytes": 8933850,
+      "sha256": "dfebf7601ae9760c28e7af79283f237eb410a85eec12af5758757d3e61a0d907",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1982.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 82.zip",
+      "bytes": 8646680,
+      "sha256": "468004b8a857495d812369631a3b8fd17e4075123896cc800454aab0071c794c",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1983.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 83.zip",
+      "bytes": 8224171,
+      "sha256": "e1ec9ce5553d3a1cd1cf690d36c43ef4c858e86f668acbaac36f47c0b2258105",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1984.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 84.zip",
+      "bytes": 8088891,
+      "sha256": "7e76ae25c69f857a07823a6f521c8caa17c6c5a71868bdc72c50ea21c1758610",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1985.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 85.zip",
+      "bytes": 7860664,
+      "sha256": "1d82ac4560f3881c41dbbde7f8f6ac7a36b7d9a821b2e341fef320a96f0845e0",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1986.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 86.zip",
+      "bytes": 7282404,
+      "sha256": "e0167bb061d055fc4e542e71646744940c234800de835b3febb97f9cf6f6f448",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1987.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 87.zip",
+      "bytes": 7402904,
+      "sha256": "f25dfc099651ef52b63d33a43317ec06fc4172503fc3305bc38e5c0da75577f1",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1988.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 88.zip",
+      "bytes": 6963937,
+      "sha256": "50db6b80f729bcdcb10b3cc2053e790ef3b3f5b746142be95154661f3139546c",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1989.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 89.zip",
+      "bytes": 7100974,
+      "sha256": "a00cc9353910d5bf964fff6c3e967b569c2a959866d4cb7426d0f78a04f74722",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1990.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 90.zip",
+      "bytes": 7001778,
+      "sha256": "b5b40a8354855285a5aeca239b5e94582e7ad48a94d5db52cb231bfe35061796",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1991.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 91.zip",
+      "bytes": 6931388,
+      "sha256": "4294eb3fb83ba07d6024aa01cbbe529dd1c6f2981101c34c3265fc92d3e424cd",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1992.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 92.zip",
+      "bytes": 6979854,
+      "sha256": "9fdd1dd8387179384ff89660248fad7325544c8882b1b72b7e1ca76f19d42ac5",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1993.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 93.zip",
+      "bytes": 6832436,
+      "sha256": "23a0f47033babe6e88192c07895abb6d1bef0b2963d99d89bf1624c434c2772c",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1994.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 94.zip",
+      "bytes": 6552889,
+      "sha256": "741ba1e7b2cf9c4745221fa011493850e7496ec333040e35122a37e77667ceb2",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1995.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 95.zip",
+      "bytes": 6498578,
+      "sha256": "3d1197265d193461fdcb0f808bb15e224211b6e62d4f7a0e4627c2fb53741b61",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1996.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 96.zip",
+      "bytes": 7246678,
+      "sha256": "598a173b4ae159adc2fd21c87551056e74c38d810ab111c898f6d3862b4c9662",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1997.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 97.zip",
+      "bytes": 7368744,
+      "sha256": "a8b3d98bb5284eb6582ee06fac21322c5a4bde51ec3978db4881323d9f853baa",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1998.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 98.zip",
+      "bytes": 7304974,
+      "sha256": "450014a24cc4be9878a6e38c17d202dd1808318be91d2ba12c51b3d1b93fe3c2",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_1999.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 99.zip",
+      "bytes": 7597944,
+      "sha256": "cde6bddc4f820f4f2c9ffb26e78ba079f1b9677b9b0b328b949bce5d161a4bbb",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2000.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 00.zip",
+      "bytes": 7922284,
+      "sha256": "3542093b2ffef1b877fbbffee663618a93b1ab47076e1b694133d1fa49cb0e1a",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2001.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 01.zip",
+      "bytes": 8117134,
+      "sha256": "936c66093317e4d90c7f2bab0f6f64cb73059b160c32a55df440db49dc31780e",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2002.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 02.zip",
+      "bytes": 8356491,
+      "sha256": "e233784f07854cfe4a9b72cd28e326a9e02c7337264ddf3062f445e189e00f37",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2003.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 03.zip",
+      "bytes": 8228048,
+      "sha256": "9e41b7c0bb9fc834014529ae85989123ebda169139a04a9f84592e4615b41d01",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2004.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 04.zip",
+      "bytes": 8480540,
+      "sha256": "cda988ca6ead4df0ba7e33790d81cf0f7f93073c9f0c7b85e2c520281ad6ea02",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2005.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 05.zip",
+      "bytes": 8715564,
+      "sha256": "de833c12b17e532dedb699fa3709fbada0957f4246cd4e098576c9932d2b7d4f",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2006.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 06.zip",
+      "bytes": 9049517,
+      "sha256": "f2dd90c596481c2acf2c11f0f10d21f468800fee168cbef8cdc6bf7a074f534f",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2007.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos07.zip",
+      "bytes": 15989493,
+      "sha256": "0a1d2103f8c360008b48b813fc61cb17c456d629221d24ab2faa94d2286b06e6",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2008.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos08.zip",
+      "bytes": 20012275,
+      "sha256": "af9f5bfb4c400f52cb8caddf8b40c94dc52e5863ea128df9616666d026e1aa69",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2009.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos09.zip",
+      "bytes": 17399736,
+      "sha256": "075bb9cc81b7dce616a4ef2a4223bf2b9dbeed0da4c5b70df8d84eda2abf7fc4",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2010.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos10.zip",
+      "bytes": 18173312,
+      "sha256": "ce4f7d40c80f6d521646d0b178507ec5470f9f0f0ba76c7446253aa94e79886f",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2011.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos11.zip",
+      "bytes": 16587658,
+      "sha256": "e04e0f568c3ed3624be9c3e626a2872ab6c2795ef3d0ae90d84cd46b6177a5c5",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2012.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos12.zip",
+      "bytes": 17005785,
+      "sha256": "f05268e7183503a62bce046ae66364019473b6c9b4929ed4cc40073b9b4444c1",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2013.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos13.zip",
+      "bytes": 13493884,
+      "sha256": "87fe1970971d6c18842ec6e830faebc1d5fcf2b0443d42511469830c2395981d",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2014.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos14.zip",
+      "bytes": 14427458,
+      "sha256": "45d8398a57f054852426b3589a737623f66e10bacaad676adda7f5c226079a79",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2015.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos15.zip",
+      "bytes": 13315650,
+      "sha256": "e6d2ce704e8d3ccdcab600d2c6d1db5006b41d52d9dc7db219526859a157cc58",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2016.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos16.zip",
+      "bytes": 105928499,
+      "sha256": "fc04e52d31c7c507e7fced1e0fe14e34d28cd6954678df6685d152921daa6946",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2017.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos17.zip",
+      "bytes": 101371273,
+      "sha256": "aa42db1aa5fc4f3fff4e1eafdf96ef827607b658fd47c696335861d590e16e5b",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2018.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos18.zip",
+      "bytes": 96817771,
+      "sha256": "279f2c88efd5323799e035192016361c657d23c820d875970e97e8eef08e812f",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2019.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos19.zip",
+      "bytes": 94024849,
+      "sha256": "b68474fcc4d9779ef9890d823d82543b03e4f96870ec3830e5c93e322ccac1ba",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2020.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos20.zip",
+      "bytes": 88969171,
+      "sha256": "53841f279a5aa5c94a54f8cfb6312511ad002f69c6f0eb6bdc8d7377204b9311",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2021.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos21.zip",
+      "bytes": 88451510,
+      "sha256": "7f42de888e6d50b3fe0b532a43aed584b1665d2327e15cc84432de11890eabb2",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2022.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos22.zip",
+      "bytes": 86493430,
+      "sha256": "50d182e1e983bb1f95c20be01d7d974fc25f9e966d063064d58cc90ba15208e3",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2023.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos23.zip",
+      "bytes": 85257194,
+      "sha256": "58cd6c9c86a82f7599a9e394c05233f81e89e8edc83745b81642bb9127b80f9e",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2024.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos24.zip",
+      "bytes": 76266011,
+      "sha256": "b6cafbd698c299a65711564b958dd6b93eacf45a7b4066a6a58522387c8c4518",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    },
+    {
+      "key": "mnp/nacim_2025.zip",
+      "url": "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos25.zip",
+      "bytes": 75438628,
+      "sha256": "121f8a6e9e44767ca8d26f92a1057c1d1d6058edc5de06a0fe92bf0502e0f983",
+      "retrieved": "2026-12-08",
+      "group": "mnp_nacimientos"
+    }
+  ]
+}

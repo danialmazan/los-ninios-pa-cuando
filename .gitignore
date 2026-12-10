@@ -1,0 +1,9 @@
+.DS_Store
+# Raw downloads (never committed; HFD asks users not to redistribute copies)
+data-raw/
+_targets/
+renv/library/
+renv/staging/
+node_modules/
+dist/
+.local/

@@ -1,0 +1,93 @@
+# Findings (Phase 2e)
+
+Signed off by Daniel on 9 December 2026. To be revised after the 2025 survey microdata (17 December 2026); changes will be listed at the end. Every number comes from the targets pipeline; the ones used in the text are in `exports/web/v1/meta/tokens.json`. **Modelled** figures are marked as such. The 2025 survey figures come from INE's provisional tables until the microdata arrive on 17 December 2026; they count a woman's own *or her partner's* children.
+
+## Headline
+
+Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.10 in 2024 (INE). There were 321,684 births, against 519,779 in 2008. The long fall since the 1970s is mostly **Fewer**: women born in 1973 had 1.17 fewer children than women born in 1940, and about four-fifths of that drop came from smaller families. **None** grew too: childlessness rose from 12% (born 1940) to 20% (born 1966) and 20–24% (born 1967–73, **Modelled**). **Later** matters for the yearly figure, but how much is unstable year to year.
+
+## By figure
+
+**F01 The familiar number.** Children per woman fell from 2.77 in 1975 to 1.13 in 1998, recovered to 1.44 in 2008, and fell again to 1.10 in 2024. Among peers in 2024, only South Korea (0.75) was lower; Japan was 1.14, Italy 1.18, Greece 1.24, Portugal 1.27, Germany 1.36, Sweden 1.43, France 1.61. COVID: monthly births ran about 15% below the 2017–19 expectation in December 2020 and January 2021, then 3–8% above it through the rest of 2021.
+
+**F02 Fewer women or fewer births?** (**Component**)
+- **1976 → 2025:** births fell by 356,000. Lower rates account for all of it and more (−436,000). There were more women aged 15–49 in 2025 than in 1976 (+113,000 births' worth), and their older age mix took away 32,000.
+- **2008 → 2025:** the fall of 197,000 splits three ways: rates −100,000, an older age mix −64,000, fewer women −33,000. About half of the recent fall comes from fewer women of childbearing age and an older age mix, not from lower rates.
+
+**F03 Later.**
+- **Median age at first birth:** rose from 24.0 (1980) to 32.6 (2025).
+- **Births to mothers aged 40+:** 3.0% of births in 1980, 10.3% in 2025. Under-20s went from 7.1% to 1.7%.
+- **What moved the mean age** (**Component**): between 1980 and 2025 the whole distribution shifted. Fewer births at 20–24 and more at 35–39 account for most of the 4.5-year rise. Since 2008 the two ends matter more: under-20s and 40+ explain about 0.8 of the 1.9-year rise.
+
+**F04 How much is only timing** (**Modelled**).
+- **2015–2019:** postponement lowered children per woman by about 0.09–0.13 a year.
+- **2022–2023:** the adjustment shows almost none.
+- **2024–2025:** it shows 0.09–0.15 again, but these edge years rest on a single method and a backward difference.
+- Our method matches HFD's published adjusted figure (Bongaarts–Feeney, yearly). The message for the site: "timing explains a tenth of a child at most, and the estimate jumps around".
+
+**F05 100 women.**
+- **Born 1940:** 12% had no children and 49% had three or more (census 1991).
+- **Born 1966:** 20% had none, 47% had two and 10% had three or more (census 2011).
+- **Born 1967–73** (**Modelled**): 20–24% had none and about 8–13% had three or more.
+- The calibration is described in METHODOLOGY §5.1; the unadjusted survey shares are the other edge of the range.
+
+**F06 None or Fewer** (**Component**).
+- **1935 → 1950:** almost all **Fewer**, the end of large families.
+- **1950 → 1966:** **None** is 23% of the change. It is the first period in which childlessness contributes.
+- **1940 → 1973:** 19% **None**, 81% **Fewer**.
+- **1966 → 1973:** small (−0.07 to −0.10), with **None** about 40% of it.
+
+**F07 Still childless at 35?**
+- **Childless at 35:** 24% of women born 1963 (**Modelled**), 37% of those born 1973 (**Modelled**), and 36–45% of those born 1976–82 (**Observed**, noisy single years).
+- **2018 → 2025** (INE's provisional tables, all women): childless at 35–39 rose from 28% to 40%, and at 30–34 from 52% to 60%.
+
+**F08 Education** (**Correlate**; the split is a **Component**).
+- **Degree-level education:** the share rose from 5% (born 1941–45) to 47% (born 1967–73).
+- **Narrowing gaps:** the gap in completed fertility between the least and most educated narrowed from about 0.6 children to 0.2. Childlessness among the most educated stayed at about 25%, while among the least educated it rose from 11% to 17%.
+- **Mix vs within:** of the 10-point rise in childlessness between those birth years, about 6 points come from the change in the education mix.
+- **Scenario** (**Modelled**): with the 1941–45 education mix, women born 1967–73 would have had 1.62 children instead of 1.49, and 18% would be childless instead of 22%.
+
+**F09 Born abroad.**
+- **Share of births:** births to mothers born abroad rose from 21.6% (2007) to 34.4% (2025). Births to foreign nationals were 3.3% in 1996.
+- **Children per woman:** women born abroad had 1.69 in 2007 and 1.19 in 2025; Spain-born women had 1.31 and 1.09.
+- **Effect on the national figure:** women born abroad raise it by only 0.01 now, down from 0.07–0.08 in 2007–08.
+- **Mix vs within** (**Component**): their fall is almost all within countries (−0.45), not a change of country mix (−0.02).
+- **By country:** from 3.70 (Mali, 2023–25) to 0.67 (Chile).
+
+**F10 Wanted vs had.**
+- **Desired number** (women 18–49): 2.10 in 1999, 1.95 in 2018, 1.84 in 2025 (provisional). The share who want no children rose from 11% to 16%.
+- **Gap at 40–49** (**Modelled**, calibrated children): 0.40 in 1999, 0.63 in 2018. In 2018, 42% of Spain-born women aged 40–49 had fewer children than they wanted. The 2025 provisional tables give 0.51, but they count partners' children and are not comparable yet.
+- **Main reasons** among women 40–49 with fewer children than wanted: health and age, and work–life (each about 30% in 2018 and in 2025), then money (19% in 2018, 13% in 2025), then partner. Housing is named by 1%.
+
+**F11 The cheque-bebé.**
+- **Introduction:** our model finds a rise in conceptions after the July 2007 announcement in every specification (+1.4% to +5.6%), close to the published +3%.
+- **Cancellation:** its effect cannot be told apart from the crisis: estimates run from −10% to +3%, and one placebo date (April 2012) is significant.
+- **How it is labelled:** under the rule in METHODOLOGY §10.3, the figure shows our observed series, with the published estimates (González 2013; González & Trommlerová 2023) as the **Cause**.
+
+**F12 Regions.** Children per woman in 2025 ranged from 1.33 (Murcia) to 0.83 (Canary Islands). The share of births to mothers born abroad ranged from 13% (Extremadura) to 46% (Catalonia).
+
+## Surprises and contradictions
+
+1. **Both fertility surveys miscount children at older ages, in opposite directions.** Women aged 45+ report about 0.25 too many children in the 1999 survey and 0.2–0.3 too few in the 2018 survey, compared with the register. This changed the sourcing of **None** and **Fewer** (ADR 0002, amended).
+2. **The 2025 tables show a jump in childlessness at 35–39** (28% → 40% in seven years). The register shows only a 6% fall in mean children at those ages, so part of the jump may be survey-specific. To be checked against the microdata on 17 December before it is used as a finding.
+3. **Half of the fall in births since 2008 is demographic**: fewer women of childbearing age, and an older age mix.
+4. **Women born abroad no longer prop up the national figure.** Their children per woman (1.19) is now close to that of Spain-born women (1.09).
+5. **The timing adjustment does not settle "how much is only Later"** for 2022–2025; it swings between 0 and 0.15.
+6. **More education and more childlessness are linked mainly through the mix.** Childlessness among the most educated women did not rise; it rose among the least educated.
+
+## Gaps and open items
+
+- **2025 microdata (17 December 2026):**
+  - biological children for 2025;
+  - calibrated family sizes for women born 1974–80;
+  - childlessness by age for women born 1981–2000;
+  - the 2025 **Gap** and outlook;
+  - reasons on the 2018 code list.
+- **Benchmarks not yet fetched:** the VID Data Sheet 2026 (the 1.27 timing- and parity-adjusted benchmark) and the OECD Family Database (childlessness by birth year for peers). The Eurostat EU-27 series stops at 2021 in our download.
+- **Not done:** register rates by education for 2016–2023 (they need population by education). Men (F07 and F10 secondary views).
+- **Survey intervals:** these use weights-only linearisation; the design-effect calibration to INE's published sampling errors (METHODOLOGY §11.1) is still to do.
+
+## Corrections after sign-off
+
+- **9 December 2026, F01:** the signed-off draft said Japan was below Spain in 2024. It was above (1.14 against 1.10); among the peers, only South Korea was lower.
+- **9 December 2026, F12:** Extremadura's share of births to mothers born abroad is 13% (13.45%), not 14%.
