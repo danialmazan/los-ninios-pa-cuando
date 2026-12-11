@@ -15,6 +15,7 @@ import methods from "@exports/meta/methods.json";
 import { countryName } from "./components/BornAbroad";
 import { methodNumbers } from "./components/Methodology";
 import { compareWith, facts } from "./components/YourYear";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Born, F01, F02, F03, F04, F05, F06, F07, F08, F09, F10, F12 } from "./data";
 import { T } from "./i18n";
@@ -221,4 +222,31 @@ describe("methodology", () => {
 
 it("CSV keeps missing values empty and defuses formulas", () => {
   expect(csvText([["a", "b"], [null, 0], ["=1+1", 'x"y']])).toBe('﻿a,b\r\n,0\r\n\'=1+1,"x""y"\r\n');
+});
+
+describe("sharing", () => {
+  const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url));
+  const meta = (html: string, key: string) => html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)">`))?.[1];
+  const pages = { "index.html": "es", "metodologia/index.html": "es", "en/index.html": "en", "en/methodology/index.html": "en" } as const;
+
+  it.each(Object.entries(pages))("%s points to its language's image, and the description says what it shows", (page, lang) => {
+    const html = read(page).toString(), image = `https://danielalmazan.com/los-ninios-pa-cuando/social-${lang}.png`;
+    expect(meta(html, "og:image")).toBe(image);
+    expect(meta(html, "twitter:image")).toBe(image);
+    expect(meta(html, "twitter:card")).toBe("summary_large_image");
+    const alt = meta(html, "og:image:alt")!;
+    expect(meta(html, "twitter:image:alt")).toBe(alt);
+    for (const n of [TOKENS.tfr_latest[lang], String(f03.year[0]), String(f03.year[f03.year.length - 1]), TOKENS.latest_year[lang]]) expect(alt).toContain(n);
+  });
+
+  it.each(["es", "en"])("the %s image is 1200×630", (lang) => {
+    const png = read(`public/social-${lang}.png`);
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  });
+
+  it("the images were drawn from the current data (if not, run npm run social)", () => {
+    expect(JSON.parse(read("../exports/catalogue/made-from.json").toString())).toEqual({
+      tfr_latest: v("tfr_latest"), latest_year: v("latest_year"), seal_years: [f03.year[0], f03.year[f03.year.length - 1]],
+    });
+  });
 });

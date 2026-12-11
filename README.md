@@ -52,6 +52,12 @@ npm --prefix site test
 npm --prefix site run test:e2e
 ```
 
+The images for sharing are drawn from the exports with Chrome. Run this after the pipeline whenever the latest year changes; `npm test` fails until you do:
+
+```bash
+npm --prefix site run social
+```
+
 Numbers in the site's texts are never typed by hand: `site/src/i18n.ts` uses `{token}` names from `exports/web/v1/meta/tokens.json`. Claims written in words ("one baby in ten") are checked against the data in `site/src/content.test.ts`.
 
 ## Data

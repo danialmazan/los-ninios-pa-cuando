@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "pretest": "npm run sync",
     "test": "vitest run",
+    "social": "node scripts/social.mjs",
     "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {

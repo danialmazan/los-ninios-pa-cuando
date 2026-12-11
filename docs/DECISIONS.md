@@ -94,6 +94,7 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
 
 - **Language.** Spanish first: the site always opens in ES. The English translation is complete, including the methodology.
 - **Title and address.** The brand "¿Y los niños pa' cuándo?" is not translated. The tagline, "Más tarde, menos o ninguno" / "Later, fewer or none", is not shown in the opening (11 December 2026). The address is `danielalmazan.com/los-ninios-pa-cuando/` (changed from `los-ninos-pa-cuando` on 11 December 2026).
+- **Images for sharing.** The opening seal, with the latest children per woman in the middle, and no project name: the link preview and the catalogue already show it (12 December 2026). The share images (1200×630) carry the unit and year in each language. The catalogue cards (2000×1200, 960×576, 480×288) show only the number, in Spanish format, and keep it inside the middle 2:1 band, since the catalogue crops them. All are drawn from the exports by `npm run social`; a test fails if the data has moved on since.
 - **Quality bar.** Visually stunning and led by charts, easy for the general public, and rich in data.
 - **Visual rules.**
   - The headline states the finding, with notes placed directly on the chart.

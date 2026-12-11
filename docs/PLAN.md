@@ -102,6 +102,7 @@ The final order and headlines are set in Phase 3. Each figure stands alone, with
 - Download the final tables, and the microdata if published.
 - Rerun the survey branches. Microdata replaces the tables where it adds detail: country of birth, childlessness by birth year, **Gap** by education and **Partnership status**.
 - Re-check the validation gates, and note any changes to findings.
+- Redraw the images for sharing with `npm run social` if a number they show has changed.
 
 ### Phase 3: story and visual design
 
@@ -122,10 +123,10 @@ The final order and headlines are set in Phase 3. Each figure stands alone, with
   - Shared chart primitives: axes, annotation, observed/modelled styling, tier badge, interval bands, too-few-cases state, chart menu.
   - Then F01–F12 in story order.
 - **4c. Text.** Built 11 December 2026: ES and EN text, the methodology page in both languages, and sources with download dates. To revise with the 2025 microdata on 17 December.
-- **4d. Social images and metadata.**
-  - Social images for ES and EN, 1200×630.
-  - Homepage card images (2000×1200 lead, 960×576, 480×288).
-  - OG and hreflang tags.
+- **4d. Social images and metadata.** Done 12 December 2026 (the seal; see DECISIONS).
+  - Social images for ES and EN, 1200×630, in `site/public/`.
+  - Homepage card images (2000×1200 lead, 960×576, 480×288), in `exports/catalogue/`, to be copied into the catalogue at launch.
+  - OG, Twitter and hreflang tags on all four pages.
 - **4e. QA.**
   - Vitest for formatting and data contracts.
   - Playwright on desktop, Android phone and iPhone, with axe reporting no serious or critical issues.
