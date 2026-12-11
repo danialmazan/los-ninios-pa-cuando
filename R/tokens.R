@@ -20,17 +20,18 @@ tok <- function(id, value, unit = c("number", "percent", "children", "years", "y
 }
 
 REPLACEMENT <- 2.1
+BASE_BORN <- 1970L # women compared with those born in 1940: a round year, near the last one with data (1973)
 BASE_YEAR <- 1980L # the last year at replacement level, and a round one (docs/DECISIONS.md, Years)
 
 build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percentiles, f04_timing,
                          family_sizes, none_fewer_pairs, f08_pooled, f08_split, f09_shares,
-                         f09_contribution, f09_mix, f10_desired, f10_gap40, f11_verdict, f12_regions,
+                         f09_contribution, f09_mix, f10_desired, f10_gap40, f12_regions, asfr_by_age,
                          f01_peers, f07_childless, f10_reasons, f08_scenario, boys_per_100) {
   lr <- f01_long_run; last <- max(lr$year)
   lr75 <- lr[year >= 1975L]
   fs <- family_sizes[role == "level"]
   lvl <- function(y, v) fs[birth_year == y][[v]]
-  nf <- none_fewer_pairs[from == 1940L & to == 1973L & to_version == "calibrated"]
+  nf <- none_fewer_pairs[from == 1940L & to == BASE_BORN & to_version == "calibrated"]
   split80 <- f02_split[from == BASE_YEAR]
   band <- f04_timing$band
   pct <- f03_percentiles
@@ -49,7 +50,8 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
   pr <- f01_peers[year == 2024L]
   reg <- f12_regions[year == last & ccaa_code %in% 1:19]
   edu <- function(g, e, v) ep[group == g & edu3 == e][[v]]
-  bench <- CHEQUE_BENCHMARKS
+  # The age with most births per woman, for the worked example of how children per woman is calculated.
+  top <- asfr_by_age[year == last][which.max(asfr)]
   # Provisional: from INE's 2025 provisional tables, or set to change with the 2025 microdata.
   stopifnot(lr[tfr >= REPLACEMENT, max(year)] == BASE_YEAR)
   rbind(
@@ -68,7 +70,7 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("below_replacement_since", lr[tfr >= REPLACEMENT, max(year)] + 1L, "year", source = "f01_long_run (INE 1407)"),
     tok("boys_per_100_girls", boys_per_100, "number", 0L, "boys_per_100 (INE, birth microdata)"),
     tok("mothers_ccf_1940", mothers(1940L), "children", 2L, "family_sizes (census 1991)"),
-    tok("mothers_ccf_1973", mothers(1973L), "children", 2L, "family_sizes (survey 2018, calibrated)", "modelled"),
+    tok("mothers_ccf_1970", mothers(BASE_BORN), "children", 2L, "family_sizes (survey 2018, calibrated)", "modelled"),
     tok("share_40plus_latest", f03_tails[year == last, over40], "percent", 1L, "f03_tails"),
     tok("share_40plus_1980", f03_tails[year == 1980L, over40], "percent", 1L, "f03_tails"),
     tok("share_under20_latest", f03_tails[year == last, under20], "percent", 1L, "f03_tails"),
@@ -82,12 +84,13 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("childless_1967_1973_low", fs[birth_year %in% 1967:1973, min(none)], "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
     tok("childless_1967_1973_high", fs[birth_year %in% 1967:1973, max(none)], "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
     tok("three_plus_1940", lvl(1940L, "three_plus"), "percent", 0L, "family_sizes (census 1991)"),
+    tok("three_plus_1970", lvl(BASE_BORN, "three_plus"), "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
     tok("three_plus_1973", lvl(1973L, "three_plus"), "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
     tok("ccf_1940", lvl(1940L, "ccf"), "children", 2L, "family_sizes (census 1991)"),
-    tok("ccf_1973", lvl(1973L, "ccf"), "children", 2L, "family_sizes (survey 2018, calibrated)", "modelled"),
-    tok("ccf_drop_1940_1973", -nf$change, "children", 2L, "none_fewer_pairs", "modelled"),
-    tok("none_share_1940_1973", nf$none / nf$change, "percent", 0L, "none_fewer_pairs", "modelled"),
-    tok("fewer_share_1940_1973", nf$fewer / nf$change, "percent", 0L, "none_fewer_pairs", "modelled"),
+    tok("ccf_1970", lvl(BASE_BORN, "ccf"), "children", 2L, "family_sizes (survey 2018, calibrated)", "modelled"),
+    tok("ccf_drop_1940_1970", -nf$change, "children", 2L, "none_fewer_pairs", "modelled"),
+    tok("none_share_1940_1970", nf$none / nf$change, "percent", 0L, "none_fewer_pairs", "modelled"),
+    tok("fewer_share_1940_1970", nf$fewer / nf$change, "percent", 0L, "none_fewer_pairs", "modelled"),
     tok("high_edu_1941_1945", ep[group == "1941-1945" & edu3 == "high", share], "percent", 0L, "f08_pooled (census 1991)"),
     tok("high_edu_1967_1973", ep[group == "1967-1973" & edu3 == "high", share], "percent", 0L, "f08_pooled (survey 2018, calibrated)", "modelled"),
     tok("childless_rise_edu_mix", ed[measure == "none", mix], "percent", 0L, "f08_split", "modelled"),
@@ -113,15 +116,18 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
         "years", 1L, "f03_percentiles"),
     tok("adjusted_min_2022_latest", band[year >= 2022L, min(adj_low)], "children", 2L, "f04_timing", "modelled"),
     tok("adjusted_max_2022_latest", band[year >= 2022L, max(adj_high)], "children", 2L, "f04_timing", "modelled"),
-    tok("childless_1973", lvl(1973L, "none"), "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
-    tok("two_1973", lvl(1973L, "two"), "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
+    # The year in which having children later took most away from children per woman.
+    tok("later_max_year", band[which.min(later_low), year], "year", source = "f04_timing", status = "modelled"),
+    tok("later_max", band[, max(-later_low)], "children", 2L, "f04_timing", "modelled"),
+    tok("childless_1970", lvl(BASE_BORN, "none"), "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
+    tok("two_1970", lvl(BASE_BORN, "two"), "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
     # The oldest and the youngest birth years followed to 35.
     tok("born_35_first", at35[1, birth_year], "year", source = "f07_childless", status = "modelled"),
     tok("born_35_last", at35[.N, birth_year], "year", source = "f07_childless", status = "modelled"),
     tok("childless_35_first", at35[1, childless], "percent", 0L, "f07_childless (register, adjusted to the 2011 census)", "modelled"),
     tok("childless_35_last", at35[.N, childless], "percent", 0L, "f07_childless (register, adjusted to the 2011 census)", "modelled"),
     tok("childless_35_1980", born(1980L, 35L), "percent", 0L, "f07_childless (register, adjusted to the 2011 census)", "modelled"),
-    tok("childless_44_1980", born(1980L, 44L), "percent", 0L, "f07_childless (register, adjusted to the 2011 census)", "modelled"),
+    tok("childless_45_1980", born(1980L, 45L), "percent", 0L, "f07_childless (register, adjusted to the 2011 census)", "modelled"),
     tok("childless_low_edu_1941_1945", edu("1941-1945", "low", "none"), "percent", 0L, "f08_pooled (census 1991)"),
     tok("childless_low_edu_1967_1973", edu("1967-1973", "low", "none"), "percent", 0L, "f08_pooled (survey 2018, calibrated)", "modelled"),
     tok("childless_high_edu_1941_1945", edu("1941-1945", "high", "none"), "percent", 0L, "f08_pooled (census 1991)"),
@@ -138,8 +144,9 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("reason_worklife_latest", rs[survey == 2025L & category == "Work-life", share], "percent", 0L, "f10_reasons (2025 provisional tables)", provisional = TRUE),
     tok("reason_health_latest", rs[survey == 2025L & category == "Health and age", share], "percent", 0L, "f10_reasons (2025 provisional tables)", provisional = TRUE),
     tok("reason_money_latest", rs[survey == 2025L & category == "Money", share], "percent", 0L, "f10_reasons (2025 provisional tables)", provisional = TRUE),
-    tok("cheque_intro_published", bench[event == "introduction", effect_pct] / 100, "percent", 0L, "CHEQUE_BENCHMARKS (González & Trommlerová 2023)", "published"),
-    tok("cheque_cancel_published", -bench[event == "cancellation", effect_pct] / 100, "percent", 0L, "CHEQUE_BENCHMARKS (González & Trommlerová 2023)", "published")
+    tok("top_age_latest", top$age, "number", 0L, "f03_asfr"),
+    tok("top_age_rate_latest", 1000 * top$asfr, "number", 0L, "f03_asfr"),
+    tok("top_age_children_latest", top$asfr, "children", 2L, "f03_asfr")
   )
 }
 

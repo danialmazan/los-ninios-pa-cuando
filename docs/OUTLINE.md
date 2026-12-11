@@ -20,7 +20,7 @@ Spain registers less than half the births it did in 1976, and has been below 1.5
 | 3 | Menos o ninguno | Fewer or none | F05, F06, F07 |
 | 4 | Quiénes y dónde | Who and where | F08, F09, F12 |
 | 5 | Querer y tener | Wanting and having | F10 |
-| 6 | El cheque-bebé | The baby cheque | F11 |
+| — | ~~El cheque-bebé~~ | ~~The baby cheque~~ | F11, taken off the site on 11 December 2026 |
 | — | Tu año | Your year | closing card |
 
 Cut order if time runs short (DECISIONS): F12 first, then F11. Each can be removed without rewriting its chapter.
@@ -246,3 +246,21 @@ A card for the reader's birth year that can be shared as an image. It uses "wome
   - **F12:** opens on Madrid. The map is the only way to choose a region.
   - **Bridge to chapter 4:** now a question about education and country of birth.
 - **11 December 2026, F11:** the headline says "natalidad" and "birth rate", because the published effects are on the birth rate. The amount of the payment isn't mentioned, because the law that set it isn't among the sources.
+- **11 December 2026, after reading all the chapters on the page:**
+  - **Opening:** no tagline.
+  - **F01:** a folded text explains how children per woman is calculated. The other countries are drawn inside the chart.
+  - **F05 and F06:** the comparison is between women born in 1940 and 1970, not 1973. For F06 that gives −0.82 from mothers having fewer children (73%) and −0.30 from more women having none (27%), instead of −0.95 and −0.22 (81% and 19%). The two changes are two bullet points, and their numbers are inside the chart.
+  - **F07:** the headline is a question, and the summary numbers above the chart are gone.
+  - **F08:** the headline says the gap between education levels is closing, and the subtitle that the main driver is how many more women have higher education. The scenario and the note on causes are no longer under the chart; the methodology page says it.
+  - **F09:** "apenas sube la media nacional (+0,01 hijos)". Spain is the first country in the list.
+  - **F11:** the chapter is gone.
+  - **Closing:** the "Tu año" card, then "Lo que aún no sabemos" and the link to the methodology page.
+- **11 December 2026, second reading:**
+  - **F01:** the box starts from what replacement means ("Para que cada generación sea tan numerosa como la anterior…").
+  - **F02:** the subtitle no longer mentions 2008.
+  - **F04:** "Incluso sin el efecto del retraso…". The subtitle gives the year in which the delay took most away (1991, 0.51) instead of the adjusted range since 2022; the text under the third step is gone.
+  - **F05:** "solo 12".
+  - **F07:** women born in 1980 at 45 instead of 44 (24 in both). The age is chosen on the chart.
+  - **F08:** "frente al 5 % de 1941–1945".
+  - **F09:** the two figures and the scenario under the chart are gone.
+  - **F12:** the line chart has no caption; its lines are labelled.

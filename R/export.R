@@ -223,7 +223,8 @@ figure_f09 <- function(shares, contribution, region_tfr, country_tfr, sources, b
     tfr = lapply(F09_REGIONS, one),
     # Three-year windows; a country needs 1,000 births in a window to be shown.
     countries = list(before = c(before - 2L, before), latest = c(last - 2L, last), iso = k$iso, births = k$births, from = round(k$from, 2), to = round(k$to, 2),
-                     spain = round(mean(co[year > last - 3L, tfr_spain_born]), 2)),
+                     # Women born in Spain over the same two windows.
+                     spain = round(c(mean(co[year %in% (before - 2L):before, tfr_spain_born]), mean(co[year > last - 3L, tfr_spain_born])), 2)),
     provenance = list(sources = sources, caveats = c("foreign_nationals_before_2007", "padron_2025"))
   )
 }
@@ -264,20 +265,53 @@ figure_f10 <- function(desired, gap40, reasons, sources) {
   )
 }
 
-# F11: conceptions per month without the calendar, around the cheque-bebé. The
-# size of the effect is the published one; our series is the context.
-figure_f11 <- function(fitted, benchmarks, sources) {
-  x <- fitted[order(year, month)]
-  stopifnot(nrow(x) == 12L * length(unique(x$year)))
+# The reader's card: children per woman so far at each exact age, by birth year.
+# Women born in Spain. All births count, whatever their order, so nothing needs
+# adjusting. As in F07, exact age a is the mean of the two year-ends around it.
+figure_born <- function(cum, sources, years = 1960:2005, ages = 20:45) {
+  x <- data.table::copy(cum[cohort %in% years])[order(cohort, age)]
+  x[, so_far := (cum_spain_born + data.table::shift(cum_spain_born)) / 2, by = cohort]
+  x <- x[age %in% ages]
+  by <- split(x, x$cohort)
+  stopifnot(identical(as.integer(names(by)), years), !anyNA(x$so_far),
+            all(vapply(by, function(d) identical(as.integer(d$age), min(ages):max(d$age)), logical(1))))
   list(
-    id = "f11", tier = "cause", kind = "observed", units = list(conceptions = "conceptions per month", effect = "percent change in birth rates"),
-    from = x$year[1], conceptions = round(x$adjusted),
-    # First month of conceptions that could respond to the announcement, and first one due after the benefit ended.
-    start = c(INTRO_YM %/% 12L, INTRO_YM %% 12L), end = c(CANCEL_YM %/% 12L, CANCEL_YM %% 12L),
-    effect = list(introduction = benchmarks[event == "introduction", effect_pct], cancellation = benchmarks[event == "cancellation", effect_pct]),
-    study = benchmarks$study[1],
-    provenance = list(sources = sources, caveats = c("published_estimates", "cancellation_overlaps_recession"))
+    id = "born", tier = NA, kind = "observed", units = list(children = "children per woman so far"),
+    year = years, first_age = min(ages), children = unname(lapply(by, function(d) I(round(d$so_far, 3)))),
+    provenance = list(sources = sources, caveats = c("spain_born_by_nationality_2002_2006", "all_women_before_2002"))
   )
+}
+
+# The methodology page: the checks against other sources, the two family-size
+# versions of the adjusted years, and every source with the figures that use it.
+methods_page <- function(gates, calibration, childless_check, factors, family_sizes, figures) {
+  gate <- function(src, m) { g <- gates[source == src & measure == m]; stopifnot(nrow(g) == 1L, g$passed == g$n); list(n = g$n, max_diff = signif(g$max_abs_diff, 2)) }
+  back <- calibration[is.na(year)]
+  size <- function(v) back[match(sprintf("Calibrated survey share (%s)", c("none", "one", "two", "three_plus")), measure)][[v]]
+  ck <- childless_check[, .(n = .N, mean_diff = round(100 * mean(diff), 1), max_diff = round(100 * max(abs(diff)), 1)), by = .(age, source)]
+  late <- factors[birth_year %in% FACTOR_LATE, own]
+  parsed <- lapply(figures, jsonlite::fromJSON, simplifyVector = FALSE)
+  src <- data.table::rbindlist(lapply(parsed, function(f) data.table::rbindlist(lapply(f$provenance$sources, function(s)
+    data.table::data.table(figure = f$id, group = s$group, citation = s$citation, licence = s$licence, retrieved = s$retrieved, urls = list(unlist(s$urls)))))))
+  list(
+    checks = list(
+      children_per_woman = gate("INE 1407", "children per woman, all"), mean_age = gate("INE 1579", "mean age at birth, all"),
+      births = gate("INE 58930", "births, total"), cohort = gate("HFD ccfrVH", "Cohort fertility at 45"),
+      childless_45 = as.list(ck[age == 45L & source == "census_2011", .(n, mean_diff, max_diff)]),
+      childless_35 = as.list(ck[age == 35L & source == "survey_2018", .(n, mean_diff, max_diff)])),
+    # Women born 1962-1966, in both sources: none, one, two, three or more, out of 100.
+    backtest = list(census = round(size("reference"), 1), survey = round(size("unadjusted"), 1), adjusted = round(size("ours"), 1)),
+    first_birth_factor = list(mean = round(mean(late), 3), min = round(min(late), 3), max = round(max(late), 3)),
+    survey_women_per_year = as.integer(round(family_sizes[role == "level" & source == "survey_2018", mean(women)], -1)),
+    sources = unname(lapply(split(src, src$group), function(s) list(
+      group = s$group[1], citation = sub("{date}", max(s$retrieved), s$citation[1], fixed = TRUE), licence = s$licence[1],
+      retrieved = max(s$retrieved), urls = as.list(sort(unique(unlist(s$urls)))), figures = I(sort(unique(s$figure))))))
+  )
+}
+
+write_methods <- function(x, path = file.path(WEB_DIR, "meta/methods.json")) {
+  writeLines(jsonlite::toJSON(x, auto_unbox = TRUE, pretty = TRUE, digits = NA), path, useBytes = TRUE)
+  path
 }
 
 write_figure <- function(fig, dir = file.path(WEB_DIR, "figures")) {

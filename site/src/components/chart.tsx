@@ -40,8 +40,11 @@ export function XYears({ years, x, y, width, reader }: { years: number[]; x: (ye
 
 /** A responsive chart: measures its width, follows the pointer and shows a small tooltip.
  *  `at` turns a pointer position into an item (a year, an age, a row) or null. A tooltip with a `y` sits above that point. */
-export function Plot({ heights, label, at, tip, children }: {
-  heights: [phone: number, desktop: number]; label: string;
+/** A value chosen on the chart itself: a click or tap, a drag with the mouse, or the arrow keys. */
+export interface PlotPick { value: number; min: number; max: number; name: string; set: (v: number) => void }
+
+export function Plot({ heights, label, at, tip, pick, children }: {
+  heights: [phone: number, desktop: number]; label: string; pick?: PlotPick;
   at?: (x: number, width: number, y: number) => number | null;
   tip?: (item: number, width: number) => { x: number; y?: number; content: React.ReactNode };
   children: (width: number, height: number, hover: number | null) => React.ReactNode;
@@ -51,10 +54,19 @@ export function Plot({ heights, label, at, tip, children }: {
   const H = heights[W < 560 ? 0 : 1];
   const move = at && ((e: React.PointerEvent<SVGSVGElement>) => { const b = e.currentTarget.getBoundingClientRect(); setHover(at(e.clientX - b.left, W, e.clientY - b.top)); });
   const t = hover != null && tip ? tip(hover, W) : null;
+  const choose = pick && at && ((e: React.MouseEvent<SVGSVGElement>) => { const b = e.currentTarget.getBoundingClientRect(), v = at(e.clientX - b.left, W, e.clientY - b.top); if (v != null && v !== pick.value) pick.set(v); });
+  const key = pick && ((e: React.KeyboardEvent) => {
+    const step: Record<string, number> = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -5, PageUp: 5, Home: -Infinity, End: Infinity };
+    if (!(e.key in step)) return;
+    e.preventDefault(); pick.set(Math.min(pick.max, Math.max(pick.min, pick.value + step[e.key])));
+  });
+  // As a slider, the chart's description is the value read out.
+  const role = pick ? { className: "chart-svg pick", role: "slider", tabIndex: 0, "aria-label": pick.name, "aria-valuemin": pick.min, "aria-valuemax": pick.max, "aria-valuenow": pick.value, "aria-valuetext": label, onKeyDown: key, onClick: choose }
+    : { className: "chart-svg", role: "img", "aria-label": label };
   return (
     <div className="plot" ref={box}>
       {W > 0 && (
-        <svg className="chart-svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={label} onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHover(null)}>
+        <svg {...role} viewBox={`0 0 ${W} ${H}`} width={W} height={H} onPointerMove={(e) => { move?.(e); if (choose && e.pointerType === "mouse" && e.buttons === 1) choose(e); }} onPointerDown={move} onPointerLeave={() => setHover(null)}>
           {children(W, H, hover)}
         </svg>
       )}

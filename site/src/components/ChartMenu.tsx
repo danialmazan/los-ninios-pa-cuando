@@ -4,17 +4,17 @@ import { num } from "../lib/format";
 import { chartPng, download, pageUrl, shareOrDownload, toCsv, type Row, type ShareMeta } from "../lib/share";
 
 /** Row of actions under every figure: image, CSV, link to this view, and the data as a table. */
-export function ChartMenu({ file, meta, csv, table }: { file: string; meta: Omit<ShareMeta, "lang">; csv: () => Row[]; table: () => Row[] }) {
+export function ChartMenu({ file, meta, csv, table, image = chartPng }: { file: string; meta: Omit<ShareMeta, "lang">; csv: () => Row[]; table: () => Row[]; image?: (svg: SVGSVGElement, meta: ShareMeta) => Promise<Blob | null> }) {
   const t = useT().actions, lang = useLang();
   const root = useRef<HTMLDivElement>(null);
   const [msg, setMsg] = useState("");
   const [open, setOpen] = useState(false);
   const say = (m: string) => { setMsg(m); setTimeout(() => setMsg(""), 2500); };
   const run = (f: () => Promise<void>) => () => { f().catch(() => say(t.error)); };
-  const name = `los-ninos-pa-cuando-${file}`;
+  const name = `los-ninios-pa-cuando-${file}`;
   const share = run(async () => {
     const svg = root.current?.closest("[data-chart]")?.querySelector<SVGSVGElement>("svg.chart-svg");
-    const blob = svg && await chartPng(svg, { ...meta, lang });
+    const blob = svg && await image(svg, { ...meta, lang });
     if (!blob) throw new Error("no image");
     if (await shareOrDownload(blob, `${name}.png`, meta.title, pageUrl(meta.section)) === "downloaded") say(t.saved);
   });

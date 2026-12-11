@@ -187,6 +187,8 @@ For women born 1981–2007, the share still childless at each age is taken from 
 
 Children by each age for every birth year (1907–2010) come from HFD cohort rates. Total cohort births are not affected by birth-order errors. Childlessness by age for the reader's birth year comes only from surveys and censuses (§5.1, §5.4).
 
+**As built (11 December 2026).** The card uses our own register series for women born in Spain from 1960 to 2005, so that it matches F07: children per woman so far at exact ages 20–45 (the mean of the two year-ends around each age), **Observed**. Childlessness comes from the F07 series (§5.4), **Modelled**. Up to women born in 1973 the card shows family sizes (§5.1).
+
 ## 6. Age at birth (C1–C4)
 
 **What we compute:**
@@ -268,6 +270,8 @@ Summing over ages gives a split of their TFR change, 2007 → 2025. It is a **Co
 - **Caveat.** Education measured at age 45+ is treated as final.
 
 ## 10. The cheque-bebé (H5) and COVID (H6)
+
+**The cheque-bebé is not on the site** since 11 December 2026. The analysis below stays in the pipeline.
 
 ### 10.1 Data and model
 

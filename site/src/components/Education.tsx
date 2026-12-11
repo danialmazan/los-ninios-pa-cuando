@@ -5,7 +5,7 @@ import { fill } from "../lib/tokens";
 import { useReader } from "../lib/url";
 import { Plot, clamp, halfWidth, path, spread } from "./chart";
 import { ChartMenu } from "./ChartMenu";
-import { FigureHead, Hatch, useHatchId, Waiting } from "./figure";
+import { FigureHead, Hatch, HatchKey, useHatchId, Waiting } from "./figure";
 
 const ID = "estudios";
 
@@ -23,18 +23,17 @@ export function Education() {
 
 function Body({ data }: { data: F08 }) {
   const all = useT(), t = all.f08, lang = useLang(), [reader] = useReader();
-  const last = data.from.length - 1, years = (i: number) => `${data.from[i]}–${data.to[i]}`, whole = (v: number) => num(v, lang, 0);
-  const { all: total, edu, scenario } = data.none;
+  const last = data.from.length - 1, years = (i: number) => `${data.from[i]}–${data.to[i]}`;
+  const { edu } = data.none;
   const csv = () => [t.csv, ...data.from.flatMap((_, i) => data.edu.map((_, e) => [years(i), t.levels[e], data.share[i][e], edu[i][e], data.ccf.edu[i][e], data.women[i][e], all.kind[data.kind[i]]]))];
   const table = () => [[t.born, ...t.levels.map((l) => `${all.sizes[0]}: ${l}`), ...t.levels], ...data.from.map((_, i) => [years(i), ...edu[i], ...data.share[i]])];
-  const solid = data.kind.lastIndexOf("observed"), kind = t.kind(String(data.to[solid]), years(last));
   return (
     <>
       <Panels data={data} reader={reader} years={years} />
-      <p className="note"><strong>{t.scenarioLabel}.</strong> {t.scenario(years(last), years(0), whole(total[last]), whole(total[0]), whole(scenario[last]))}</p>
-      <p className="source"><strong>{all.tier.correlate}. {all.tier.component}.</strong> {kind} {t.note} {all.source}: {all.f05.source}</p>
+      <ul className="keys"><li><HatchKey color="var(--edu1)" />{all.kind.modelled}</li></ul>
+      <p className="source"><strong>{all.tier.correlate}. {all.tier.component}.</strong> {t.note} {all.source}: {all.f05.source}</p>
       <ChartMenu file="estudios" csv={csv} table={table}
-        meta={{ title: fill(t.title, lang), subtitle: `${t.axis}: ${years(0)} → ${years(last)}`, source: `${all.tier.correlate}. ${all.tier.component}. ${kind} ${all.source}: ${all.f05.source}`, section: ID }} />
+        meta={{ title: fill(t.title, lang), subtitle: `${t.axis}: ${years(0)} → ${years(last)}`, source: `${all.tier.correlate}. ${all.tier.component}. ${all.kind.modelled}: ${years(last)}. ${all.source}: ${all.f05.source}`, section: ID }} />
     </>
   );
 }
@@ -64,7 +63,7 @@ function Panels({ data, reader, years }: { data: F08; reader: number | null; yea
         return <>
           <defs><Hatch id={id} /></defs>
           {hover != null && <rect className="wash" x={LEFT + hover * w} y={TOP - 8} width={w} height={c0 + COLS - TOP + 8} />}
-          <text className="label" x="0" y="14">{t.top}</text>
+          <text className="label long" x="0" y="14">{t.top}</text>
           {[0, 10, 20, 30].map((v) => <g key={v}><path className={v ? "grid" : "zero"} d={`M${LEFT} ${Y(v)}H${end}`} /><text className="tick" x={LEFT - 7} y={Y(v) + 4} textAnchor="end">{v}</text></g>)}
           {[0, 1, 2].map((e) => {
             const pts = edu.map((r, i) => [X(i), Y(r[e])] as const), solid = model.indexOf(true);
@@ -78,7 +77,7 @@ function Panels({ data, reader, years }: { data: F08; reader: number | null; yea
             );
           })}
           {groups(y0 + 20)}
-          <text className="label" x="0" y={c0 - 14}>{t.bottom}</text>
+          <text className="label long" x="0" y={c0 - 14}>{t.bottom}</text>
           {data.share.map((row, i) => {
             let from = 0;
             return row.map((v, e) => {

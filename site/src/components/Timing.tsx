@@ -29,15 +29,13 @@ export function Timing() {
 function Body({ data }: { data: F04 }) {
   const all = useT(), t = all.f04, lang = useLang();
   const [step, setStep] = useParam("paso", "3", parseStep);
-  const WORST = worstOf(data), i = data.year.indexOf(WORST);
-  const gap = num(data.high[i] - data.tfr[i], lang, 2);
   const csv = () => [t.csv, ...data.year.map((y, k) => [y, data.tfr[k], data.low[k], data.high[k]])];
   const two = (v: number) => num(v, lang, 2);
   const table = () => [t.csv, ...data.year.map((y, k) => [String(y), two(data.tfr[k]), two(data.low[k]), two(data.high[k])])];
   return (
     <>
       <Choice label={t.stepLabel} value={step} options={STEPS.map((s, k) => ({ id: s as string, label: t.steps[k] }))} onChange={setStep} />
-      <p className="step" aria-live="polite"><Rich text={t.explain[+step - 1](WORST, gap)} /></p>
+      {+step < 3 && <p className="step"><Rich text={t.explain[+step - 1]} /></p>}
       <p className="axis-title">{t.axis}</p>
       <Lines data={data} step={+step} />
       {+step > 1 && <ul className="keys">

@@ -1,0 +1,134 @@
+{
+  "checks": {
+    "children_per_woman": {
+      "n": 51,
+      "max_diff": 0.0079
+    },
+    "mean_age": {
+      "n": 51,
+      "max_diff": 0.0074
+    },
+    "births": {
+      "n": 17,
+      "max_diff": 0
+    },
+    "cohort": {
+      "n": 19,
+      "max_diff": 0.0074
+    },
+    "childless_45": {
+      "n": 7,
+      "mean_diff": 0.1,
+      "max_diff": 0.2
+    },
+    "childless_35": {
+      "n": 21,
+      "mean_diff": 0.3,
+      "max_diff": 5.4
+    }
+  },
+  "backtest": {
+    "census": [18.5, 21.7, 47.5, 12.2],
+    "survey": [25.5, 24.6, 40.5, 9.4],
+    "adjusted": [17.7, 21.9, 45.8, 14.6]
+  },
+  "first_birth_factor": {
+    "mean": 0.971,
+    "min": 0.966,
+    "max": 0.975
+  },
+  "survey_women_per_year": 430,
+  "sources": [
+    {
+      "group": "census_microdata",
+      "citation": "INE, Censos de Población y Viviendas 1991 y 2011, microdatos.",
+      "licence": "INE (reuse with attribution, https://www.ine.es/aviso_legal)",
+      "retrieved": "2026-12-08",
+      "urls": [
+        "https://www.ine.es/ftp/microdatos/censopv/cen11/Microdatos_personas_nacional.zip",
+        "https://www.ine.es/ftp/microdatos/censopv/cen91_p/cen91_per_2.zip"
+      ],
+      "figures": ["f05", "f06", "f07", "f08"]
+    },
+    {
+      "group": "ef_microdata",
+      "citation": "INE, Encuesta de Fecundidad 1985, 1999 y 2018, microdatos.",
+      "licence": "INE (reuse with attribution, https://www.ine.es/aviso_legal)",
+      "retrieved": "2026-12-08",
+      "urls": [
+        "https://www.ine.es/ftp/microdatos/fecun/datos_fecun_99.zip",
+        "https://www.ine.es/ftp/microdatos/fecun/Mujeres_Individual.zip",
+        "https://www.ine.es/ftp/microdatos/fecun/Mujeres_Tabla_Hijos.zip"
+      ],
+      "figures": ["f05", "f06", "f08", "f10"]
+    },
+    {
+      "group": "ef2025_provisional_tables",
+      "citation": "INE, Encuesta de Fecundidad 2025, datos avance (29 September 2026).",
+      "licence": "INE (reuse with attribution, https://www.ine.es/aviso_legal)",
+      "retrieved": "2026-12-08",
+      "urls": [
+        "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80339.csv",
+        "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80348.csv",
+        "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80352.csv"
+      ],
+      "figures": ["f10"]
+    },
+    {
+      "group": "eurostat",
+      "citation": "Eurostat, Fertility indicators (demo_find).",
+      "licence": "Eurostat (reuse with attribution, Commission Decision 2011/833/EU)",
+      "retrieved": "2026-12-08",
+      "urls": [
+        "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_find/A..ES+IT+PT+EL+FR+DE+SE+EU27_2020?format=SDMX-CSV&startPeriod=1960"
+      ],
+      "figures": ["f01"]
+    },
+    {
+      "group": "hfd_full",
+      "citation": "Human Fertility Database. Max Planck Institute for Demographic Research (Germany) and Vienna Institute of Demography (Austria). Available at www.humanfertility.org (data downloaded on 2026-12-08).",
+      "licence": "CC BY 4.0 (do not pass copies on; refer users to humanfertility.org)",
+      "retrieved": "2026-12-08",
+      "urls": [
+        "https://www.humanfertility.org/File/Download/Files/zip/HFD.zip"
+      ],
+      "figures": ["f01", "f04", "f10"]
+    },
+    {
+      "group": "hfd_stff",
+      "citation": "Human Fertility Database. Max Planck Institute for Demographic Research (Germany) and Vienna Institute of Demography (Austria). Available at www.humanfertility.org (data downloaded on 2026-12-08).",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-08",
+      "urls": [
+        "https://www.humanfertility.org/File/GetDocumentFree/STFF/countries/ESPstffout.csv"
+      ],
+      "figures": ["f01"]
+    },
+    {
+      "group": "ine_tables",
+      "citation": "INE, INEbase (Indicadores Demográficos Básicos; Estadística Continua de Población; Movimiento Natural de la Población).",
+      "licence": "INE (reuse with attribution, https://www.ine.es/aviso_legal)",
+      "retrieved": "2026-12-08",
+      "urls": [
+        "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1407.csv",
+        "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1441.csv",
+        "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/1580.csv",
+        "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/56934.csv",
+        "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/56937.csv",
+        "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/56938.csv"
+      ],
+      "figures": ["born", "f01", "f02", "f03", "f04", "f05", "f06", "f07", "f08", "f09", "f10", "f12"]
+    },
+    {
+      "group": "mnp_nacimientos",
+      "citation": "INE, Movimiento Natural de la Población. Estadística de Nacimientos, microdatos.",
+      "licence": "INE (reuse with attribution, https://www.ine.es/aviso_legal)",
+      "retrieved": "2026-12-08",
+      "urls": [
+        "https://www.ine.es/ftp/microdatos/mnp_nacim/datos nacimientos 75.zip",
+        "https://www.ine.es/ftp/microdatos/mnp_nacim/datos_nacimientos25.zip"
+      ],
+      "figures": ["born", "f01", "f02", "f03", "f04", "f05", "f06", "f07", "f08", "f09", "f10", "f12"]
+    }
+  ]
+}

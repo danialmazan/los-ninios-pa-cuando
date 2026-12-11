@@ -54,3 +54,11 @@ test_that("years before 2007 have no share of mothers born abroad, and it stays 
   f <- figure_f12(x, list())
   expect_equal(f$abroad[[1]], c(NA, 20))
 })
+
+test_that("children so far at an exact age is halfway between the two year-ends around it, and stops at the last one", {
+  cum <- data.table::CJ(cohort = 2000:2001, age = 15:25)[cohort + age <= 2025L]
+  cum[, cum_spain_born := (age - 15) / 10]
+  b <- figure_born(cum, sources = list(), years = 2000:2001, ages = 20:25)
+  expect_equal(as.numeric(b$children[[1]]), c(.45, .55, .65, .75, .85, .95))
+  expect_length(b$children[[2]], 5L)
+})

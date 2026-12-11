@@ -149,7 +149,7 @@ list(
   tar_target(f10_outlook, outlook_under40(ef18_women)),
   tar_target(f10_reasons, gap_reasons(ef18_cal, ef25_reasons_gap_file)),
 
-  # F11: cheque-bebé --------------------------------------------------------
+  # F11: cheque-bebé. Analysis only: taken off the site on 11 December 2026 --------------------------------------------------------
   tar_target(f11_conceptions, monthly_conceptions(births_conception)),
   tar_target(f11_models, cheque_models(f11_conceptions)),
   tar_target(f11_fitted, cheque_fitted(f11_conceptions)),
@@ -164,12 +164,12 @@ list(
   tar_target(target_2018, register_target(cohort_cum, cohort_ccf, 2018L, 1962:1973)),
   tar_target(family_sizes, family_sizes_by_cohort(cen91_women, cen11_women, ef18_women, target_2018)),
   tar_target(none_fewer_pairs, none_fewer(family_sizes, list(
-    c(1935L, 1950L), c(1950L, 1966L), c(1966L, 1973L), c(1935L, 1966L), c(1940L, 1973L)))),
+    c(1935L, 1950L), c(1950L, 1966L), c(1966L, 1973L), c(1935L, 1966L), c(1940L, 1970L), c(1940L, 1973L)))),
 
   # Token table ----------------------------------------------------------------
   tar_target(tokens, build_tokens(f01_long_run, period, f02_split, f03_tails, f03_percentiles, f04_timing,
                                   family_sizes, none_fewer_pairs, f08_pooled, f08_split, f09_shares,
-                                  f09_contribution, f09_mix, f10_desired, f10_gap40, f11_verdict, f12_regions,
+                                  f09_contribution, f09_mix, f10_desired, f10_gap40, f12_regions, f03_asfr,
                                   f01_peers, f07_childless, f10_reasons, f08_scenario, boys_per_100)),
   tar_target(tokens_json, write_tokens(tokens), format = "file"),
 
@@ -198,9 +198,11 @@ list(
     provenance(c("^ine/t1441", "^ine/t1580", "^mnp/nacim_"), lock_file, sources_file))), format = "file"),
   tar_target(fig_f10, write_figure(figure_f10(f10_desired, f10_gap40, f10_reasons,
     provenance(c("datos_fecun_99", "Mujeres_Individual", "ef2025/tpx80339", "ef2025/tpx80348", "ef2025/tpx80352", "^mnp/nacim_", "^ine/t56934", "^hfd/HFD"), lock_file, sources_file))), format = "file"),
-  tar_target(fig_f11, write_figure(figure_f11(f11_fitted, f11_benchmarks,
-    provenance(c("^mnp/nacim_"), lock_file, sources_file))), format = "file"),
-  tar_target(web_manifest, write_manifest(c(tokens_json, fig_f01, fig_f02, fig_f03, fig_f04, fig_f05, fig_f06, fig_f07, fig_f08, fig_f09, fig_f10, fig_f11, fig_f12)), format = "file"),
+  tar_target(fig_born, write_figure(figure_born(cohort_cum,
+    provenance(c("^mnp/nacim_", "^ine/t56934", "^ine/t56938"), lock_file, sources_file))), format = "file"),
+  tar_target(methods_json, write_methods(methods_page(gates, check_calibration, f07_check, f07_factors, family_sizes,
+    c(fig_f01, fig_f02, fig_f03, fig_f04, fig_f05, fig_f06, fig_f07, fig_f08, fig_f09, fig_f10, fig_f12, fig_born))), format = "file"),
+  tar_target(web_manifest, write_manifest(c(tokens_json, methods_json, fig_f01, fig_f02, fig_f03, fig_f04, fig_f05, fig_f06, fig_f07, fig_f08, fig_f09, fig_f10, fig_f12, fig_born)), format = "file"),
 
   # Official and external series ------------------------------------------
   tar_target(ine_tfr, ine_indicator(ine_1407_file)),

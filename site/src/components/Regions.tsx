@@ -16,10 +16,10 @@ type Measure = (typeof MEASURES)[number];
 const PARAM: Record<Measure, string> = { tfr: "hijos", mab: "edad", abroad: "origen" };
 const parseMeasure = (v: string) => (Object.values(PARAM).includes(v) ? v : null);
 /** Five steps per measure: where each one starts, its colours, and the chart's scale. */
-const SCALE: Record<Measure, { cuts: number[]; ramp: string; digits: number; line: string; from: number; to: number; ticks: number[] }> = {
-  tfr: { cuts: [1, 1.3, 1.5, 2.1], ramp: "blue", digits: 2, line: "var(--fewer)", from: .6, to: 3.5, ticks: [1, 1.5, 2, 2.5, 3] },
-  mab: { cuts: [29, 31, 32, 33], ramp: "ochre", digits: 1, line: "var(--later)", from: 27, to: 34, ticks: [28, 30, 32, 34] },
-  abroad: { cuts: [10, 20, 30, 40], ramp: "green", digits: 0, line: "var(--abroad)", from: 0, to: 55, ticks: [0, 10, 20, 30, 40, 50] },
+const SCALE: Record<Measure, { cuts: number[]; ramp: string; digits: number; line: string; ink: string; from: number; to: number; ticks: number[] }> = {
+  tfr: { cuts: [1, 1.3, 1.5, 2.1], ramp: "blue", digits: 2, line: "var(--fewer)", ink: "var(--fewer-ink)", from: .6, to: 3.5, ticks: [1, 1.5, 2, 2.5, 3] },
+  mab: { cuts: [29, 31, 32, 33], ramp: "ochre", digits: 1, line: "var(--later)", ink: "var(--later-ink)", from: 27, to: 34, ticks: [28, 30, 32, 34] },
+  abroad: { cuts: [10, 20, 30, 40], ramp: "green", digits: 0, line: "var(--abroad)", ink: "var(--abroad-ink)", from: 0, to: 55, ticks: [0, 10, 20, 30, 40, 50] },
 };
 /** One tile per region, roughly where it is: [column, row]. */
 const TILES: Record<number, [number, number]> = {
@@ -75,11 +75,10 @@ function Body({ data }: { data: F12 }) {
           <ul className="keys steps" aria-label={t.axis[measure]}>{keys.map((k, i) => <li key={k}><i style={{ background: `var(--${s.ramp}${i})` }} aria-hidden="true" />{k}</li>)}</ul>
         </div>
         <div>
-          <p className="axis-title"><strong>{t.lines(t.names[region])}.</strong> {t.hint}</p>
           <Trends {...{ data, measure, region, year, first, mine }} s={s} f={(v) => f(v) + unit} />
         </div>
       </div>
-      <p className="source"><strong>{all.kind.observed}.</strong> {t.note} {measure === "abroad" ? `${all.f09.padron} ` : ""}{all.source}: {t.source}</p>
+      <p className="source"><strong>{all.kind.observed}.</strong> {measure === "abroad" ? `${all.f09.padron} ` : ""}{all.source}: {t.source}</p>
       <ChartMenu file="comunidades" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: `${t.axis[measure]}, ${year}`, source: `${all.kind.observed}. ${all.source}: ${t.source}`, section: ID,
           legend: keys.map((label, i) => ({ label, color: `var(--${s.ramp}${i})` })) }} />
@@ -142,12 +141,12 @@ function Trends({ data, measure, region, year, first, mine, s, f }: { data: F12;
         const line = (c: number) => path(years.map((y) => [x(y), Y(v(c, y))]));
         // Both names stay clear of both lines: the higher figure's goes above them, the other's below.
         const a = v(region, year), b = v(0, year);
-        const tag = (name: string, n: number, up: boolean, color: string) => {
+        const tag = (name: string, n: number, up: boolean, color: string, ink = color) => {
           const text = `${name}: ${f(n)}`, half = halfWidth(text, 8.4) + 8, cx = clamp(x(year), LEFT + half, W - half);
           const ys = years.filter((y) => Math.abs(x(y) - cx) <= half).flatMap((y) => [Y(v(region, y)), Y(v(0, y))]);
           return <g>
             <circle className="dot" cx={x(year)} cy={Y(n)} r="5" style={{ fill: color }} />
-            <text className="label halo" x={cx} y={clamp(up ? Math.min(...ys) - 12 : Math.max(...ys) + 23, TOP + 4, H - BOTTOM - 6)} textAnchor="middle"><tspan style={{ fill: color }}>● </tspan>{text}</text>
+            <text className="label halo" x={cx} y={clamp(up ? Math.min(...ys) - 12 : Math.max(...ys) + 23, TOP + 4, H - BOTTOM - 6)} textAnchor="middle" style={{ fill: ink }}>{text}</text>
           </g>;
         };
         return <>
@@ -157,7 +156,7 @@ function Trends({ data, measure, region, year, first, mine, s, f }: { data: F12;
           <path className="current national" d={line(0)} />
           <path className="current" style={{ stroke: s.line }} d={line(region)} />
           <XYears years={years.filter((y) => y % (last - first > 25 ? 10 : 5) === 0)} x={x} y={H - 6} width={W} reader={mine} />
-          {tag(t.names[0], b, b > a, "var(--ink)")}{tag(t.names[region], a, a >= b, s.line)}
+          {tag(t.names[0], b, b > a, "var(--ink)")}{tag(t.names[region], a, a >= b, s.line, s.ink)}
           {hover != null && hover !== year && <path className="cross" d={`M${x(hover)} ${TOP}V${H - BOTTOM}`} />}
         </>;
       }}

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const BASE = "http://127.0.0.1:5197/los-ninos-pa-cuando/";
+const BASE = "http://127.0.0.1:5197/los-ninios-pa-cuando/";
 
 /** Browser tests against the production build (vite preview). */
 export default defineConfig({

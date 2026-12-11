@@ -114,6 +114,16 @@ export async function chartPng(svg: SVGSVGElement, m: ShareMeta): Promise<Blob |
   return new Promise((ok) => cv.toBlob(ok, "image/png"));
 }
 
+/** PNG of the closing card, which already has its own title and source: 1080 pixels wide, for a portrait post. */
+export async function cardPng(svg: SVGSVGElement): Promise<Blob | null> {
+  await document.fonts?.ready;
+  const { width: w, height: h } = svg.viewBox.baseVal, scale = 1080 / w;
+  const img = await chartImage(svg, w, h);
+  const cv = document.createElement("canvas"); cv.width = w * scale; cv.height = h * scale;
+  cv.getContext("2d")!.drawImage(img, 0, 0, w * scale, h * scale);
+  return new Promise((ok) => cv.toBlob(ok, "image/png"));
+}
+
 export function download(blob: Blob, filename: string) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = filename;

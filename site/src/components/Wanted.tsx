@@ -53,7 +53,7 @@ function Body({ data }: { data: F10 }) {
 
 /** Wanted family sizes, one bar per survey, in the colours of the hundred women. */
 function Sizes({ data }: { data: F10 }) {
-  const all = useT(), t = all.f10, lang = useLang(), row = 74, top = 30, H = top + row * data.year.length, whole = (v: number) => num(v, lang, 0);
+  const all = useT(), t = all.f10, lang = useLang(), row = 74, top = 50, H = top + row * data.year.length, whole = (v: number) => num(v, lang, 0);
   return (
     <Plot heights={[H, H]} label={data.year.map((y, i) => `${y}: ${data.sizes[i].map((v, k) => `${all.sizes[k]}, ${whole(v)}`).join("; ")}. ${t.mean(num(data.mean[i], lang, 2))}.`).join(" ")}>
       {(W) => data.year.map((y, i) => {
@@ -63,15 +63,15 @@ function Sizes({ data }: { data: F10 }) {
         return (
           <g key={y}>
             <text className="label" x="0" y={at + 13}>{y}</text><text className="name" x={W} y={at + 13} textAnchor="end">{t.mean(num(data.mean[i], lang, 2))}</text>
-            {i === 0 && phone && all.sizes.map((name, k) => {
-              const x = all.sizes.slice(0, k).reduce((sum, s) => sum + 2 * halfWidth(s) + 30, 0);
-              return <g key={name} className={`k${k}`}><rect className="size" x={x} y="1" width="11" height="11" /><text className="tick" x={x + 16} y="11">{name}</text></g>;
+            {i === 0 && all.sizes.map((name, k) => { // each on its own colour: over its block, or in a row where the blocks are too narrow
+              const chip = (s: string) => 2 * halfWidth(s) + 14, before = data.sizes[0].slice(0, k).reduce((p, c) => p + c, 0);
+              const x = phone ? all.sizes.slice(0, k).reduce((p, s) => p + chip(s) + 6, 0) : k === 3 ? W - chip(name) : (W * before) / sum;
+              return <g key={name} className={`k${k}`}><rect className="size" x={x} y="10" width={chip(name)} height="22" rx="2" /><text className="band" x={x + chip(name) / 2} y="26" textAnchor="middle">{name}</text></g>;
             })}
             {data.sizes[i].map((v, k) => {
               const x = (W * from) / sum, w = (W * v) / sum - (k < 3 ? 2 : 0); from += v;
               return <g key={k} className={`k${k}`}><rect className="size" x={x} y={at + 22} width={w} height="30" />
-                <text className="band" x={x + w / 2} y={at + 42} textAnchor="middle">{whole(v)}</text>
-                {i === 0 && !phone && <text className="tick" x={x + (k === 3 ? w : 0)} y={top - 14} textAnchor={k === 3 ? "end" : "start"}>{all.sizes[k]}</text>}</g>;
+                <text className="band" x={x + w / 2} y={at + 42} textAnchor="middle">{whole(v)}</text></g>;
             })}
           </g>
         );

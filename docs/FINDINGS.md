@@ -35,10 +35,11 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 - **1935 → 1950:** almost all **Fewer**, the end of large families.
 - **1950 → 1966:** **None** is 23% of the change. It is the first period in which childlessness contributes.
 - **1940 → 1973:** 19% **None**, 81% **Fewer**.
+- **1940 → 1970,** the comparison on the site: 27% **None** (−0.30 children), 73% **Fewer** (−0.82).
 - **1966 → 1973:** small (−0.07 to −0.10), with **None** about 40% of it.
 
 **F07 Still childless at 35?**
-- **Childless at 35** (women born in Spain, **Modelled**): 22% of those born in 1960, 42% of those born in 1980 and 52% of those born in 1990, the last birth year whose women were all 35 by the end of 2025. By 44, the 42% of those born in 1980 had fallen to 24%. Updated 11 December 2026 (see Corrections).
+- **Childless at 35** (women born in Spain, **Modelled**): 22% of those born in 1960, 42% of those born in 1980 and 52% of those born in 1990, the last birth year whose women were all 35 by the end of 2025. By 45, the 42% of those born in 1980 had fallen to 24%. Updated 11 December 2026 (see Corrections).
 - **2018 → 2025** (INE's provisional tables, all women): childless at 35–39 rose from 28% to 40%, and at 30–34 from 52% to 60%.
 
 **F08 Education** (**Correlate**; the split is a **Component**).
@@ -59,7 +60,7 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 - **Gap at 40–49** (**Modelled**, calibrated children): 0.40 in 1999, 0.63 in 2018. In 2018, 42% of Spain-born women aged 40–49 had fewer children than they wanted. The 2025 provisional tables give 0.51, but they count partners' children and are not comparable yet.
 - **Main reasons** among women 40–49 with fewer children than wanted: health and age, and work–life (each about 30% in 2018 and in 2025), then money (19% in 2018, 13% in 2025), then partner. Housing is named by 1%.
 
-**F11 The cheque-bebé.**
+**F11 The cheque-bebé** (not on the site since 11 December 2026).
 - **Introduction:** our model finds a rise in conceptions after the July 2007 announcement in every specification (+1.4% to +5.6%), close to the published +3%.
 - **Cancellation:** its effect cannot be told apart from the crisis: estimates run from −10% to +3%, and one placebo date (April 2012) is significant.
 - **How it is labelled:** under the rule in METHODOLOGY §10.3, the figure shows our observed series, with the published estimates (González 2013; González & Trommlerová 2023) as the **Cause**.
@@ -97,3 +98,4 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 - **11 December 2026, F07:** the series now comes from the register's first births, adjusted to the 2011 census, instead of the 2018 survey. It reaches women born in 1990 and has no sampling noise. At 35 it gives 38% for women born in 1973 (was 37%) and 25% for those born in 1963 (was 24%).
 - **11 December 2026, F02:** the figure opens on 1980 instead of 2008. From 1980 to 2025 births fell by 249,000: more women aged 15–49 added 85,000, their older ages took away 35,000, and fewer births at each age took away 299,000. The finding since 2008 is unchanged.
 - **11 December 2026, F06:** the same split, said with two more numbers. Mothers born in 1940 had 2.95 children on average, and those born in 1973 had 1.82.
+- **11 December 2026, F05 and F06:** the site now compares women born in 1940 with those born in 1970, not 1973. The split depends on that choice, because each birth year from 1967 rests on about 430 women in the 2018 survey (a standard error of about 2 points). 1970 is at the high end for women without children (24%; its neighbours are at 20–24%). With end years from 1967 to 1973, **None** is between 18% and 27% of the change (27% for 1970). **Fewer** is most of it in every case.

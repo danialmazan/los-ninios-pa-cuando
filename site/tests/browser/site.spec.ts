@@ -15,6 +15,7 @@ const errors = (page: Page) => {
   return list;
 };
 const counts = async (page: Page) => (await page.locator(".counts li b").first().waitFor(), await page.locator(".counts li b").allTextContents()).map(Number);
+const birthYear = (page: Page) => page.locator("#inicio").getByLabel("¿En qué año naciste?");
 const drawn = (page: Page) => page.evaluate(() => [3, 2, 1, 0].map((k) => document.querySelectorAll(`.pages .page.k${k}`).length));
 
 test("opens in Spanish with the numbers filled in and no errors", async ({ page }) => {
@@ -22,7 +23,7 @@ test("opens in Spanish with the numbers filled in and no errors", async ({ page 
   await page.goto("./");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("¿Y los niños pa’ cuándo?");
-  await expect(page.locator(".strokes path")).toHaveCount(51);
+  await expect(page.locator(".seal .strokes path")).toHaveCount(51);
   await expect(page.locator(".pages .page")).toHaveCount(100);
   await expect(page.locator("#edad .ghost")).toHaveCount(51);
   expect(await page.locator("body").innerText()).not.toMatch(/[{}]|undefined|NaN/);
@@ -41,11 +42,11 @@ test("light by default, and dark stays once chosen", async ({ page }) => {
 test("the seal goes through the years and comes back to the latest", async ({ page }) => {
   await page.goto("./");
   const seal = page.locator(".seal button"), unit = page.locator(".seal .unit");
-  await expect(page.locator(".strokes path")).toHaveCount(51);
+  await expect(page.locator(".seal .strokes path")).toHaveCount(51);
   await expect(unit).toHaveText("hijos por mujer, 2025");
   await seal.focus(); await page.keyboard.press("Enter");
   await expect(unit).toHaveText(/, (19|200|201)/);
-  await expect(page.locator(".strokes path.on")).toHaveCount(1);
+  await expect(page.locator(".seal .strokes path.on")).toHaveCount(1);
   await page.keyboard.press("Enter");
   await expect(unit).toHaveText("hijos por mujer, 2025");
   await expect(page.locator(".seal .big")).toHaveText("1,11");
@@ -54,14 +55,14 @@ test("the seal goes through the years and comes back to the latest", async ({ pa
 test("100 women: buttons, keyboard and URL", async ({ page }) => {
   await page.goto("./");
   expect(await counts(page)).toEqual([3, 2, 1, 0].map((k) => women(1940)[k]));
-  await page.locator(".pick").getByRole("button", { name: "1973" }).click();
-  expect(await counts(page)).toEqual([3, 2, 1, 0].map((k) => women(1973)[k]));
-  expect(await drawn(page)).toEqual([3, 2, 1, 0].map((k) => women(1973)[k]));
+  await page.locator(".pick").getByRole("button", { name: "1970" }).click();
+  expect(await counts(page)).toEqual([3, 2, 1, 0].map((k) => women(1970)[k]));
+  expect(await drawn(page)).toEqual([3, 2, 1, 0].map((k) => women(1970)[k]));
   await expect(page.locator(".state")).toContainText("Modelizado");
-  await expect(page).toHaveURL(/nacidas=1973/);
+  await expect(page).toHaveURL(/nacidas=1970/);
   await page.locator(".timeline input").focus();
   await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(".born-in .year")).toHaveText("1972");
+  await expect(page.locator(".born-in .year")).toHaveText("1969");
 });
 
 test("100 women: dragging never goes into the years without data", async ({ page }) => {
@@ -85,12 +86,13 @@ test("playing moves the year, stops, and then writes the URL once", async ({ pag
 
 test("the reader's birth year moves the chart and is explained when there are no data", async ({ page }) => {
   await page.goto("./");
-  const box = page.getByLabel("¿En qué año naciste?"), note = page.locator("#born-note");
+  const box = birthYear(page), note = page.locator("#inicio .born-note");
   await box.fill("1962");
   await expect(note).toHaveText("Marcado: mujeres nacidas en 1962.");
   await expect(page.locator(".born-in .year")).toHaveText("1962");
   await expect(page.locator("#cien-mujeres").getByRole("button", { name: "1962 (tu año)" })).toBeVisible();
   await expect(page).toHaveURL(/y=1962/);
+  await expect(page.locator("#tu-ficha").getByLabel("¿En qué año naciste?")).toHaveValue("1962"); // the same field, at the card
   await box.fill("1977"); await expect(note).toContainText("17 de diciembre");
   await box.fill("1992"); await expect(note).toContainText("aún pueden tener hijos");
   await box.fill("1850"); await expect(note).toContainText("entre 1907 y 2010");
@@ -115,8 +117,15 @@ test("the number: 2.1 is explained, and the other countries come and go", async 
   await expect(page).toHaveURL(/vista=paises/);
   await expect(fig.locator(".peer")).toHaveCount(9);
   await expect(fig.locator(".plot svg")).toHaveAttribute("aria-label", /España, 1,10; Corea del Sur, 0,75/);
+  const boxes = (await fig.locator(".peers > g > text").evaluateAll((list) => list.map((e) => e.getBoundingClientRect()).map((b) => [b.top, b.bottom]))).sort((a, b) => a[0] - b[0]);
+  expect(boxes).toHaveLength(9);
+  boxes.forEach((b, i) => { if (i) expect(b[0], "country names on separate lines").toBeGreaterThan(boxes[i - 1][1] - 5); });
   await fig.getByRole("button", { name: "Ocultar otros países" }).click();
   await expect(fig.locator(".peer")).toHaveCount(0);
+  const how = fig.getByText("¿Cómo se calcula el número de hijos por mujer?");
+  await expect(fig.getByText("Para cada edad, de los 15 a los 49 años")).toBeHidden();
+  await how.click();
+  await expect(fig.getByText("Para cada edad, de los 15 a los 49 años")).toBeVisible();
 });
 
 test("births split: from 1980, from another year and from the reader's", async ({ page }) => {
@@ -144,10 +153,11 @@ test("timing: three steps", async ({ page }) => {
 
 test("none or fewer: the split matches the headline and follows the years chosen", async ({ page }) => {
   await page.goto("./");
-  const fig = page.locator("#menos-o-ninguno-parte");
-  await expect(fig.locator(".step")).toHaveText("Las nacidas en 1973 tuvieron, de media, 1,17 hijos menos que las nacidas en 1940. De esa diferencia:");
-  await expect(fig.locator(".split li b")).toHaveText(["−0,95", "−0,22"]);
-  await expect(fig.locator(".split small")).toHaveText(["de 2,95 a 1,82 hijos por madre", "de 12 a 21 de cada 100 mujeres"]);
+  const fig = page.locator("#menos-o-ninguno-parte"), chart = fig.locator(".plot svg");
+  await expect(fig.locator(".points li")).toHaveText([/1,96 de media, frente a 2,95/, /24 de cada 100, frente a 12/]);
+  await expect(fig.locator(".step")).toHaveText("Las nacidas en 1970 tuvieron, de media, 1,12 hijos menos que las nacidas en 1940.");
+  await expect(fig.locator(".inside")).toHaveText(["−0,82", "−0,30"]);
+  await expect(chart).toHaveAttribute("aria-label", /menos hijos: −0,82 \(73\s%\)\. Hay más mujeres sin hijos: −0,30 \(27\s%\)/);
   const [from, to] = [fig.getByRole("combobox").nth(0), fig.getByRole("combobox").nth(1)];
   await from.selectOption("1960"); await to.selectOption("1965");
   await expect(fig.locator(".step")).toContainText("nacidas en 1965");
@@ -155,31 +165,35 @@ test("none or fewer: the split matches the headline and follows the years chosen
   await from.selectOption("1970"); // the second year has to stay after the first
   await expect(to).toHaveValue("1971");
   await from.selectOption("1907"); await to.selectOption("1940"); // smaller families, but also fewer women without children
-  await expect(fig.locator(".split li b")).toHaveText(["−0,17", "+0,29"]);
-  await expect(fig.locator(".split li em")).toHaveText(["", ""]);
+  await expect(chart).toHaveAttribute("aria-label", /menos hijos: −0,17\. Hay menos mujeres sin hijos: \+0,29\./);
   await expect(fig).toContainText("Una parte sube la media y la otra la baja.");
 });
 
 test("still childless: the first and last birth years, the reader's, and ages with no data yet", async ({ page }) => {
   await page.goto("./");
-  const fig = page.locator("#sin-hijos-a-los-35"), value = fig.locator(".tally b");
-  await expect(fig.locator(".tally-name")).toHaveText(["Nacidas en 1990", "Nacidas en 1960"]);
-  await expect(value).toHaveText(["52", "22"]);
-  await page.getByLabel("¿En qué año naciste?").fill("1980");
-  await expect(fig.locator(".tally-name").nth(2)).toHaveText("Nacidas en 1980 (tu año)");
-  await expect(value).toHaveText(["52", "22", "42"]);
-  await fig.locator("input[type=range]").fill("44");
-  await expect(value).toHaveText(["–", "16", "24"]);
-  await expect(fig.locator(".tally")).toContainText("aún sin datos a esa edad");
+  const fig = page.locator("#sin-hijos-a-los-35"), chart = fig.getByRole("slider");
+  await expect(fig.locator(".play, input[type=range]")).toHaveCount(0);
+  await expect(chart).toHaveAttribute("aria-valuenow", "35");
+  await expect(chart).toHaveAttribute("aria-valuetext", /^35 años\. Nacidas en 1990: 52 de cada 100\. Nacidas en 1960: 22 de cada 100\.$/);
+  await birthYear(page).fill("1980");
+  await expect(chart).toHaveAttribute("aria-valuetext", /1980 \(tu año\): 42/);
+  await chart.focus(); await page.keyboard.press("End");
+  await expect(chart).toHaveAttribute("aria-valuetext", /^45 años\. Nacidas en 1990: aún sin datos a esa edad\. Nacidas en 1960: 16 de cada 100\. Nacidas en 1980 \(tu año\): 24 de cada 100\.$/);
+  await page.keyboard.press("ArrowLeft");
+  await expect(chart).toHaveAttribute("aria-valuenow", "44");
+  await expect(page).toHaveURL(/edad=44/);
+  const b = (await chart.boundingBox())!; // a click near the left edge chooses one of the youngest ages
+  await chart.click({ position: { x: 50, y: b.height / 2 } });
+  await expect(chart).toHaveAttribute("aria-valuenow", /^2[0-1]$/);
 });
 
-test("education: three levels over six groups of birth years, and the scenario", async ({ page }) => {
+test("education: three levels over six groups of birth years", async ({ page }) => {
   await page.goto("./?y=1962");
   const fig = page.locator("#estudios"), chart = fig.locator(".plot svg");
   await expect(fig.locator(".level-dot")).toHaveCount(18);
   await expect(chart).toHaveAttribute("aria-label", /Estudios básicos, 89; Estudios medios, 6; Estudios superiores, 5/);
   await expect(chart).toContainText("1962 (tu año)");
-  await expect(fig.locator(".note")).toContainText("serían 18");
+  await expect(fig.getByText("Modelizado", { exact: true }).first()).toBeVisible();
   const b = (await chart.boundingBox())!;
   await chart.hover({ position: { x: b.width * 0.12, y: 200 } });
   await expect(fig.locator(".tip")).toContainText("Nacidas en 1941–1945");
@@ -193,9 +207,11 @@ test("born abroad: the lines, the countries and the births", async ({ page }) =>
   await fig.getByRole("combobox").selectOption("africa");
   await expect(chart).toHaveAttribute("aria-label", /^Nacidas en África: 3,42 → 2,24/);
   await fig.getByRole("radio", { name: "Por país" }).check();
+  await expect(fig.locator(".plot text.label").first()).toHaveText("España"); // always on top, in bold
+  await expect(chart).toHaveAttribute("aria-label", /^España: 1,33 → 1,09; /);
   await expect(fig.locator(".plot .name")).toHaveCount(15);
   await chart.scrollIntoViewIfNeeded();
-  await chart.hover({ position: { x: 200, y: 52 + 30 + 15 } }); // the second row
+  await chart.hover({ position: { x: 200, y: 30 + 60 + 15 } }); // the second country, under Spain
   await expect(fig.locator(".tip")).toHaveText("Marruecos2008–2010: 3,892023–2025: 2,31");
   await fig.getByRole("radio", { name: "Los 42" }).check();
   await expect(fig.locator(".plot .name")).toHaveCount(42);
@@ -214,7 +230,6 @@ test("regions: Madrid first, then any tile by click or with the arrow keys, and 
   const fig = page.locator("#comunidades"), chosen = fig.locator('.tile[aria-checked="true"]');
   await expect(fig.locator(".tile")).toHaveCount(19);
   await expect(chosen).toHaveAttribute("aria-label", "Madrid: 1,12");
-  await expect(fig).toContainText("Madrid y España.");
   await fig.locator(".tile", { hasText: "MUR" }).click();
   await expect(chosen).toHaveAttribute("aria-label", "Murcia: 1,33");
   await expect(page).toHaveURL(/comunidad=14/);
@@ -240,11 +255,50 @@ test("wanted: three views", async ({ page }) => {
   await expect(chart).toHaveAttribute("aria-label", /^Trabajo y conciliación: 31, 2025; 28, 2018\. Salud y edad: 30, 2025; 30, 2018/);
 });
 
-test("baby cheque: the dates and the two published effects", async ({ page }) => {
+test("the card: an example first, then the reader's year, and what isn't known", async ({ page }) => {
   await page.goto("./");
-  const fig = page.locator("#cheque-bebe");
-  await expect(fig.locator(".plot svg")).toHaveAttribute("aria-label", /julio de 2007 a marzo de 2010.*\+3\s%, −6\s%: González y Trommlerová/);
-  await expect(fig.locator(".source")).toContainText("Causa.");
+  const fig = page.locator("#tu-ficha"), card = fig.locator("svg.card"), box = fig.getByLabel("¿En qué año naciste?");
+  await expect(card).toHaveAttribute("aria-label", /^1990\. 1,36 hijos por mujer\. 401\.425 nacimientos.*a los 35 años: 48 con hijos, 52 sin hijos; hijos por mujer, 0,78\. Nacidas en 1960: 22 sin hijos; 1,54\.$/);
+  await expect(card).toContainText("Por ejemplo");
+  await box.fill("1940");
+  await expect(birthYear(page)).toHaveValue("1940");
+  await expect(card).toContainText("Tu año");
+  await expect(card).toHaveAttribute("aria-label", /al final de su etapa fértil: 49 tres o más, 29 dos, 10 uno, 12 ninguno; hijos por mujer, 2,61\. Nacidas en 1970: 24 sin hijos/);
+  await expect(card.locator("g > .page")).toHaveCount(104); // a hundred women and the key
+  await box.fill("2008");
+  await expect(card).toContainText("Aún es pronto para contar sus hijos");
+  await expect(card.locator(".page.blank")).toHaveCount(100);
+  await box.fill("1915");
+  await expect(card).toContainText("sin dato");
+  // Nothing sticks out of the card's frame, whatever the year.
+  for (const y of ["1915", "1940", "1967", "1985", "2005", "2010"]) {
+    await box.fill(y);
+    await expect(card.locator(".card-year")).toHaveText(y);
+    expect(await card.evaluate((svg) => { const f = svg.querySelector(".card-line")!.getBoundingClientRect(); return [...svg.querySelectorAll("text")].filter((e) => { const b = e.getBoundingClientRect(); return b.left < f.left || b.right > f.right + 1; }).map((e) => e.textContent); }), y).toEqual([]);
+  }
+});
+
+test("methodology: reached from the article and back, in both languages, with its tables filled in", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto("./?y=1962");
+  await page.locator("#lo-que-no-sabemos").getByRole("link").click();
+  await expect(page).toHaveURL(/\/metodologia\/\?y=1962$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Metodología y fuentes");
+  await expect(page.locator(".methods-head .back")).toHaveAttribute("href", "/los-ninios-pa-cuando/?y=1962"); // without scrolling to the end
+  await expect(page.locator("#al-final table").first().locator("tbody tr")).toHaveText(["1907–1945Censo de 1991Observado", "1946–1966Censo de 2011Observado", "1967–1973Encuesta de 2018, ajustadaModelizado", "1974–1980Encuesta de 2025Sin datos hasta el 17 de diciembre"]);
+  await expect(page.locator("#al-final table").nth(1).locator("tbody tr")).toHaveCount(7);
+  await expect(page.locator("#comprobaciones tbody tr")).toHaveCount(4);
+  await expect(page.locator(".files li")).toHaveCount(7);
+  expect(await page.locator("body").innerText()).not.toMatch(/[{}[\]]|undefined|NaN/);
+  await page.locator(".contents").getByRole("link", { name: "Fuentes" }).click();
+  await page.getByRole("link", { name: "EN, English" }).click();
+  await expect(page).toHaveURL(/\/en\/methodology\/\?y=1962#fuentes$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Methodology and sources");
+  await page.getByRole("button", { name: "Chapters" }).click();
+  await expect(page.locator("#chapters a[aria-current]")).toHaveText("Methodology");
+  await page.locator("#chapters").getByRole("link", { name: "Who and where" }).click();
+  await expect(page).toHaveURL(/\/en\/\?y=1962#quienes-y-donde$/);
+  expect(errs).toEqual([]);
 });
 
 test("the menu opens, marks the current chapter, goes to another and closes", async ({ page }) => {
@@ -253,14 +307,14 @@ test("the menu opens, marks the current chapter, goes to another and closes", as
   await expect(list).toBeHidden();
   await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "true");
-  await expect(list.getByRole("link")).toHaveCount(6);
+  await expect(list.getByRole("link")).toHaveCount(7); // six chapters and the methodology
   await expect(list.locator("a[aria-current]")).toHaveText("Quiénes y dónde");
   await page.keyboard.press("Escape");
   await expect(list).toBeHidden(); await expect(button).toBeFocused();
-  await button.click(); await list.getByRole("link", { name: "El cheque-bebé" }).click();
+  await button.click(); await list.getByRole("link", { name: "Tu año" }).click();
   await expect(list).toBeHidden();
-  await expect(page).toHaveURL(/#el-cheque-bebe/);
-  await expect(page.locator("#el-cheque-bebe")).toBeInViewport();
+  await expect(page).toHaveURL(/#tu-anio/);
+  await expect(page.locator("#tu-anio")).toBeInViewport();
 });
 
 test("every figure can be saved as an image and as data", async ({ page }) => {
@@ -305,7 +359,7 @@ test("no control is left alone on a second line", async ({ page }) => {
   for (const path of ["./?y=1962", "./en/?y=1962"]) {
     await page.goto(path);
     await expect(page.locator(".pages .page")).toHaveCount(100);
-    for (const row of [".explains", ".choice label", ".buttons > button", ".chart-menu > button"]) {
+    for (const row of [".explains", ".options label", ".buttons > button", ".chart-menu > button"]) {
       const tops = await page.evaluate((sel) => {
         const group = sel.split(/ > | /)[0];
         return [...document.querySelectorAll(group)].map((g) => new Set([...(sel === group ? g.querySelectorAll(":scope > span:not(.vh)") : document.querySelectorAll(sel))]
@@ -316,11 +370,13 @@ test("no control is left alone on a second line", async ({ page }) => {
   }
 });
 
-for (const [path, name] of [["./", "ES"], ["./en/", "EN"]]) for (const scheme of ["light", "dark"] as const) {
+const PAGES = [["./", "ES"], ["./en/", "EN"], ["./metodologia/", "ES methodology"], ["./en/methodology/", "EN methodology"]] as const;
+for (const [path, name] of PAGES) for (const scheme of ["light", "dark"] as const) {
   test(`${name} ${scheme}: no overflow and no serious accessibility problems`, async ({ page }) => {
     await page.addInitScript((s) => localStorage.setItem("los-ninos-tema", s), scheme);
     await page.goto(`${path}?y=1962&nacidas=1973`);
-    await expect(page.locator(".pages .page")).toHaveCount(100);
+    if (name.includes("methodology")) await expect(page.locator("#al-final table")).toHaveCount(3);
+    else await expect(page.locator(".pages .page")).toHaveCount(100);
     await page.locator(".site-footer").scrollIntoViewIfNeeded();
     const wide = await page.evaluate(() => ({
       page: document.documentElement.scrollWidth - innerWidth,

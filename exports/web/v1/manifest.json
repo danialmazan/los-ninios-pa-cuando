@@ -3,6 +3,13 @@
   "budget_gzip_total": 1572864,
   "files": [
     {
+      "path": "figures/born.json",
+      "bytes": 6455,
+      "gzip": 2499,
+      "budget_gzip": 153600,
+      "sha256": "6e8f6390d8c5df5803968a15a2f3216d50998efb8de526dea2eba3de89ff78b0"
+    },
+    {
       "path": "figures/f01.json",
       "bytes": 4077,
       "gzip": 1763,
@@ -60,10 +67,10 @@
     },
     {
       "path": "figures/f09.json",
-      "bytes": 4277,
-      "gzip": 1899,
+      "bytes": 4284,
+      "gzip": 1900,
       "budget_gzip": 153600,
-      "sha256": "72ac9eee3583fbd035fa3797d7704627c8b17e1a0463b54cd6fe858b9422c9dc"
+      "sha256": "bfb54360c2f6ad5a5e3708899622f82629af8d77f4b443b937736425545e6041"
     },
     {
       "path": "figures/f10.json",
@@ -73,13 +80,6 @@
       "sha256": "97c9e8c554864e7b454f065e4442ba9fa7bcfa14e1c4746d8255f4ace740a7f1"
     },
     {
-      "path": "figures/f11.json",
-      "bytes": 1553,
-      "gzip": 873,
-      "budget_gzip": 153600,
-      "sha256": "9a679180ab1812fe4816e9073a20f9bc82d19db9e42b8a9bfe1f2e69607c7284"
-    },
-    {
       "path": "figures/f12.json",
       "bytes": 16703,
       "gzip": 4244,
@@ -87,11 +87,18 @@
       "sha256": "a55a30ce7d6997b4a14b4bcdbc7925e300a2275d41626bad405f59b6580e1074"
     },
     {
-      "path": "meta/tokens.json",
-      "bytes": 16609,
-      "gzip": 2160,
+      "path": "meta/methods.json",
+      "bytes": 5043,
+      "gzip": 1300,
       "budget_gzip": 153600,
-      "sha256": "0205a9ed3ef7a1a2dbba49f5d737382ef5dcc9da8e2bf35de2ac76c6b7b5fb22"
+      "sha256": "73bf5cd7f9afc8c0a0a3814d2473398422c322bfbeee01287e3b63175dfa4988"
+    },
+    {
+      "path": "meta/tokens.json",
+      "bytes": 17282,
+      "gzip": 2183,
+      "budget_gzip": 153600,
+      "sha256": "0d9fe2356bc0d221e2c4d29745282e4dd8eb63619f46e6732feedc8d052f8970"
     }
   ]
 }

@@ -38,7 +38,7 @@ export type Origin = (typeof REGIONS)[number];
 export interface F09 {
   births: { year: number[]; total: number[]; foreign: number[]; abroad: (number | null)[]; foreign_births: number[]; abroad_births: (number | null)[] };
   year: number[]; all: number[]; spain: number[]; contribution: number[]; tfr: Record<Origin, number[]>;
-  countries: { before: [number, number]; latest: [number, number]; iso: string[]; births: number[]; from: (number | null)[]; to: number[]; spain: number };
+  countries: { before: [number, number]; latest: [number, number]; iso: string[]; births: number[]; from: (number | null)[]; to: number[]; spain: [number, number] };
   provenance: Provenance;
 }
 /** Code 0 is the whole of Spain; the rest are INE's region codes. Each measure is [code][year]. */
@@ -50,8 +50,8 @@ export interface F10 {
   gap: { wanted: number[]; have: number[]; gap: number[]; kind: Kind[]; fewer: (number | null)[] };
   reasons: { id: string[]; before: number[]; latest: number[] }; provenance: Provenance;
 }
-/** Conceptions per month from January of year `from`; `start` and `end` are [year, month]. */
-export interface F11 { from: number; conceptions: number[]; start: [number, number]; end: [number, number]; effect: { introduction: number; cancellation: number }; study: string; provenance: Provenance }
+/** children[i][j]: children per woman so far, at age first_age + j, for women born in year[i]. */
+export interface Born { year: number[]; first_age: number; children: number[][]; provenance: Provenance }
 
 export const ORDERS = ["first", "second", "third_plus", "all"] as const;
 export type Order = (typeof ORDERS)[number];

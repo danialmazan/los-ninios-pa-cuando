@@ -41,7 +41,7 @@ function Body({ data }: { data: F09 }) {
   const [by, setBy] = useParam<By>("madre", "lugar", parseBy);
   const [as, setAs] = useParam<As>("medida", "pct", parseAs);
   const origin = REGIONS.find((r) => ORIGIN[r] === param)!;
-  const { countries: c } = data, end = data.year.length - 1, year = data.year[end];
+  const { countries: c } = data;
   const name = (iso: string) => countryName(iso, lang);
   const picked = c.iso.map((_, i) => i).slice(0, many === "todos" ? undefined : TOP_COUNTRIES).sort((a, b) => c.to[b] - c.to[a]);
   const window = ([a, b]: [number, number]) => `${a}–${b}`;
@@ -56,9 +56,9 @@ function Body({ data }: { data: F09 }) {
     },
     paises: {
       axis: t.axis.paises(window(c.latest)), file: "paises",
-      csv: () => [t.csv.paises, ...c.iso.map((iso, i) => [name(iso), window(c.before), c.from[i], window(c.latest), c.to[i], c.births[i]])],
-      table: () => [[t.country, window(c.before), window(c.latest)], ...picked.map((i) => [name(c.iso[i]), two(c.from[i]), two(c.to[i])])],
-      legend: [{ label: window(c.before), color: "var(--muted)" }, { label: window(c.latest), color: "var(--abroad)" }],
+      csv: () => [t.csv.paises, [name("ES"), window(c.before), c.spain[0], window(c.latest), c.spain[1], null], ...c.iso.map((iso, i) => [name(iso), window(c.before), c.from[i], window(c.latest), c.to[i], c.births[i]])],
+      table: () => [[t.country, window(c.before), window(c.latest)], [name("ES"), ...c.spain.map(two)], ...picked.map((i) => [name(c.iso[i]), two(c.from[i]), two(c.to[i])])],
+      legend: [{ label: window(c.before), color: "var(--muted)" }, { label: window(c.latest), color: "var(--abroad)" }, { label: `${name("ES")}, ${window(c.latest)}`, color: "var(--spain)" }],
     },
     nacimientos: {
       axis: t.axis.nacimientos[as], file: "nacimientos-madre",
@@ -84,11 +84,6 @@ function Body({ data }: { data: F09 }) {
       {view === "nacimientos" && <Births data={data} by={by} as={as} />}
       {view === "hijos" && <>
         <ul className="keys"><li><svg viewBox="0 0 20 14" aria-hidden="true"><rect className="abroad-band" width="20" height="14" /></svg>{t.bandKey}</li></ul>
-        <dl className="facts">
-          <div><dt>{t.adds(two(data.contribution[0]))}</dt><dd>{two(data.contribution[end])}</dd></div>
-          <div><dt>{t.share(year, pct(data.births.abroad[data.births.year.indexOf(2007)]!, lang))}</dt><dd>{pct(data.births.abroad[data.births.abroad.length - 1]!, lang)}</dd></div>
-        </dl>
-        <p className="note"><strong>{t.scenarioLabel}.</strong> {t.scenario(year, two(data.spain[end]), two(data.all[end]))}</p>
       </>}
       <p className="source"><strong>{tier}{all.kind.observed}.</strong> {note} {t.padron} {all.source}: {t.source}</p>
       <ChartMenu file={views.file} csv={views.csv} table={views.table}
@@ -131,8 +126,8 @@ function Lines({ data, origin }: { data: F09; origin: Origin }) {
         const national = above && clear(line, a, whole, false) > top ? foot + 20 : top;
         const names = [
           { text: t.national, x: a, y: national, color: "var(--ink)" },
-          { text: t.spain, x: a, y: !above && clear(line, a, t.spain, true) < foot ? top - 20 : foot, color: "var(--spain)" },
-          { text: who, x: clamp(b, LEFT + halfWidth(who, 8.6), W - halfWidth(who, 8.6)), y: clamp(clear(line, b, who, above), 12, H - BOTTOM - 6), color: "var(--abroad)" },
+          { text: t.spain, x: a, y: !above && clear(line, a, t.spain, true) < foot ? top - 20 : foot, color: "var(--spain-ink)" },
+          { text: who, x: clamp(b, LEFT + halfWidth(who, 8.6), W - halfWidth(who, 8.6)), y: clamp(clear(line, b, who, above), 12, H - BOTTOM - 6), color: "var(--abroad-ink)" },
         ];
         const value = (v: string, s: number[], i: number, up: boolean) => { const cx = clamp(x(i), LEFT + 18, W - 18); return { x: cx, y: clear(s, cx, v, up) }; };
         return <>
@@ -144,7 +139,7 @@ function Lines({ data, origin }: { data: F09; origin: Origin }) {
           {year.filter((y) => y % 5 === 0).map((y) => <text key={y} className="tick" x={x(y - year[0])} y={H - 8} textAnchor="middle">{y}</text>)}
           {origin === "abroad" && [most, n].map((i) => { const v = `+${two(contribution[i])}`; return <text key={i} className="label quiet halo" {...value(v, spain, i, false)} textAnchor="middle">{v}</text>; })}
           {[0, n].map((i) => <g key={i}><circle className="dot abroad" cx={x(i)} cy={Y(line[i])} r="5" /><text className="label halo" {...value(two(line[i]), line, i, up(i))} textAnchor="middle">{two(line[i])}</text></g>)}
-          {names.map((m) => <text key={m.text} className="label halo" x={m.x} y={m.y} textAnchor="middle"><tspan style={{ fill: m.color }}>● </tspan>{m.text}</text>)}
+          {names.map((m) => <text key={m.text} className="label halo" x={m.x} y={m.y} textAnchor="middle" style={{ fill: m.color }}>{m.text}</text>)}
           {hover != null && <path className="cross" d={`M${x(hover)} ${TOP}V${H - BOTTOM}`} />}
         </>;
       }}
@@ -152,42 +147,39 @@ function Lines({ data, origin }: { data: F09; origin: Origin }) {
   );
 }
 
+/** One row per country of birth, from the first period to the last. Spain comes first, and its line goes down through the rest. */
 function Countries({ data, picked, name }: { data: F09; picked: number[]; name: (iso: string) => string }) {
   const t = useT().f09, all = useT(), lang = useLang(), c = data.countries;
-  const row = 30, top = 52, H = top + row * picked.length + 30, two = (v: number | null) => (v == null ? all.noData : num(v, lang, 2));
-  const max = Math.max(...picked.flatMap((i) => [c.to[i], c.from[i] ?? 0])) + .15, spain = `${t.spain}: ${two(c.spain)}`;
-  const window = ([a, b]: [number, number]) => `${a}–${b}`;
-  const left = (W: number) => (W < 560 ? 104 : 190), X = (v: number, W: number) => left(W) + (v / max) * (W - left(W) - 14);
-  const mid = (k: number) => top + k * row + row / 2, both = picked.findIndex((i) => c.from[i] != null); // the first row with both years is the key
+  const rows = [{ iso: "ES", from: c.spain[0] as number | null, to: c.spain[1] }, ...picked.map((i) => ({ iso: c.iso[i], from: c.from[i], to: c.to[i] }))];
+  const row = 30, top = 30, H = top + row * rows.length + 30, two = (v: number | null) => (v == null ? all.noData : num(v, lang, 2));
+  const max = Math.max(...rows.flatMap((r) => [r.to, r.from ?? 0])) + .15, window = ([a, b]: [number, number]) => `${a}–${b}`;
+  const left = (W: number) => (W < 560 ? 104 : 190), X = (v: number, W: number) => left(W) + (v / max) * (W - left(W) - 14), mid = (k: number) => top + k * row + row / 2;
   return (
-    <Plot heights={[H, H]} label={`${picked.map((i) => `${name(c.iso[i])}: ${c.from[i] == null ? "" : `${two(c.from[i])} → `}${two(c.to[i])}`).join("; ")}. ${t.spain}: ${two(c.spain)}.`}
-      at={(_, __, y) => { const k = Math.floor((y - top) / row); return k >= 0 && k < picked.length ? k : null; }}
-      tip={(k, W) => { const i = picked[k], from = c.from[i]; return { x: (X(c.to[i], W) + X(from ?? c.to[i], W)) / 2, y: mid(k) - 4, content: <>
-        <b>{name(c.iso[i])}</b><span>{window(c.before)}: {two(from)}</span><span>{window(c.latest)}: {two(c.to[i])}</span></> }; }}>
+    <Plot heights={[H, H]} label={`${rows.map((r) => `${name(r.iso)}: ${r.from == null ? "" : `${two(r.from)} → `}${two(r.to)}`).join("; ")}.`}
+      at={(_, __, y) => { const k = Math.floor((y - top) / row); return k >= 0 && k < rows.length ? k : null; }}
+      tip={(k, W) => { const r = rows[k]; return { x: (X(r.to, W) + X(r.from ?? r.to, W)) / 2, y: mid(k) - 4, content: <>
+        <b>{name(r.iso)}</b><span>{window(c.before)}: {two(r.from)}</span><span>{window(c.latest)}: {two(r.to)}</span></> }; }}>
       {(W, _, hover) => {
-        const x = (v: number) => X(v, W), bottom = top + row * picked.length;
-        // The two periods are named over the first row that has both: side by side, however close its dots are.
+        const x = (v: number) => X(v, W), bottom = top + row * rows.length;
+        // The two periods are named over Spain's row: side by side, however close its dots are.
         const brief = ([a, b]: [number, number]) => (W < 560 ? `${a}–${b % 100}` : `${a}–${b}`), now = brief(c.latest), then = brief(c.before);
-        const thenStart = both < 0 ? 0 : Math.min(x(c.from[picked[both]]!) - halfWidth(then, 9), W - 2 * halfWidth(then, 9)), nowEnd = both < 0 ? 0 : Math.min(x(c.to[picked[both]]) + halfWidth(now, 9), thenStart - 8);
+        const thenStart = Math.min(x(c.spain[0]) - halfWidth(then, 9), W - 2 * halfWidth(then, 9)), nowEnd = Math.min(x(c.spain[1]) + halfWidth(now, 9), thenStart - 8);
         return <>
           {hover != null && <rect className="wash" x="0" y={top + hover * row} width={W} height={row} />}
           {Array.from({ length: Math.floor(max) + 1 }, (_, v) => <g key={v}><path className="grid" d={`M${x(v)} ${top - 4}V${bottom}`} /><text className="tick" x={x(v)} y={bottom + 18} textAnchor="middle">{v}</text></g>)}
-          <path className="ref" d={`M${x(c.spain)} ${top - 30}V${bottom}`} />
-          <text className="label quiet" x={Math.min(x(c.spain) - 4, W - 2 * halfWidth(spain))} y={top - 38}>{spain}</text>
-          {picked.map((i, k) => {
-            const y = mid(k), from = c.from[i], to = c.to[i];
+          <path className="ref" d={`M${x(c.spain[1])} ${mid(0)}V${bottom}`} />
+          {rows.map((r, k) => {
+            const y = mid(k), who = r.iso === "ES" ? "spain" : "abroad";
             return (
-              <g key={c.iso[i]}>
-                <text className="name" x={left(W) - 10} y={y + 5} textAnchor="end">{(W < 560 && t.short[c.iso[i]]) || name(c.iso[i])}</text>
-                {from != null && <><path className="change abroad" d={`M${x(from)} ${y}H${x(to)}`} /><circle className="dot before" cx={x(from)} cy={y} r="4.5" /></>}
-                <circle className="dot abroad" cx={x(to)} cy={y} r="6" />
+              <g key={r.iso}>
+                <text className={r.iso === "ES" ? "label" : "name"} x={left(W) - 10} y={y + 5} textAnchor="end">{(W < 560 && t.short[r.iso]) || name(r.iso)}</text>
+                {r.from != null && <><path className={`change ${who}`} d={`M${x(r.from)} ${y}H${x(r.to)}`} /><circle className="dot before" cx={x(r.from)} cy={y} r="4.5" /></>}
+                <circle className={`dot ${who}`} cx={x(r.to)} cy={y} r="6" />
               </g>
             );
           })}
-          {both >= 0 && <>
-            <text className="label halo" x={nowEnd} y={mid(both) - 11} textAnchor="end">{now}</text>
-            <text className="label quiet halo" x={thenStart} y={mid(both) - 11}>{then}</text>
-          </>}
+          <text className="label halo" x={nowEnd} y={mid(0) - 13} textAnchor="end">{now}</text>
+          <text className="label quiet halo" x={thenStart} y={mid(0) - 13}>{then}</text>
         </>;
       }}
     </Plot>

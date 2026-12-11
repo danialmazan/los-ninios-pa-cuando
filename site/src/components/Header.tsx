@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { BUILT, useT, type ChapterId, type Lang } from "../i18n";
+import { BUILT, useLang, useT, type ChapterId, type Lang } from "../i18n";
+import { pagePath, yearQuery, type PageId } from "../lib/paths";
 import { plain } from "../lib/tokens";
 import { useLocationTick } from "../lib/url";
 import { Logo } from "./Logo";
@@ -25,9 +26,9 @@ function useActiveChapter(): ChapterId | null {
   return active;
 }
 
-/** Three bars that open the list of chapters. Escape, a click outside or choosing one closes it. */
-function Menu() {
-  const t = useT(), active = useActiveChapter();
+/** Three bars that open the list of chapters and the methodology. Escape, a click outside or choosing one closes it. */
+function Menu({ page }: { page: PageId }) {
+  const t = useT(), lang = useLang(), home = page === "article" ? "" : pagePath("article", lang) + yearQuery(), active = useActiveChapter();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLElement>(null), button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -43,17 +44,18 @@ function Menu() {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={open ? "M5.5 5.5l13 13M18.5 5.5l-13 13" : "M4 6.5h16M4 12h16M4 17.5h16"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
       </button>
       <ul id="chapters" hidden={!open}>
-        {BUILT.map((id) => <li key={id}><a href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{plain(t.chapters[id])}</a></li>)}
+        {BUILT.map((id) => <li key={id}><a href={`${home}#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{plain(t.chapters[id])}</a></li>)}
+        <li className="apart"><a href={pagePath("methods", lang) + yearQuery()} aria-current={page === "methods" ? "page" : undefined}>{t.methods}</a></li>
       </ul>
     </nav>
   );
 }
 
 /** Slim row, always visible. */
-export function Header({ lang }: { lang: Lang }) {
+export function Header({ lang, page = "article" }: { lang: Lang; page?: PageId }) {
   const t = useT();
   useLocationTick();
-  const base = import.meta.env.BASE_URL, here = location.search + location.hash;
+  const here = location.search + location.hash;
   const toTop = (e: React.MouseEvent) => {
     e.preventDefault();
     history.replaceState(history.state, "", location.pathname + location.search);
@@ -67,16 +69,16 @@ export function Header({ lang }: { lang: Lang }) {
           <span>Daniel Almazán</span>
         </a>
         <span className="slash" aria-hidden="true">/</span>
-        <a className="brand" href="#inicio" onClick={toTop} aria-label={t.toTop}><span>{t.title}</span><Logo /></a>
+        <a className="brand" {...(page === "article" ? { href: "#inicio", onClick: toTop, "aria-label": t.toTop } : { href: pagePath("article", lang) + yearQuery() })}><span>{t.title}</span><Logo /></a>
         <div className="tools">
           <nav className="lang" aria-label={t.language}>
-            <a href={base + here} lang="es" hrefLang="es" aria-current={lang === "es" ? "page" : undefined} aria-label="ES, español">ES</a>
-            <a href={`${base}en/${here}`} lang="en" hrefLang="en" aria-current={lang === "en" ? "page" : undefined} aria-label="EN, English">EN</a>
+            <a href={pagePath(page, "es") + here} lang="es" hrefLang="es" aria-current={lang === "es" ? "page" : undefined} aria-label="ES, español">ES</a>
+            <a href={pagePath(page, "en") + here} lang="en" hrefLang="en" aria-current={lang === "en" ? "page" : undefined} aria-label="EN, English">EN</a>
           </nav>
           <button type="button" className="theme" onClick={toggleTheme} aria-label={t.theme} title={t.theme}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M12 5v14a7 7 0 0 0 0-14z" fill="currentColor" /></svg>
           </button>
-          <Menu />
+          <Menu page={page} />
         </div>
       </div>
     </header>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E4EDE8">
+<title>Methodology and sources · ¿Y los niños pa’ cuándo?</title>
+<meta name="description" content="How the charts in ¿Y los niños pa’ cuándo? were made: where the data come from, the calculations behind them and their limitations.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Methodology and sources · ¿Y los niños pa’ cuándo?">
+<meta property="og:description" content="How the charts in ¿Y los niños pa’ cuándo? were made: where the data come from, the calculations behind them and their limitations.">
+<meta property="og:url" content="https://danielalmazan.com/los-ninios-pa-cuando/en/methodology/">
+<meta property="og:site_name" content="¿Y los niños pa’ cuándo?">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<!-- The social image and its tags are added in Phase 4d. -->
+<link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg">
+<link rel="canonical" href="https://danielalmazan.com/los-ninios-pa-cuando/en/methodology/">
+<link rel="alternate" hreflang="es" href="https://danielalmazan.com/los-ninios-pa-cuando/metodologia/">
+<link rel="alternate" hreflang="en" href="https://danielalmazan.com/los-ninios-pa-cuando/en/methodology/">
+<link rel="alternate" hreflang="x-default" href="https://danielalmazan.com/los-ninios-pa-cuando/metodologia/">
+<link rel="preload" as="fetch" crossorigin href="%BASE_URL%data/v1/figures/f05.json">
+<!-- Light unless the reader chose dark on this site before. -->
+<script>try{if(localStorage.getItem("los-ninos-tema")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#16254E"}}catch(e){}</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/methods-page.tsx"></script>
+<!-- danielalmazan.com support footer. The home link is already in our header. -->
+<script src="https://danielalmazan.com/assets/site-footer/v1/site-footer.js" defer data-placement="auto" data-home="off" data-project-es="¿Y los niños pa’ cuándo?" data-project-en="¿Y los niños pa’ cuándo?"></script>
+<!-- Cloudflare Web Analytics -->
+<script id="cf-analytics-loader">
+(() => {
+  try {
+    if (localStorage.getItem("exclude_cf_analytics") === "1") return;
+  } catch { /* Storage unavailable: retain normal analytics. */ }
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return; /* no analytics in local development */
+  if (document.querySelector('script[src^="https://static.cloudflareinsights.com/beacon.min.js"]')) return;
+  const beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.setAttribute("data-cf-beacon", '{"token": "7e557ad432574707b8ba15bdd75c688e"}');
+  document.body.appendChild(beacon);
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

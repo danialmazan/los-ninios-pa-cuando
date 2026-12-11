@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useFigure, type F05, type Sizes } from "../data";
 import { useLang, useT } from "../i18n";
 import { useWidth, usePlayback } from "../lib/hooks";
@@ -6,10 +6,12 @@ import { fill } from "../lib/tokens";
 import { readParam, useReader, useYearParam } from "../lib/url";
 import { XYears } from "./chart";
 import { ChartMenu } from "./ChartMenu";
-import { FigureHead, Hatch, PlayButton, useHatchId, Waiting } from "./figure";
+import { FigureHead, Fold, Hatch, HatchKey, PlayButton, useHatchId, Waiting } from "./figure";
+import { Page } from "./Page";
 
-const ID = "cien-mujeres", FROM = 1940, TO = 1973;
-/** 1973 is the last birth year with data. Family sizes are drawn from the largest to none. */
+/** The years in the headline (docs/DECISIONS.md, Years). The data go on to 1973. */
+const ID = "cien-mujeres", FROM = 1940, TO = 1970;
+/** Family sizes are drawn from the largest to none. */
 const DOWN = [3, 2, 1, 0] as const;
 
 /** F05: one hundred women by birth year, as pages of the family register. */
@@ -70,7 +72,7 @@ function Women({ data, head }: { data: F05; head: React.ReactNode }) {
         <li><HatchKey />{t.hatched(...hatched)}</li>
         <li><svg viewBox="0 0 20 14" aria-hidden="true"><rect x=".5" y=".5" width="19" height="13" className="blank" /></svg>{t.pending(data.pending.from, data.pending.to)}</li>
       </ul>
-      <details className="why"><summary>{t.why}</summary>{t.because.map((p) => <p key={p}>{p}</p>)}</details>
+      <Fold title={t.why} text={t.because} />
       <p className="source">{t.note} {all.source}: {t.source}</p>
       <ChartMenu file="cien-mujeres" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: `${t.born} ${born}. ${kind}.`, source: `${t.note} ${all.source}: ${t.source}`, section: ID,
@@ -78,22 +80,6 @@ function Women({ data, head }: { data: F05; head: React.ReactNode }) {
     </>
   );
 }
-
-function HatchKey() {
-  const id = useHatchId();
-  return <svg viewBox="0 0 20 14" aria-hidden="true"><defs><Hatch id={id} /></defs><rect width="20" height="14" style={{ fill: "var(--k2)" }} /><rect width="20" height="14" fill={`url(#${id})`} /></svg>;
-}
-
-/** One woman: a register page with a line filled in for each child, up to three. */
-const Page = memo(function Page({ k, x = 0, y = 0, hatch }: { k: number; x?: number; y?: number; hatch?: string }) {
-  return (
-    <g className={`page k${k}${hatch ? " modelled" : ""}`} transform={`translate(${x} ${y})`}>
-      <rect className="paper" x=".7" y=".7" width="24.6" height="31.6" rx="1.6" />
-      {hatch && k > 0 && <rect x=".7" y=".7" width="24.6" height="31.6" rx="1.6" fill={`url(#${hatch})`} />}
-      {[9, 16.5, 24].map((v, i) => <path key={v} className={i < k ? "line filled" : "line"} d={`M5.5 ${v}h15`} />)}
-    </g>
-  );
-});
 
 function Pages({ women, modelled, label }: { women: Sizes; modelled: boolean; label: string }) {
   const id = useHatchId();

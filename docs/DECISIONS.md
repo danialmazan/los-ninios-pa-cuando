@@ -93,7 +93,7 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
 ## Site
 
 - **Language.** Spanish first: the site always opens in ES. The English translation is complete, including the methodology.
-- **Title and address.** The brand "¿Y los niños pa' cuándo?" is not translated. The tagline is "Más tarde, menos o ninguno" / "Later, fewer or none". The address is `danielalmazan.com/los-ninos-pa-cuando/`.
+- **Title and address.** The brand "¿Y los niños pa' cuándo?" is not translated. The tagline, "Más tarde, menos o ninguno" / "Later, fewer or none", is not shown in the opening (11 December 2026). The address is `danielalmazan.com/los-ninios-pa-cuando/` (changed from `los-ninos-pa-cuando` on 11 December 2026).
 - **Quality bar.** Visually stunning and led by charts, easy for the general public, and rich in data.
 - **Visual rules.**
   - The headline states the finding, with notes placed directly on the chart.
@@ -113,18 +113,27 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
   - **Later, Fewer, None.** Three form checkboxes under each headline mark what the figure explains. Wherever the three words appear, in texts and charts, each has its colour and its own underline (11 December 2026): ochre and an arrow for **Later**, the families' blue and three shortening bars for **Fewer**, magenta and a dotted line for **None**.
   - **The seal** lights up year by year, with that year's children per woman, on hover or tap. The highlight is the green of its lines, darker and thicker.
   - **The reader's year** is always the same dark green, in the field, on the axes and in the curves, and always written "1990 (tu año)".
-  - **Born in Spain** is violet in the figures that compare it with **Born abroad** and with all women, which is ink.
+  - **Born in Spain** is violet in the figures that compare it with **Born abroad** and with all women, which is ink. In the country chart, Spain is the first row, in bold and violet.
   - **Other countries** in F01 have a colour each (France blue, Sweden yellow, Greece light blue, Germany black, Japan white, Portugal red, Italy green, South Korea orange). Eight colours can't all be told apart by everyone, so each dot has an outline and its name.
+  - **Other countries inside the chart.** Their names and lines are drawn over F01, each on its own line, so the chart keeps its width when they are switched on (11 December 2026).
+  - **Line labels** are written in the colour of their line, with no dot beside them. The text colours are slightly darker than the lines, for contrast.
+  - **Selectors** look like buttons: a row of joined buttons with the active one filled in (11 December 2026).
+  - **Numbers aren't repeated** above a chart that already shows them. Nor are they listed under it, and a hint saying how to use a chart is only kept where the chart can't be used without it.
+  - **Choosing on the chart.** Where a chart follows one value, such as the age in F07, the reader picks it by clicking or tapping the chart, with no play button or slider. The chart is a slider for the keyboard and screen readers.
   - **Line breaks.** Titles and subtitles run wider (34 and 80 characters) and are no longer balanced.
 - **Personal entry point.** The reader's birth year is asked for (optionally) in the opening and carries through the **Cohort** charts. The article closes with a "Tu año" card for that birth year, shareable as an image.
+  - **The card** (11 December 2026) is a register page: the year, its births and children per woman, its stroke on the seal, and a hundred women born that year. Up to 1973 they are drawn by family size and compared with women born in 1940 (1940 itself, with 1970). From 1974 they are drawn with or without children, at the latest age with data, and compared with women born in 1960 at the same age. Before any year is typed it shows 1990 as an example.
+  - After it, "Lo que aún no sabemos" lists what the data can't say: why, how younger women will end up, and men.
 - **Chapter menu.** A three-bar button in the fixed bar opens a floating list of chapters (11 December 2026). The bar no longer shows their names.
 - **Years to compare** (11 December 2026). Every figure follows the same order:
-  1. A year the data choose: the last year at 2.1 children per woman (1980), the last birth year with complete data (1973), or the first and last birth years with data at 35 (1960 and 1990).
-  2. If the data don't choose one, a year ending in 0 or 5 (women born in 1940).
+  1. A year the data choose: the last year at 2.1 children per woman (1980), or the first and last birth years with data at 35 (1960 and 1990).
+  2. If the data don't choose one, a year ending in 0 or 5. Family sizes compare women born in 1940 and 1970 (1970 replaced 1973, the last birth year with data, on 11 December 2026).
   3. The reader's year is the second comparison wherever it has data.
 
   Calendar-year figures (F01, F02, F03) all start from 1980. 2008, the last peak in births, stays in F02's text.
 - **Chart menu.** Each chart has a link to the current view, a PNG and a CSV, with **Modelled** values flagged.
+- **Methodology page** (11 December 2026). One page per language, `/metodologia/` and `/en/methodology/`, linked from the menu, the footer and the end of the article. Its numbers come from `exports/web/v1/meta/methods.json`.
+- **No cheque-bebé on the site** (11 December 2026). The user took out its chapter (F11). The analysis stays in the pipeline. With it goes the site's only **Cause**, so every figure is a **Component**, a **Correlate** or has no tier.
 - **Site form.** A long-form article with normal scrolling and a chapter menu, not a scroll story ([ADR 0003](adr/0003-long-form-article-not-scroll-story.md)).
   - Each figure stands alone, with its own controls, step or play animations, URL state and share menu, and works in light and dark.
   - The frontend base is a_todo_gasto, plus the header and home crumb from the current guidelines.

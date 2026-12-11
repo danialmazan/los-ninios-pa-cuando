@@ -8,6 +8,16 @@ import { TOKENS } from "../lib/tokens";
 const COPIES = 8, RADIUS = 122, SCALE = 0.62;
 const STEP = 80, HOLD = 1400; // ms per year, and on the last one before starting again
 
+/** One closed curve per year: its births at each age, repeated around a circle and turned slightly from year to year. */
+export const sealStrokes = (data: F03) => data.rate.all.map((rate, i) => {
+  const n = rate.length, pts: string[] = [];
+  for (let c = 0; c < COPIES; c++) for (let j = 0; j < n; j++) {
+    const a = ((c + j / n) / COPIES) * 2 * Math.PI + i * 0.0155, r = RADIUS + SCALE * rate[j];
+    pts.push(`${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`);
+  }
+  return `M${pts.join("L")}Z`;
+});
+
 /** The opening seal. Each stroke is one year's age curve, repeated around a circle and turned
  *  slightly from year to year, as in the engraved patterns of official documents.
  *  Hovering (or tapping) lights the years up one by one, with their children per woman. */
@@ -16,14 +26,7 @@ export const Seal = memo(function Seal({ data }: { data?: F03 }) {
   const { data: trend } = useFigure<F01>("f01");
   const [at, setAt] = useState<number | null>(null);
   const loop = useRef(false), pointer = useRef("");
-  const strokes = useMemo(() => data?.rate.all.map((rate, i) => {
-    const n = rate.length, pts: string[] = [];
-    for (let c = 0; c < COPIES; c++) for (let j = 0; j < n; j++) {
-      const a = ((c + j / n) / COPIES) * 2 * Math.PI + i * 0.0155, r = RADIUS + SCALE * rate[j];
-      pts.push(`${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`);
-    }
-    return `M${pts.join("L")}Z`;
-  }), [data]);
+  const strokes = useMemo(() => data && sealStrokes(data), [data]);
 
   const end = data ? data.year.length - 1 : 0;
   useEffect(() => {
