@@ -1,0 +1,63 @@
+# Checks the site and publishes it to GitHub Pages: danielalmazan.com/los-ninios-pa-cuando/
+# (the address comes from the repository's name). The data come from the R pipeline, which is run
+# by hand because the raw files are never committed; here they are only checked and published.
+name: Check and publish
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: site
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      # Copies exports/web/v1 into the site, stopping if a file doesn't match the manifest, then checks the texts against the data.
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5.0.0
+        if: github.event_name != 'pull_request'
+        with:
+          path: site/dist
+  browser:
+    # Every page in light and dark, on desktop and two phone sizes, with the runner's installed Chrome.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run test:e2e
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: [build, browser]
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

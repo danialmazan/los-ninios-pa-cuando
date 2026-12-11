@@ -58,6 +58,8 @@ The images for sharing are drawn from the exports with Chrome. Run this after th
 npm --prefix site run social
 ```
 
+On GitHub, `.github/workflows/pages.yml` runs the same tests and the browser tests on every push to `main`, and publishes `site/dist` to GitHub Pages only if they all pass.
+
 Numbers in the site's texts are never typed by hand: `site/src/i18n.ts` uses `{token}` names from `exports/web/v1/meta/tokens.json`. Claims written in words ("one baby in ten") are checked against the data in `site/src/content.test.ts`.
 
 ## Data

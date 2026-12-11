@@ -147,5 +147,6 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
 - **Languages.** Internal docs, code and comments are in English. The site uses Spain Spanish and British English.
 - **Repository.**
   - Local git on `main`, with no remote until the user says so.
-  - The repository goes public at launch, with its own GitHub Pages workflow (the a_todo_gasto pattern).
+  - The repository goes public at launch, with its own GitHub Pages workflow (the a_todo_gasto pattern). It is named `los-ninios-pa-cuando`, as the address.
+  - **Publishing** (12 December 2026). On every push to `main`, the workflow checks the texts against the data, builds the site and runs the browser tests. It publishes only if all of them pass. It never runs the R pipeline: the exports are committed and only checked.
   - Raw and licence-restricted data are never committed.

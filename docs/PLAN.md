@@ -136,8 +136,10 @@ The final order and headlines are set in Phase 3. Each figure stands alone, with
 
 ### Launch: only with Daniel's explicit go-ahead
 
-- Create `danialmazan/los-ninos-pa-cuando` and push. The repo is public at launch.
-- Run the Pages workflow and check the live site.
+- Look at `validation/hfd_comparison.csv` before the repo goes public.
+- Create `danialmazan/los-ninios-pa-cuando` and push. The repo is public at launch. The name must match the address: danielalmazan.com serves each repository's Pages at `/<repository>/`.
+- Set the repository's Pages source to GitHub Actions. The workflow, `.github/workflows/pages.yml`, was written 12 December 2026 and its steps pass on a fresh clone.
+- Check the live site, and the link previews in WhatsApp and elsewhere.
 - Add the project to the homepage catalogue, in Daniel's separate `Web` folder.
 
 ### After launch
