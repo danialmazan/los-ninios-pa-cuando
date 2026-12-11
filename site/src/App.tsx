@@ -1,0 +1,44 @@
+import { useEffect } from "react";
+import { Ages } from "./components/Ages";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { HundredWomen } from "./components/HundredWomen";
+import { Rich } from "./components/Mark";
+import { Opening } from "./components/Opening";
+import { BUILT, LangCtx, useT, type ChapterId, type Lang } from "./i18n";
+
+/** The figures of each chapter, in reading order. */
+const FIGURES: Partial<Record<ChapterId, React.ComponentType[]>> = {
+  "mas-tarde": [Ages],
+  "menos-o-ninguno": [HundredWomen],
+};
+
+export function App({ lang }: { lang: Lang }) {
+  // With an #anchor, scroll again once the figures have their real height.
+  useEffect(() => {
+    if (!location.hash) return;
+    const go = () => document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const timers = [0, 400].map((ms) => setTimeout(go, ms));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+  return (
+    <LangCtx.Provider value={lang}>
+      <Header lang={lang} />
+      <main>
+        <Opening />
+        {BUILT.map((id) => <Chapter key={id} id={id} />)}
+      </main>
+      <Footer />
+    </LangCtx.Provider>
+  );
+}
+
+function Chapter({ id }: { id: ChapterId }) {
+  const t = useT();
+  return (
+    <section className="chapter" id={id} aria-labelledby={`${id}-t`}>
+      <h2 id={`${id}-t`}><Rich text={t.chapters[id]} /></h2>
+      {FIGURES[id]?.map((F, i) => <F key={i} />)}
+    </section>
+  );
+}

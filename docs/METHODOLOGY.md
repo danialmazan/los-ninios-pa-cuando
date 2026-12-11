@@ -126,7 +126,7 @@ The VID tempo-and-parity-adjusted figure (1.27 in 2022) is drawn as a benchmark 
    - The nationality stand-in is within 0.003 of birthplace in 2007–2012. Foreign nationals were under 3% of residents before 2002.
    - For all women, our figure matches HFD's within 0.008 for every birth year 1960–1978.
 2. **Tilting.** Survey weights are multiplied by exp(λ·k), where k is the woman's number of children, and rescaled to the same total. λ is chosen so the weighted mean equals the target. This is the smallest change to the weights, in Kullback–Leibler terms, that meets the target.
-3. **Range.** The calibrated shares are **Modelled**. The unadjusted survey shares are the other edge of the range shown.
+3. **Range.** The calibrated shares are **Modelled**. The unadjusted survey shares are the other edge of the range. The chart shows the calibrated shares; the methodology page gives both.
 
 **Back-test.** Women born 1962–1966 are in both the 2018 survey and the 2011 census. Calibrated exactly as above, the survey's pooled shares come within 2.4 points of the census on every family size (`validation/calibration_backtest.csv`):
 

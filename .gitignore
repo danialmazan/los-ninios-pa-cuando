@@ -7,3 +7,7 @@ renv/staging/
 node_modules/
 dist/
 .local/
+# Site: data copied from exports/ at build time, and test output
+site/public/data/
+playwright-report/
+test-results/

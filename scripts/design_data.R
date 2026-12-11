@@ -5,13 +5,7 @@
 
 suppressMessages({library(data.table); library(targets)})
 
-# Whole women out of 100: largest remainders, so every birth year adds up to 100.
-to_100 <- function(p) {
-  x <- 100 * p / sum(p); f <- floor(x)
-  i <- order(-(x - f))[seq_len(100 - sum(f))]
-  f[i] <- f[i] + 1
-  as.integer(f)
-}
+source("R/export.R") # to_100()
 
 fs <- tar_read(family_sizes)
 sizes <- c("none", "one", "two", "three_plus")

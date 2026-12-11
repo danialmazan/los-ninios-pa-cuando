@@ -81,6 +81,7 @@ region_tfr <- function(bca, map, women_birthplace_jan) {
   tot <- b[, .(all = sum(births)), by = .(year, age)]
   known <- b[!is.na(region)]
   known <- merge(known, tot, by = c("year", "age"))
+  known[, births := as.numeric(births)] # integer births would drop the fractions below
   known[, births := births * all / sum(births), by = .(year, age)][, all := NULL]
   kk <- rbind(known[region != "Oceanía", .(births = sum(births)), by = .(year, age, region)],
               known[region != "España", .(births = sum(births), region = "Extranjero"), by = .(year, age)],

@@ -91,9 +91,10 @@ age_percentiles <- function(am, probs = c(0.1, 0.25, 0.5, 0.75, 0.9)) {
   data.table::dcast(out, year + order ~ paste0("p", 100 * p), value.var = "age")
 }
 
-# Shares of births to mothers under 20 and aged 40+ (all records).
+# Shares of births to mothers under 20 and aged 40+, among records with a
+# known age (only one birth in 1979 and one in 2013 lack it).
 age_tail_shares <- function(births_age_order) {
-  births_age_order[, .(births = sum(births), under20 = sum(births[age <= 19L]) / sum(births),
+  births_age_order[!is.na(age), .(births = sum(births), under20 = sum(births[age <= 19L]) / sum(births),
                        over40 = sum(births[age >= 40L]) / sum(births)), by = year][order(year)]
 }
 

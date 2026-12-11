@@ -156,8 +156,8 @@ Cut order if time runs short (DECISIONS): F12 first, then F11. Each can be remov
   - ES: Uno de cada tres bebés tiene madre nacida en el extranjero, pero eso apenas sube la cifra nacional: 0,01 hijos
   - EN: One baby in three has a mother born abroad, yet that barely lifts the national figure: by 0.01 children
 - **Dek:**
-  - ES: Las nacidas en el extranjero tienen 1,19 hijos por mujer, cerca del 1,09 de las nacidas en España. En 2007 tenían 1,69. La bajada se produce dentro de cada país de origen, no por un cambio de origen.
-  - EN: Women born abroad have 1.19 children per woman, close to the 1.09 of Spain-born women. In 2007 it was 1.69. The fall happened within each country of origin, not through a change in where women come from.
+  - ES: Las nacidas en el extranjero tienen 1,19 hijos por mujer, cerca del 1,09 de las nacidas en España. En 2007 tenían 1,70. La bajada se produce dentro de cada país de origen, no por un cambio de origen.
+  - EN: Women born abroad have 1.19 children per woman, close to the 1.09 of Spain-born women. In 2007 it was 1.70. The fall happened within each country of origin, not through a change in where women come from.
 - **Chart:** region and country selector. The "Spain-born only" **Scenario** is available. Flag the 2025 Padrón break. Before 2007 there is only the series of births to **Foreign national** mothers.
 - **Labels:** **Observed**; **Component** for the contribution and the mix split. **Explains:** which women.
 - **Tokens:** born_abroad_share_2007, born_abroad_share_latest, tfr_born_abroad_2007, tfr_born_abroad_latest, tfr_spain_born_latest, abroad_contribution_latest.

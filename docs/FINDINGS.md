@@ -49,7 +49,7 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 
 **F09 Born abroad.**
 - **Share of births:** births to mothers born abroad rose from 21.6% (2007) to 34.4% (2025). Births to foreign nationals were 3.3% in 1996.
-- **Children per woman:** women born abroad had 1.69 in 2007 and 1.19 in 2025; Spain-born women had 1.31 and 1.09.
+- **Children per woman:** women born abroad had 1.70 in 2007 and 1.19 in 2025; Spain-born women had 1.31 and 1.09.
 - **Effect on the national figure:** women born abroad raise it by only 0.01 now, down from 0.07–0.08 in 2007–08.
 - **Mix vs within** (**Component**): their fall is almost all within countries (−0.45), not a change of country mix (−0.02).
 - **By country:** from 3.70 (Mali, 2023–25) to 0.67 (Chile).
@@ -91,3 +91,5 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 
 - **9 December 2026, F01:** the signed-off draft said Japan was below Spain in 2024. It was above (1.14 against 1.10); among the peers, only South Korea was lower.
 - **9 December 2026, F12:** Extremadura's share of births to mothers born abroad is 13% (13.45%), not 14%.
+- **10 December 2026, F09:** women born abroad had 1.70 children per woman in 2007, not 1.69. A rounding error dropped fractions of births when records with no birthplace were shared out. No other text figure changed.
+- **10 December 2026, F03:** the shares of births to mothers under 20 and aged 40 or over now cover 1979 and 2013. One birth with no recorded age had blanked each of those years.

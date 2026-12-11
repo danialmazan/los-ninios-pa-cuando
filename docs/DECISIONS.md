@@ -103,12 +103,13 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
   - One idea per screen, with detail on demand.
 - **Visual direction: "Libro de familia"** (chosen 10 December 2026 over "Parchís"; both are in `design/directions.html`). The site looks like the official family register, without its coat of arms or cover.
   - **Type.** Ibarra Real Nova for the title, headlines and large numbers. Commissioner for text and labels.
-  - **Light and dark.** Light is the inside page, pale green paper with blue ink. Dark is the cover, blue with gold lines.
+  - **Light and dark.** Light is the inside page, pale green paper with blue ink. Dark is the cover, blue with gold lines. The site opens in light; dark is the reader's choice (11 December 2026).
   - **Family sizes.** One, two and three or more are steps of one blue; none is stamp magenta, which is used for nothing else. In dark mode the blues run the other way, so three or more is always the step that stands out most.
-  - **Observed, Modelled and missing.** **Observed** is solid ink, **Modelled** is hatched or dashed, and missing data is an empty dashed field.
+  - **Observed, Modelled and missing.** **Observed** is solid ink, **Modelled** is lightly hatched or dashed, and missing data is an empty dashed field.
   - **"100 women".** One hundred register pages, with a line filled in for each child.
   - **Many years at once.** Every year is a fine line and the chosen year is bold. The opening seal is drawn from the same age curves.
-  - **Later, Fewer, None.** Three form checkboxes under each headline mark what the figure explains.
+  - **Later, Fewer, None.** Three form checkboxes under each headline mark what the figure explains. Wherever the three words appear, in texts and charts, each has its colour and its own underline (11 December 2026): ochre and an arrow for **Later**, the families' blue and three shortening bars for **Fewer**, magenta and a dotted line for **None**.
+  - **The seal** lights up year by year, with that year's children per woman, on hover or tap.
 - **Personal entry point.** The reader's birth year is asked for (optionally) in the opening and carries through the **Cohort** charts. The article closes with a "Tu año" card for that birth year, shareable as an image.
 - **Chart menu.** Each chart has a link to the current view, a PNG and a CSV, with **Modelled** values flagged.
 - **Site form.** A long-form article with normal scrolling and a chapter menu, not a scroll story ([ADR 0003](adr/0003-long-form-article-not-scroll-story.md)).

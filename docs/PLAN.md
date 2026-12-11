@@ -1,6 +1,6 @@
 # Implementation plan (Phase 1)
 
-Status: signed off 8 December 2026. Progress: Phase 2 findings and the Phase 3a outline signed off 9 December 2026; direction A, "Libro de familia", chosen 10 December 2026, which closes Phase 3. Next is Phase 4, the build, with the 17 December survey release alongside. It turns [DECISIONS.md](DECISIONS.md) and [METHODOLOGY.md](METHODOLOGY.md) into concrete work. There is no day-by-day schedule. Each phase ends with a sign-off from Daniel.
+Status: signed off 8 December 2026. Progress: Phase 2 findings and the Phase 3a outline signed off 9 December 2026; direction A, "Libro de familia", chosen 10 December 2026, which closes Phase 3. Phase 4, the build, started 10 December 2026: the site's frame, the shared chart parts, F03 and F05 are done. The other figures follow in story order, with the 17 December survey release alongside. It turns [DECISIONS.md](DECISIONS.md) and [METHODOLOGY.md](METHODOLOGY.md) into concrete work. There is no day-by-day schedule. Each phase ends with a sign-off from Daniel.
 
 ## 1. Repository layout
 
@@ -112,13 +112,13 @@ The final order and headlines are set in Phase 3. Each figure stands alone, with
 
 ### Phase 4: build
 
-- **4a. Copy and rebrand.**
+- **4a. Copy and rebrand.** Done 10 December 2026, except the methodology link (4c) and the Pages workflow (at launch).
   - Copy a_todo_gasto into `site/` and strip its content.
   - Header to the current guidelines: icon + "Daniel Almazán /" + title + logo; ES/EN toggle.
   - Footer with the remote footer script and the methodology link.
   - Cloudflare analytics snippet.
   - Base path `/los-ninos-pa-cuando/`, ES at `/`, EN at `/en/`.
-- **4b. Figures.**
+- **4b. Figures.** F03 and F05 done 10 December 2026, as the pattern for the rest. Chapters appear in the menu once they have figures (`CHAPTERS` in `site/src/i18n.ts`).
   - Shared chart primitives: axes, annotation, observed/modelled styling, tier badge, interval bands, too-few-cases state, chart menu.
   - Then F01–F12 in story order.
 - **4c. Text.** ES and EN text, the methodology page in both languages, and sources with download dates.

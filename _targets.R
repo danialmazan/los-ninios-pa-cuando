@@ -168,6 +168,25 @@ list(
                                   f01_peers, f07_childless, f10_reasons, f08_scenario)),
   tar_target(tokens_json, write_tokens(tokens), format = "file"),
 
+  # Web exports ----------------------------------------------------------------
+  tar_target(lock_file, "data/sources.lock.json", format = "file"),
+  tar_target(sources_file, "config/sources.yml", format = "file"),
+  tar_target(fig_f03, write_figure(figure_f03(asfr, births_age_months, f03_tails,
+    provenance(c("^mnp/nacim_", "^ine/t56934"), lock_file, sources_file))), format = "file"),
+  tar_target(fig_f05, write_figure(figure_f05(family_sizes,
+    provenance(c("cen91_per_2", "cen11_personas_nacional", "Mujeres_Individual", "^mnp/nacim_", "^ine/t56934"), lock_file, sources_file))), format = "file"),
+  tar_target(fig_f01, write_figure(figure_f01(f01_long_run, f01_peers, f01_covid,
+    provenance(c("^ine/t1407", "^mnp/nacim_", "^hfd/HFD", "^hfd/ESPstffout", "^eurostat/demo_find"), lock_file, sources_file))), format = "file"),
+  tar_target(fig_f02, write_figure(figure_f02(f02_split,
+    provenance(c("^mnp/nacim_", "^ine/t56934"), lock_file, sources_file))), format = "file"),
+  tar_target(fig_f04, write_figure(figure_f04(f04_timing,
+    provenance(c("^mnp/nacim_", "^ine/t56934", "^hfd/HFD"), lock_file, sources_file))), format = "file"),
+  tar_target(fig_f06, write_figure(figure_f06(family_sizes,
+    provenance(c("cen91_per_2", "cen11_personas_nacional", "Mujeres_Individual", "^mnp/nacim_", "^ine/t56934"), lock_file, sources_file))), format = "file"),
+  tar_target(fig_f07, write_figure(figure_f07(f07_childless,
+    provenance(c("Mujeres_Individual", "Mujeres_Tabla_Hijos", "^mnp/nacim_", "^ine/t56934"), lock_file, sources_file))), format = "file"),
+  tar_target(web_manifest, write_manifest(c(tokens_json, fig_f01, fig_f02, fig_f03, fig_f04, fig_f05, fig_f06, fig_f07)), format = "file"),
+
   # Official and external series ------------------------------------------
   tar_target(ine_tfr, ine_indicator(ine_1407_file)),
   tar_target(ine_mab, ine_indicator(ine_1579_file)),

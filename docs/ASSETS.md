@@ -4,7 +4,7 @@ Non-original assets and their licences (AGENTS.md).
 
 ## Fonts
 
-The site uses Ibarra Real Nova and Commissioner, self-hosted through @fontsource. In the Phase 3b sketches (`design/directions.html`) the fonts load from Google Fonts.
+The site uses Ibarra Real Nova and Commissioner, self-hosted through `@fontsource-variable/ibarra-real-nova` and `@fontsource-variable/commissioner` (both 5.3.1, OFL-1.1). In the Phase 3b sketches (`design/directions.html`) the fonts load from Google Fonts.
 
 | Font | Use | Licence | Source |
 |---|---|---|---|
