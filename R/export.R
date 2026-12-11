@@ -132,7 +132,8 @@ figure_f04 <- function(timing, sources) {
 
 # F06: for every pair of birth years, the part of the change in completed
 # fertility due to childlessness. The rest is due to smaller families.
-# none[[i]][[j]] is for year[i] -> year[i + j].
+# none[[i]][[j]] is for year[i] -> year[i + j]. Four decimals, so that the
+# differences the site works out round to the same figures as the text tokens.
 figure_f06 <- function(family_sizes, sources) {
   lev <- family_sizes[role == "level"][order(birth_year)]
   y <- lev$birth_year
@@ -141,8 +142,8 @@ figure_f06 <- function(family_sizes, sources) {
   stopifnot(nrow(pairs) == length(y) * (length(y) - 1) / 2, all(abs(pairs$none + pairs$fewer - pairs$change) < 1e-9))
   list(
     id = "f06", tier = "component", units = list(ccf = "children per woman", none = "children per woman"),
-    year = y, ccf = round(lev$ccf, 3), kind = lev$status,
-    none = lapply(i, function(a) I(round(pairs[from == y[a]][order(to), none], 3))),
+    year = y, ccf = round(lev$ccf, 4), kind = lev$status,
+    none = lapply(i, function(a) I(round(pairs[from == y[a]][order(to), none], 4))),
     provenance = list(sources = sources, caveats = c("survey_calibrated_to_register"))
   )
 }

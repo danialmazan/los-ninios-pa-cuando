@@ -8,10 +8,10 @@ export type Part = 0 | 1 | 2;
  *  an arrow for later, shortening bars for fewer, an empty dashed line for none. */
 export const Mark = ({ part, children }: { part: Part; children: React.ReactNode }) => <span className={`mark p${part}`}>{children}</span>;
 
-/** A text with its {numbers} filled in and its [later:words] marked. */
+/** A text with its {numbers} filled in and its [later:words] marked. Year ranges stay on one line. */
 export function Rich({ text }: { text: string }) {
   const lang = useLang();
-  return <>{fill(text, lang).split(/(\[\w+:[^\]]+\])/).map((s, i) => {
+  return <>{fill(text, lang).replace(/(\d)–(?=\d)/g, "$1\u2060–\u2060").split(/(\[\w+:[^\]]+\])/).map((s, i) => {
     const m = /^\[(\w+):([^\]]+)\]$/.exec(s);
     return m ? <Mark key={i} part={PARTS.indexOf(m[1]) as Part}>{m[2]}</Mark> : s;
   })}</>;

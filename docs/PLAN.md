@@ -118,7 +118,7 @@ The final order and headlines are set in Phase 3. Each figure stands alone, with
   - Footer with the remote footer script and the methodology link.
   - Cloudflare analytics snippet.
   - Base path `/los-ninos-pa-cuando/`, ES at `/`, EN at `/en/`.
-- **4b. Figures.** F03 and F05 done 10 December 2026, as the pattern for the rest. Chapters appear in the menu once they have figures (`CHAPTERS` in `site/src/i18n.ts`).
+- **4b. Figures.** F03 and F05 done 10 December 2026, as the pattern for the rest. F01, F02, F04, F06 and F07 built 11 December 2026, which completes chapters 1–3. Still to build: F08, F09, F12, F10 and F11. Chapters appear in the menu once they have figures (`CHAPTERS` in `site/src/i18n.ts`).
   - Shared chart primitives: axes, annotation, observed/modelled styling, tier badge, interval bands, too-few-cases state, chart menu.
   - Then F01–F12 in story order.
 - **4c. Text.** ES and EN text, the methodology page in both languages, and sources with download dates.

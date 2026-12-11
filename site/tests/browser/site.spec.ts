@@ -24,7 +24,7 @@ test("opens in Spanish with the numbers filled in and no errors", async ({ page 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("¿Y los niños pa’ cuándo?");
   await expect(page.locator(".strokes path")).toHaveCount(51);
   await expect(page.locator(".pages .page")).toHaveCount(100);
-  await expect(page.locator(".plot .ghost")).toHaveCount(51);
+  await expect(page.locator("#edad .ghost")).toHaveCount(51);
   expect(await page.locator("body").innerText()).not.toMatch(/[{}]|undefined|NaN/);
   expect(errs).toEqual([]);
 });
@@ -89,7 +89,7 @@ test("the reader's birth year moves the chart and is explained when there are no
   await box.fill("1962");
   await expect(note).toHaveText("Marcado: mujeres nacidas en 1962.");
   await expect(page.locator(".born-in .year")).toHaveText("1962");
-  await expect(page.getByRole("button", { name: "Tu año, 1962" })).toBeVisible();
+  await expect(page.locator("#cien-mujeres").getByRole("button", { name: "Tu año, 1962" })).toBeVisible();
   await expect(page).toHaveURL(/y=1962/);
   await box.fill("1977"); await expect(note).toContainText("17 de diciembre");
   await box.fill("1992"); await expect(note).toContainText("aún pueden tener hijos");
@@ -102,7 +102,75 @@ test("ages: order, year and the missing-data fix", async ({ page }) => {
   await expect(page.locator(".facts dd").first()).not.toHaveText("sin dato");
   await page.getByRole("radio", { name: "Segundo" }).check();
   await expect(page).toHaveURL(/hijo=2/);
-  await expect(page.locator(".plot svg")).toHaveAttribute("aria-label", /Edad mediana al segundo hijo: 27,/);
+  await expect(page.locator("#edad .plot svg")).toHaveAttribute("aria-label", /Edad mediana al segundo hijo: 27,/);
+});
+
+test("the number: Spain and the other countries", async ({ page }) => {
+  await page.goto("./?y=1964");
+  await expect(page.locator(".yours")).toContainText("En 1964, el año en que naciste: 3,02 hijos por mujer.");
+  await page.getByRole("radio", { name: "Otros países, 2024" }).check();
+  await expect(page).toHaveURL(/vista=paises/);
+  await expect(page.locator("#hijos-por-mujer .plot svg")).toHaveAttribute("aria-label", /España, 1,10; Corea del Sur, 0,75/);
+});
+
+test("births split: both comparisons add up on the page", async ({ page }) => {
+  await page.goto("./");
+  const chart = page.locator("#nacimientos .plot svg");
+  await expect(chart).toHaveAttribute("aria-label", /2008, 519\.000; .*−33\.000; Son mayores, −64\.000; .*−100\.000; .*321\.000/);
+  await page.getByRole("radio", { name: "1976 → 2025" }).check();
+  await expect(chart).toHaveAttribute("aria-label", /Hay más mujeres.*\+113\.000/);
+});
+
+test("timing: three steps", async ({ page }) => {
+  await page.goto("./");
+  const fig = page.locator("#efecto-del-retraso");
+  await expect(fig.locator(".later-gap")).toHaveCount(1);
+  await fig.getByRole("radio", { name: "1. La cifra" }).check();
+  await expect(fig.locator(".later-gap, .later-band")).toHaveCount(0);
+  await expect(page).toHaveURL(/paso=1/);
+});
+
+test("none or fewer: the split matches the headline and follows the years chosen", async ({ page }) => {
+  await page.goto("./");
+  const fig = page.locator("#menos-o-ninguno-parte");
+  await expect(fig.locator(".step")).toHaveText("Las nacidas en 1973 tuvieron 1,17 hijos menos que las nacidas en 1940:");
+  await expect(fig.locator(".split li b")).toHaveText(["−0,95", "−0,22"]);
+  const [from, to] = [fig.getByRole("combobox").nth(0), fig.getByRole("combobox").nth(1)];
+  await from.selectOption("1960"); await to.selectOption("1965");
+  await expect(fig.locator(".step")).toContainText("nacidas en 1965");
+  await expect(page).toHaveURL(/de=1960/);
+  await from.selectOption("1970"); // the second year has to stay after the first
+  await expect(to).toHaveValue("1971");
+  await from.selectOption("1907"); await to.selectOption("1940"); // smaller families, but also fewer women without children
+  await expect(fig.locator(".split li b")).toHaveText(["−0,17", "+0,29"]);
+  await expect(fig.locator(".split li em")).toHaveText(["", ""]);
+  await expect(fig).toContainText("Una parte sube la media y la otra la baja.");
+});
+
+test("still childless: age, birth year and ages with no data yet", async ({ page }) => {
+  await page.goto("./");
+  const fig = page.locator("#sin-hijos-a-los-35"), value = fig.locator(".readout b");
+  await expect(value).toHaveText(["37", "24"]);
+  await fig.locator("input[type=range]").fill("44");
+  await expect(value).toHaveText(["22", "17"]);
+  await page.getByLabel("¿En qué año naciste?").fill("1990");
+  await expect(value).toHaveText(["–", "17"]);
+  await expect(fig.locator(".readout")).toContainText("aún sin datos a esa edad");
+});
+
+test("every figure can be saved as an image and as data", async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(navigator, "canShare", { value: undefined }); });
+  await page.goto("./");
+  await expect(page.locator(".chart-menu")).toHaveCount(7);
+  for (const menu of await page.locator(".chart-menu").all()) {
+    const png = page.waitForEvent("download"); await menu.getByRole("button", { name: "Compartir" }).click();
+    expect(readFileSync(await (await png).path()).length).toBeGreaterThan(30_000);
+    const csv = page.waitForEvent("download"); await menu.getByRole("button", { name: "CSV" }).click();
+    expect(readFileSync(await (await csv).path(), "utf8")).not.toMatch(/undefined|NaN/);
+    await menu.getByRole("button", { name: "Ver tabla" }).click();
+    expect(await menu.locator("table").innerText()).not.toMatch(/undefined|NaN/);
+    await page.waitForTimeout(300); // Chrome drops the 11th download when they come within about a second
+  }
 });
 
 test("switching language keeps the view", async ({ page }) => {

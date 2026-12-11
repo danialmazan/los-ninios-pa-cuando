@@ -39,10 +39,10 @@
     },
     {
       "path": "figures/f06.json",
-      "bytes": 17157,
-      "gzip": 5167,
+      "bytes": 19406,
+      "gzip": 6403,
       "budget_gzip": 153600,
-      "sha256": "730320d88ca27fdf927f8a315113839aaecbbda6471785f786942c11dc99d910"
+      "sha256": "a8ba43fdaa4f0fcf21335e6b046a7fd439fe700c8921e19b0ecc2545e9eee969"
     },
     {
       "path": "figures/f07.json",

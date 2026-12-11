@@ -1,10 +1,11 @@
-import { useCallback, useMemo, useState } from "react";
+import { memo, useMemo } from "react";
 import { ORDERS, useFigure, type F03, type Order } from "../data";
 import { useLang, useT } from "../i18n";
 import { num, pct } from "../lib/format";
-import { useWidth, usePlayback } from "../lib/hooks";
+import { usePlayback } from "../lib/hooks";
 import { fill } from "../lib/tokens";
 import { useParam, useYearParam } from "../lib/url";
+import { Plot, YAxis, clamp, halfWidth, path } from "./chart";
 import { ChartMenu } from "./ChartMenu";
 import { Choice, FigureHead, PlayButton, Waiting } from "./figure";
 
@@ -61,36 +62,29 @@ function AgesChart({ data }: { data: F03 }) {
 
 const LEFT = 34, TOP = 34, BOTTOM = 62;
 const ticksFor = (max: number) => { const step = [10, 20, 25, 50].find((s) => max / s < 5) ?? 50; return Array.from({ length: Math.floor(max / step) + 1 }, (_, i) => i * step); };
-const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 function Curves({ data, order, year }: { data: F03; order: Order; year: number }) {
   const all = useT(), t = all.f03, lang = useLang();
-  const [box, W] = useWidth<HTMLDivElement>();
-  const [hover, setHover] = useState<number | null>(null);
-  const H = W < 560 ? 310 : 420, n = data.age.length, step = (W - LEFT) / n, a0 = data.age[0];
-  const rates = data.rate[order], cur = rates[year - data.year[0]], base = rates[BASE - data.year[0]];
+  const n = data.age.length, a0 = data.age[0], rates = data.rate[order];
+  const cur = rates[year - data.year[0]], base = rates[BASE - data.year[0]];
   const max = useMemo(() => Math.max(...rates.flat()) * 1.01, [rates]);
-  const X = useCallback((j: number) => LEFT + (j + 0.5) * step, [step]);
-  const Y = useCallback((v: number) => TOP + (H - TOP - BOTTOM) * (1 - v / max), [H, max]);
-  const line = useCallback((r: number[]) => `M${r.map((v, j) => `${X(j).toFixed(1)} ${Y(v).toFixed(1)}`).join("L")}`, [X, Y]);
-  const ghosts = useMemo(() => rates.map((r, i) => <path key={i} className="ghost" d={line(r)} />), [rates, line]);
-  const peak = (r: number[]) => { const j = r.indexOf(Math.max(...r)); return [X(j), Y(r[j])]; };
-  const [px, py] = peak(cur), [bx, by] = peak(base);
   const median = data.percentiles[order].p50[year - data.year[0]];
-  const mx = median == null ? null : LEFT + (median - a0) * step;
   const medianText = `${t.median[order]}: ${median == null ? all.noData : num(median, lang, 1)}`;
-  const half = medianText.length * 3.9; // rough half width, to keep the label inside the chart
-  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    const j = Math.floor((e.clientX - e.currentTarget.getBoundingClientRect().left - LEFT) / step);
-    setHover(j >= 0 && j < n ? j : null);
-  };
+  const stepOf = (W: number) => (W - LEFT) / n;
   return (
-    <div className="plot" ref={box}>
-      {W > 0 && (
-        <svg className="chart-svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={`${t.axis[order]}, ${year}. ${medianText}.`}
-          onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={() => setHover(null)}>
-          {ticksFor(max).map((v) => <g key={v}><path className="grid" d={`M${LEFT} ${Y(v)}H${W}`} /><text className="tick" x={LEFT - 7} y={Y(v) + 4} textAnchor="end">{v}</text></g>)}
-          {ghosts}
+    <Plot heights={[310, 420]} label={`${t.axis[order]}, ${year}. ${medianText}.`}
+      at={(x, W) => { const j = Math.floor((x - LEFT) / stepOf(W)); return j >= 0 && j < n ? j : null; }}
+      tip={(j, W) => ({ x: LEFT + (j + 0.5) * stepOf(W), content: <>
+        <b>{t.old(data.age[j])}</b><span>{year}: {t.per(num(cur[j], lang, 1))}</span>{year !== BASE && <span>{BASE}: {t.per(num(base[j], lang, 1))}</span>}
+      </> })}>
+      {(W, H, hover) => {
+        const step = stepOf(W), X = (j: number) => LEFT + (j + 0.5) * step, Y = (v: number) => TOP + (H - TOP - BOTTOM) * (1 - v / max);
+        const line = (r: number[]) => path(r.map((v, j) => [X(j), Y(v)]));
+        const peak = (r: number[]) => { const j = r.indexOf(Math.max(...r)); return [X(j), Y(r[j])]; };
+        const [px, py] = peak(cur), [bx, by] = peak(base), mx = median == null ? null : LEFT + (median - a0) * step, half = halfWidth(medianText);
+        return <>
+          <YAxis ticks={ticksFor(max)} y={Y} left={LEFT} width={W} />
+          <Ghosts rates={rates} W={W} H={H} line={line} />
           <path className="wash" d={`${line(cur)}L${X(n - 1)} ${Y(0)}L${X(0)} ${Y(0)}Z`} />
           {year !== BASE && <path className="compare" d={line(base)} />}
           <path className="current" d={line(cur)} />
@@ -103,15 +97,13 @@ function Curves({ data, order, year }: { data: F03; order: Order; year: number }
             <text className="label" x={clamp(mx, half, W - half)} y={Y(0) + 47} textAnchor="middle">{medianText}</text>
           </g>}
           {hover != null && <path className="cross" d={`M${X(hover)} ${TOP}V${Y(0)}`} />}
-        </svg>
-      )}
-      {hover != null && (
-        <div className="tip" style={{ left: clamp(X(hover), 84, W - 84) }}>
-          <b>{t.old(data.age[hover])}</b>
-          <span>{year}: {t.per(num(cur[hover], lang, 1))}</span>
-          {year !== BASE && <span>{BASE}: {t.per(num(base[hover], lang, 1))}</span>}
-        </div>
-      )}
-    </div>
+        </>;
+      }}
+    </Plot>
   );
 }
+
+/** One fine line per year. Only redrawn when the size or the birth order changes. */
+const Ghosts = memo(function Ghosts({ rates, line }: { rates: number[][]; W: number; H: number; line: (r: number[]) => string }) {
+  return <>{rates.map((r, i) => <path key={i} className="ghost" d={line(r)} />)}</>;
+}, (a, b) => a.rates === b.rates && a.W === b.W && a.H === b.H);

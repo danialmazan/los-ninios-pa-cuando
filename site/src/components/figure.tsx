@@ -3,13 +3,13 @@ import { useLang, useT } from "../i18n";
 import { fill } from "../lib/tokens";
 import { Explains, Rich, type Part } from "./Mark";
 
-export function FigureHead({ title, dek, explains }: { title: string; dek: string; explains: Part[] }) {
+export function FigureHead({ title, dek, explains }: { title: string; dek: string; explains?: Part[] }) {
   const lang = useLang();
   return (
     <div className="head">
       <h3>{fill(title, lang)}</h3>
       <p className="dek"><Rich text={dek} /></p>
-      <Explains parts={explains} />
+      {explains && <Explains parts={explains} />}
     </div>
   );
 }

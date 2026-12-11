@@ -87,8 +87,9 @@ Cut order if time runs short (DECISIONS): F12 first, then F11. Each can be remov
   - ES: Sin el efecto del retraso, España seguiría por debajo de 1,3 hijos por mujer
   - EN: Without the effect of postponement, Spain would still be below 1.3 children per woman
 - **Dek:**
-  - ES: Tener los hijos más tarde rebaja la cifra de cada año, pero poco: en 2022–2025, la cifra ajustada queda entre 1,12 y 1,26.
-  - EN: Having children later lowers each year's figure, but only a little: in 2022–2025 the adjusted figure is between 1.12 and 1.26.
+  - ES: Tener los hijos más tarde rebaja la cifra de cada año. En los noventa la rebajó mucho; en 2022–2025, poco: la cifra ajustada queda entre 1,12 y 1,26.
+  - EN: Having children later lowers each year's figure. In the nineties it lowered it a lot; in 2022–2025, only a little: the adjusted figure is between 1.12 and 1.26.
+  - Changed on 11 December 2026, after sign-off: the signed-off dek said "only a little" for every year, but the chart shows a gap of 0.51 children per woman in 1991.
 - **Chart:** step through the explanation. Show the band, not a line. Mark 2024–2025 as single-method years.
 - **Labels:** **Modelled**, **Component**. **Explains:** **Later**, and shows it is not the main story.
 - **Tokens:** adjusted_min_2022_latest, adjusted_max_2022_latest, later_2015_2019_low, later_2015_2019_high.

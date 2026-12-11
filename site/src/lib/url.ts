@@ -41,7 +41,7 @@ export function useParam<T extends string>(key: string, fallback: T, parse: (v: 
   return [value, set] as const;
 }
 
-const yearIn = (raw: string | null, from: number, to: number) => (raw && /^\d{4}$/.test(raw) && +raw >= from && +raw <= to ? +raw : null);
+const yearIn = (raw: string | null, from: number, to: number) => (raw && /^\d{1,4}$/.test(raw) && +raw >= from && +raw <= to ? +raw : null);
 
 /** A year that can change many times a second while playing or dragging. The URL is only written
  *  once it settles: Safari blocks pages that call replaceState more than 100 times in 30 seconds. */
@@ -56,6 +56,9 @@ export function useYearParam(key: string, fallback: number, from: number, to: nu
   useEffect(() => () => clearTimeout(timer.current), []);
   return [year, set] as const;
 }
+
+/** The same for an age. */
+export const useNumberParam = useYearParam;
 
 /** The reader's birth year, shared by every birth-year figure. */
 export const BIRTH_MIN = 1907, BIRTH_MAX = 2010;

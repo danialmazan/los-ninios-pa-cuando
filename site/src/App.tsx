@@ -1,16 +1,22 @@
 import { useEffect } from "react";
 import { Ages } from "./components/Ages";
+import { BirthsSplit } from "./components/BirthsSplit";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { HundredWomen } from "./components/HundredWomen";
 import { Rich } from "./components/Mark";
+import { NoneFewer } from "./components/NoneFewer";
 import { Opening } from "./components/Opening";
+import { StillChildless } from "./components/StillChildless";
+import { Timing } from "./components/Timing";
+import { Trend } from "./components/Trend";
 import { BUILT, LangCtx, useT, type ChapterId, type Lang } from "./i18n";
 
 /** The figures of each chapter, in reading order. */
 const FIGURES: Partial<Record<ChapterId, React.ComponentType[]>> = {
-  "mas-tarde": [Ages],
-  "menos-o-ninguno": [HundredWomen],
+  "la-cifra": [Trend, BirthsSplit],
+  "mas-tarde": [Ages, Timing],
+  "menos-o-ninguno": [HundredWomen, NoneFewer, StillChildless],
 };
 
 export function App({ lang }: { lang: Lang }) {
@@ -38,6 +44,7 @@ function Chapter({ id }: { id: ChapterId }) {
   return (
     <section className="chapter" id={id} aria-labelledby={`${id}-t`}>
       <h2 id={`${id}-t`}><Rich text={t.chapters[id]} /></h2>
+      {t.bridges[id] && <p className="bridge"><Rich text={t.bridges[id]} /></p>}
       {FIGURES[id]?.map((F, i) => <F key={i} />)}
     </section>
   );
