@@ -26,6 +26,20 @@ export interface F06 { year: number[]; ccf: number[]; kind: Kind[]; none: number
 /** childless[i][j]: women out of 100 born in year[i] with no children at age first_age + j. */
 export interface F07 { year: number[]; first_age: number; kind: Kind[]; childless: number[][]; women: number[]; provenance: Provenance }
 
+/** Values by education level, in the order of `edu` (low, medium, high), for each group of birth years. */
+interface ByEducation { edu: number[][]; all: number[]; scenario: number[]; mix: number; within: number }
+export interface F08 { edu: string[]; from: number[]; to: number[]; kind: Kind[]; share: number[][]; women: number[][]; none: ByEducation; ccf: ByEducation; provenance: Provenance }
+export const REGIONS = ["abroad", "africa", "south_america", "central_america", "north_america", "asia", "europe"] as const;
+export type Origin = (typeof REGIONS)[number];
+export interface F09 {
+  births: { year: number[]; foreign: number[]; abroad: (number | null)[] };
+  year: number[]; all: number[]; spain: number[]; contribution: number[]; tfr: Record<Origin, number[]>;
+  countries: { before: [number, number]; latest: [number, number]; iso: string[]; births: number[]; from: (number | null)[]; to: number[]; spain: number };
+  provenance: Provenance;
+}
+/** Code 0 is the whole of Spain; the rest are INE's region codes. Each measure is [code][year]. */
+export interface F12 { year: number[]; code: number[]; tfr: number[][]; mab: number[][]; abroad: (number | null)[][]; provenance: Provenance }
+
 export const ORDERS = ["first", "second", "third_plus", "all"] as const;
 export type Order = (typeof ORDERS)[number];
 export interface F03 {

@@ -1,6 +1,7 @@
 # Web exports (docs/PLAN.md section 2): one JSON file per figure under
 # exports/web/v1/figures/, plus a manifest with checksums and size budgets.
-# Output is deterministic: no timestamps and fixed rounding.
+# Output is deterministic: no timestamps and fixed rounding. Numbers keep more
+# decimals than the site shows, so that rounding them again gives the right figure.
 
 WEB_DIR <- "exports/web/v1"
 FIGURE_BUDGET_GZ <- 150 * 1024
@@ -158,9 +159,81 @@ figure_f07 <- function(childless, sources) {
     id = "f07", tier = NA, units = list(childless = "percent of women"),
     year = as.integer(names(by)), first_age = min(x$age),
     kind = vapply(by, function(d) d$status[1], "", USE.NAMES = FALSE),
-    childless = unname(lapply(by, function(d) I(round(100 * d$childless, 1)))),
+    childless = unname(lapply(by, function(d) I(round(100 * d$childless, 2)))),
     women = vapply(by, function(d) min(d$women), numeric(1), USE.NAMES = FALSE),
     provenance = list(sources = sources, caveats = c("survey_calibrated_to_register"))
+  )
+}
+
+# F08: childlessness and children per woman by education, for groups of birth
+# years from `base` on. `scenario` gives every group the education mix of `base`.
+figure_f08 <- function(pooled, split, sources, base = "1941-1945") {
+  edu <- c("low", "medium", "high")
+  x <- pooled[version %in% c("census", "calibrated") & group >= base][order(group, match(edu3, edu))]
+  g <- unique(x$group)
+  stopifnot(nrow(x) == 3L * length(g), all(x[, abs(sum(share) - 1), by = group]$V1 < 1e-9))
+  by_edu <- function(col, digits, k = 1) unname(lapply(split(x[[col]], x$group), function(v) round(k * v, digits)))
+  total <- function(col, mix) unname(vapply(split(x, x$group), function(d) sum(d[[col]] * mix(d)), numeric(1)))
+  own <- function(d) d$share
+  first <- function(d) x[group == base, share]
+  parts <- split[from == base & to == g[length(g)]]
+  list(
+    id = "f08", tier = "correlate", units = list(none = "percent of women", ccf = "children per woman", share = "percent of women"),
+    edu = edu,
+    from = as.integer(substr(g, 1, 4)), to = as.integer(substr(g, 6, 9)),
+    kind = ifelse(x[, .SD[1], by = group]$version == "calibrated", "modelled", "observed"),
+    share = by_edu("share", 2, 100), women = by_edu("women", 0),
+    none = list(edu = by_edu("none", 2, 100), all = round(100 * total("none", own), 2), scenario = round(100 * total("none", first), 2),
+                mix = round(100 * parts[measure == "none", mix], 1), within = round(100 * parts[measure == "none", within], 1)),
+    ccf = list(edu = by_edu("ccf", 2), all = round(total("ccf", own), 2), scenario = round(total("ccf", first), 2),
+               mix = round(parts[measure == "ccf", mix], 2), within = round(parts[measure == "ccf", within], 2)),
+    provenance = list(sources = sources, caveats = c("survey_calibrated_to_register", "correlate_not_cause", "scenario_modelled"))
+  )
+}
+
+# F09: women born abroad. Regions as in METHODOLOGY section 8.
+F09_REGIONS <- c(abroad = "Extranjero", africa = "\u00c1frica", south_america = "Sudam\u00e9rica", central_america = "Centro Am\u00e9rica y Caribe",
+                 north_america = "Am\u00e9rica del Norte", asia = "Asia", europe = "Europa sin Espa\u00f1a")
+# INE's country names to ISO codes; the site names them in each language.
+ISO2 <- c(
+  Alemania = "DE", Argelia = "DZ", Argentina = "AR", Bangladesh = "BD", "B\u00e9lgica" = "BE", Bolivia = "BO", Brasil = "BR", Bulgaria = "BG",
+  Chile = "CL", China = "CN", Colombia = "CO", Cuba = "CU", Ecuador = "EC", "Estados Unidos de Am\u00e9rica" = "US", Filipinas = "PH",
+  Francia = "FR", Gambia = "GM", Ghana = "GH", "Guinea Ecuatorial" = "GQ", Honduras = "HN", India = "IN", Italia = "IT", Mali = "ML",
+  Marruecos = "MA", Moldavia = "MD", "M\u00e9xico" = "MX", Nicaragua = "NI", Nigeria = "NG", "Pakist\u00e1n" = "PK", Paraguay = "PY",
+  "Pa\u00edses Bajos" = "NL", "Per\u00fa" = "PE", Polonia = "PL", Portugal = "PT", "Reino Unido" = "GB", "Rep\u00fablica Dominicana" = "DO",
+  "Ruman\u00eda" = "RO", Rusia = "RU", Senegal = "SN", Suiza = "CH", Ucrania = "UA", Uruguay = "UY", Venezuela = "VE")
+
+figure_f09 <- function(shares, contribution, region_tfr, country_tfr, sources, before = 2010L) {
+  s <- shares[order(year)]; co <- contribution[order(year)]
+  one <- function(r) { d <- region_tfr[region == r][order(year)]; stopifnot(identical(d$year, co$year)); round(d$tfr, 2) }
+  last <- max(country_tfr$win)
+  k <- merge(country_tfr[win == last & shown == TRUE, .(category, to = tfr, births)],
+             country_tfr[win == before & shown == TRUE, .(category, from = tfr)], by = "category", all.x = TRUE)[order(-births)]
+  k[, iso := unname(ISO2[category])]
+  if (anyNA(k$iso)) stop("No ISO code for: ", paste(k[is.na(iso), category], collapse = ", "))
+  list(
+    id = "f09", tier = "component", units = list(share = "percent of births", tfr = "children per woman"),
+    births = list(year = s$year, foreign = round(100 * s$foreign_nat, 1), abroad = round(100 * s$born_abroad, 1)),
+    year = co$year, all = round(co$tfr_all, 4), spain = round(co$tfr_spain_born, 4), contribution = round(co$contribution, 4),
+    tfr = lapply(F09_REGIONS, one),
+    # Three-year windows; a country needs 1,000 births in a window to be shown.
+    countries = list(before = c(before - 2L, before), latest = c(last - 2L, last), iso = k$iso, births = k$births, from = round(k$from, 2), to = round(k$to, 2),
+                     spain = round(mean(co[year > last - 3L, tfr_spain_born]), 2)),
+    provenance = list(sources = sources, caveats = c("foreign_nationals_before_2007", "padron_2025"))
+  )
+}
+
+# F12: children per woman, mean age at birth and share of births to mothers
+# born abroad, by autonomous community. Code 0 is the whole of Spain.
+figure_f12 <- function(regions, sources) {
+  x <- regions[order(ccaa_code, year)]
+  y <- unique(x$year); code <- unique(x$ccaa_code)
+  stopifnot(nrow(x) == length(y) * length(code), !anyNA(x$tfr), !anyNA(x$mab))
+  m <- function(v) unname(lapply(split(v, x$ccaa_code), as.numeric))
+  list(
+    id = "f12", tier = NA, units = list(tfr = "children per woman", mab = "years", abroad = "percent of births"),
+    year = y, code = code, tfr = m(x$tfr), mab = m(round(x$mab, 1)), abroad = m(round(100 * x$born_abroad_share, 2)),
+    provenance = list(sources = sources, caveats = c("padron_2025"))
   )
 }
 

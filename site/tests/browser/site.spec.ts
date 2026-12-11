@@ -158,10 +158,59 @@ test("still childless: age, birth year and ages with no data yet", async ({ page
   await expect(fig.locator(".readout")).toContainText("aún sin datos a esa edad");
 });
 
+test("education: measure and scenario", async ({ page }) => {
+  await page.goto("./");
+  const fig = page.locator("#estudios");
+  await expect(fig.locator(".step")).toHaveText("De cada 100 nacidas en 1967–1973, 22 no han tenido hijos. Entre las nacidas en 1941–1945 eran 12.");
+  await fig.getByRole("radio", { name: "los de 1941–1945" }).check();
+  await expect(fig.locator(".step")).toContainText("serían 18 de cada 100 en lugar de 22");
+  await expect(page).toHaveURL(/mezcla=1941/);
+  await fig.getByRole("radio", { name: "Hijos por mujer" }).check();
+  await expect(fig.locator(".step")).toContainText("la media sería de 1,62 en lugar de 1,49");
+});
+
+test("born abroad: three views, regions and countries", async ({ page }) => {
+  await page.goto("./");
+  const fig = page.locator("#nacidas-en-el-extranjero");
+  await expect(fig.locator(".readout b")).toHaveText(["1,19", "1,11", "1,09"]);
+  await fig.getByRole("combobox").selectOption("africa");
+  await expect(fig.locator(".readout b")).toHaveText(["2,24", "1,11", "1,09"]);
+  await fig.getByRole("radio", { name: "Por país" }).check();
+  await expect(fig.locator(".plot .name")).toHaveCount(15);
+  await fig.getByRole("radio", { name: "Los 42" }).check();
+  await expect(fig.locator(".plot .name")).toHaveCount(42);
+  await fig.getByRole("radio", { name: "Nacimientos", exact: true }).check();
+  await expect(fig.locator(".readout b")).toHaveText([/34,4/, /26,1/]);
+  await expect(page).toHaveURL(/ver=nacimientos/);
+});
+
+test("regions: tiles, the list, the year and the years without data", async ({ page }) => {
+  await page.goto("./");
+  const fig = page.locator("#comunidades"), value = fig.locator(".readout b");
+  await expect(fig.locator(".tile")).toHaveCount(19);
+  await expect(value).toHaveText(["0,83", "1,11"]);
+  await fig.locator(".tile", { hasText: "MUR" }).click();
+  await expect(fig.getByRole("combobox")).toHaveValue("14");
+  await expect(value).toHaveText(["1,33", "1,11"]);
+  await expect(page).toHaveURL(/comunidad=14/);
+  await fig.locator("input[type=range]").fill("1980");
+  await expect(fig.locator(".controls .year")).toHaveText("1980");
+  await fig.getByRole("radio", { name: "Origen" }).check(); // no data before 2007
+  await expect(fig.locator(".controls .year")).toHaveText("2007");
+  await expect(fig.locator("input[type=range]")).toHaveAttribute("min", "2007");
+});
+
+test("the menu keeps the current chapter in sight", async ({ page }) => {
+  await page.goto("./#comunidades");
+  const link = page.locator(".menu a[aria-current]");
+  await expect(link).toHaveText("Quiénes y dónde");
+  await expect.poll(async () => { const b = await link.boundingBox(); return b && b.x >= 0 && b.x + b.width <= page.viewportSize()!.width; }).toBe(true);
+});
+
 test("every figure can be saved as an image and as data", async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(navigator, "canShare", { value: undefined }); });
   await page.goto("./");
-  await expect(page.locator(".chart-menu")).toHaveCount(7);
+  await expect(page.locator(".chart-menu")).toHaveCount(10);
   for (const menu of await page.locator(".chart-menu").all()) {
     const png = page.waitForEvent("download"); await menu.getByRole("button", { name: "Compartir" }).click();
     expect(readFileSync(await (await png).path()).length).toBeGreaterThan(30_000);

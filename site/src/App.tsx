@@ -1,12 +1,15 @@
 import { useEffect } from "react";
 import { Ages } from "./components/Ages";
 import { BirthsSplit } from "./components/BirthsSplit";
+import { BornAbroad } from "./components/BornAbroad";
+import { Education } from "./components/Education";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { HundredWomen } from "./components/HundredWomen";
 import { Rich } from "./components/Mark";
 import { NoneFewer } from "./components/NoneFewer";
 import { Opening } from "./components/Opening";
+import { Regions } from "./components/Regions";
 import { StillChildless } from "./components/StillChildless";
 import { Timing } from "./components/Timing";
 import { Trend } from "./components/Trend";
@@ -17,6 +20,7 @@ const FIGURES: Partial<Record<ChapterId, React.ComponentType[]>> = {
   "la-cifra": [Trend, BirthsSplit],
   "mas-tarde": [Ages, Timing],
   "menos-o-ninguno": [HundredWomen, NoneFewer, StillChildless],
+  "quienes-y-donde": [Education, BornAbroad, Regions],
 };
 
 export function App({ lang }: { lang: Lang }) {

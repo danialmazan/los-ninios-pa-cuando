@@ -28,3 +28,29 @@ test_that("a birth year's ages must be consecutive", {
   d <- data.table::data.table(birth_year = 1970L, age = c(20L, 22L), women = 400L, childless = c(.9, .8), status = "modelled")
   expect_error(figure_f07(d, list()))
 })
+
+test_that("the education scenario changes the mix and nothing else", {
+  p <- data.table::CJ(group = c("1941-1945", "1967-1973"), edu3 = c("low", "medium", "high"))
+  p[, `:=`(version = ifelse(group == "1941-1945", "census", "calibrated"), women = 100L)]
+  p[, share := rep(c(high = .1, low = .8, medium = .1), 2)[seq_len(.N)]]
+  p[group == "1967-1973", share := c(.5, .3, .2)]
+  p[, none := ifelse(edu3 == "high", .3, .1)][, ccf := ifelse(edu3 == "high", 1, 2)]
+  s <- data.table::data.table(from = "1941-1945", to = "1967-1973", measure = c("none", "ccf"), mix = c(.08, -.4), within = 0)
+  f <- figure_f08(p, s, list())
+  expect_equal(f$kind, c("observed", "modelled"))
+  expect_equal(f$none$all, c(12, 20)); expect_equal(f$none$scenario, c(12, 12)); expect_equal(f$ccf$scenario, c(1.9, 1.9))
+})
+
+test_that("a country without an ISO code is an error, not a blank name", {
+  k <- data.table::data.table(win = c(2010L, 2025L), category = "Atlantis", tfr = 1, births = 2000L, shown = TRUE)
+  co <- data.table::data.table(year = 2023:2025, tfr_all = 1, tfr_spain_born = 1, contribution = 0)
+  r <- data.table::CJ(region = unname(F09_REGIONS), year = 2023:2025)[, tfr := 1]
+  s <- data.table::data.table(year = 2023:2025, foreign_nat = .2, born_abroad = .3)
+  expect_error(figure_f09(s, co, r, k, list()), "No ISO code for: Atlantis")
+})
+
+test_that("years before 2007 have no share of mothers born abroad, and it stays missing", {
+  x <- data.table::CJ(ccaa_code = 0:1, year = 2006:2007)[, `:=`(tfr = 1.2, mab = 31, born_abroad_share = ifelse(year < 2007, NA, .2))]
+  f <- figure_f12(x, list())
+  expect_equal(f$abroad[[1]], c(NA, 20))
+})

@@ -136,17 +136,17 @@ Cut order if time runs short (DECISIONS): F12 first, then F11. Each can be remov
   - The 2025 microdata add women born up to about 2000. The headline should then move to the youngest birth year with data at 35.
   - The jump in the 2025 tables (35–39: 28% → 40%) must be checked first (FINDINGS, surprise 2).
 
-**Bridge to chapter 4.** "Which women have fewer, or none? Two changes frame it: far more women with degrees, and far more born abroad."
+**Bridge to chapter 4.** "Which women have fewer, or none? Two changes frame it: many more now have higher education, and many more were born abroad."
 
 ## 4. Quiénes y dónde / Who and where
 
 **F08, education**
 - **Headline:**
-  - ES: Entre las universitarias no hay más mujeres sin hijos que antes; entre las que tienen menos estudios, sí
-  - EN: Childlessness hasn't risen among women with degrees; it has among those with the least education
+  - ES: Entre las mujeres con estudios superiores no hay más sin hijos que antes; entre las que tienen menos estudios, sí
+  - EN: Childlessness hasn't risen among women with higher education; it has among those with the least education
 - **Dek:**
-  - ES: En el total sí sube, sobre todo porque ahora hay muchas más universitarias (del 5 % al 47 %), un grupo en el que siempre hubo más mujeres sin hijos: seis de los diez puntos de subida vienen de ese cambio. La diferencia de hijos entre niveles de estudios se ha reducido de 0,55 a 0,23.
-  - EN: The total does rise, mostly because far more women now have degrees (from 5% to 47%), a group that always had more childless women: six of the ten points come from that shift. The gap in children between education levels has narrowed from 0.55 to 0.23.
+  - ES: En el total sí sube, sobre todo porque ahora hay muchas más mujeres con estudios superiores (del 5 % al 47 %), un grupo en el que siempre hubo más sin hijos: seis de los diez puntos de subida vienen de ese cambio. La diferencia de hijos entre niveles de estudios se ha reducido de 0,55 a 0,23.
+  - EN: The total does rise, mostly because far more women now have higher education (from 5% to 47%), a group that always had more women without children: six of the ten points come from that shift. The gap in children between education levels has narrowed from 0.55 to 0.23.
 - **Comparison and scenario:** compares women born 1941–45 with women born 1967–73. The **Scenario** toggle answers: with the 1941–45 education mix, 18% instead of 22% would be childless.
 - **Labels:** **Correlate** for the levels by education; **Component** for the mix split; the **Scenario** is **Modelled**. **Explains:** which women, within **None** and **Fewer**.
 - **Tokens:** high_edu_1941_1945, high_edu_1967_1973, childless_rise_edu_mix, childless_rise_total, childless_low_edu_1941_1945, childless_low_edu_1967_1973, childless_high_edu_1941_1945, childless_high_edu_1967_1973, edu_ccf_gap_1941_1945, edu_ccf_gap_1967_1973, edu_scenario_childless, edu_scenario_childless_actual.
@@ -157,8 +157,8 @@ Cut order if time runs short (DECISIONS): F12 first, then F11. Each can be remov
   - ES: Uno de cada tres bebés tiene madre nacida en el extranjero, pero eso apenas sube la cifra nacional: 0,01 hijos
   - EN: One baby in three has a mother born abroad, yet that barely lifts the national figure: by 0.01 children
 - **Dek:**
-  - ES: Las nacidas en el extranjero tienen 1,19 hijos por mujer, cerca del 1,09 de las nacidas en España. En 2007 tenían 1,70. La bajada se produce dentro de cada país de origen, no por un cambio de origen.
-  - EN: Women born abroad have 1.19 children per woman, close to the 1.09 of Spain-born women. In 2007 it was 1.70. The fall happened within each country of origin, not through a change in where women come from.
+  - ES: Las nacidas en el extranjero tienen 1,19 hijos por mujer, cerca del 1,09 de las nacidas en España. En 2007 tenían 1,70. La bajada se da entre las mujeres de casi todos los países de origen, no porque ahora vengan de otros.
+  - EN: Women born abroad have 1.19 children per woman, close to the 1.09 of Spain-born women. In 2007 it was 1.70. The fall happened among women from nearly every country of origin, not because they now come from different ones.
 - **Chart:** region and country selector. The "Spain-born only" **Scenario** is available. Flag the 2025 Padrón break. Before 2007 there is only the series of births to **Foreign national** mothers.
 - **Labels:** **Observed**; **Component** for the contribution and the mix split. **Explains:** which women.
 - **Tokens:** born_abroad_share_2007, born_abroad_share_latest, tfr_born_abroad_2007, tfr_born_abroad_latest, tfr_spain_born_latest, abroad_contribution_latest.
@@ -229,3 +229,8 @@ A card for the reader's birth year that can be shared as an image. It uses "wome
 3. **F12 placement.** It stays inside "Quiénes y dónde", after F09, so the born-abroad share by region follows the national figure.
 4. **F11.** It gets its own short chapter, because it holds the site's only **Cause**.
 5. **Closing card "Tu año".** It is in v1. It reuses F05, F07 and register data, and gives the share image a personal hook.
+
+## Text changes after sign-off
+
+- **11 December 2026, F08 and the bridge to chapter 4:** "universitarias" and "women with degrees" became "mujeres con estudios superiores" and "women with higher education". The top level is ISCED 5+, which includes FP de grado superior: about a third of that group among women born 1967–73 (16.5 of 47.8 points in the 2018 survey).
+- **11 December 2026, F09:** "dentro de cada país de origen" became "entre las mujeres de casi todos los países de origen". Of the 38 countries with data in both 2008–10 and 2023–25, children per woman fell in 37 and rose in Italy (0.72 to 0.78).

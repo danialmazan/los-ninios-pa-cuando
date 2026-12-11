@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BUILT, useT, type ChapterId, type Lang } from "../i18n";
 import { plain } from "../lib/tokens";
 import { useLocationTick } from "../lib/url";
@@ -34,10 +34,17 @@ export function Header({ lang }: { lang: Lang }) {
   useEffect(() => {
     const opening = document.getElementById("inicio");
     if (!opening) return;
-    const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting), { rootMargin: "-64px 0px 0px 0px" });
+    const io = new IntersectionObserver((entries) => setPast(!entries[entries.length - 1].isIntersecting), // the latest, when several arrive together
+      { rootMargin: "-64px 0px 0px 0px" });
     io.observe(opening);
     return () => io.disconnect();
   }, []);
+  // On narrow screens the menu scrolls sideways: keep the current chapter in sight.
+  const menu = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = menu.current, a = el?.querySelector<HTMLElement>("[aria-current]");
+    if (el && a && el.scrollWidth > el.clientWidth) el.scrollLeft += a.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth - a.offsetWidth) / 2;
+  }, [active, past]);
   const base = import.meta.env.BASE_URL, here = location.search + location.hash;
   const toTop = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -53,7 +60,7 @@ export function Header({ lang }: { lang: Lang }) {
         </a>
         <span className="slash" aria-hidden="true">/</span>
         <a className="brand" href="#inicio" onClick={toTop} aria-label={t.toTop}><span>{t.title}</span><Logo /></a>
-        <nav className="menu" aria-label={t.menu}>
+        <nav className="menu" ref={menu} aria-label={t.menu}>
           {BUILT.map((id) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>{plain(t.chapters[id])}</a>)}
         </nav>
         <div className="tools">

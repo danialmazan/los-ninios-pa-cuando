@@ -108,6 +108,8 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
   - **Observed, Modelled and missing.** **Observed** is solid ink, **Modelled** is lightly hatched or dashed, and missing data is an empty dashed field.
   - **"100 women".** One hundred register pages, with a line filled in for each child.
   - **Many years at once.** Every year is a fine line and the chosen year is bold. The opening seal is drawn from the same age curves.
+  - **Born abroad.** Green, used for nothing else. It passes the colour-blind check against the blue and the magenta (11 December 2026).
+  - **Regions.** A tile map, one square per region or autonomous city, so small regions count as much as large ones and no external map data is needed. Five fixed steps per measure, the same for every year: blue for children per woman, ochre for mothers' age, green for mothers born abroad.
   - **Later, Fewer, None.** Three form checkboxes under each headline mark what the figure explains. Wherever the three words appear, in texts and charts, each has its colour and its own underline (11 December 2026): ochre and an arrow for **Later**, the families' blue and three shortening bars for **Fewer**, magenta and a dotted line for **None**.
   - **The seal** lights up year by year, with that year's children per woman, on hover or tap.
 - **Personal entry point.** The reader's birth year is asked for (optionally) in the opening and carries through the **Cohort** charts. The article closes with a "Tu año" card for that birth year, shareable as an image.

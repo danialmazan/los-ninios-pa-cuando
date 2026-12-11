@@ -42,7 +42,7 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 - **2018 → 2025** (INE's provisional tables, all women): childless at 35–39 rose from 28% to 40%, and at 30–34 from 52% to 60%.
 
 **F08 Education** (**Correlate**; the split is a **Component**).
-- **Degree-level education:** the share rose from 5% (born 1941–45) to 47% (born 1967–73).
+- **Higher education** (ISCED 5+: university and FP de grado superior): the share rose from 5% (born 1941–45) to 47% (born 1967–73).
 - **Narrowing gaps:** the gap in completed fertility between the least and most educated narrowed from about 0.6 children to 0.2. Childlessness among the most educated stayed at about 25%, while among the least educated it rose from 11% to 17%.
 - **Mix vs within:** of the 10-point rise in childlessness between those birth years, about 6 points come from the change in the education mix.
 - **Scenario** (**Modelled**): with the 1941–45 education mix, women born 1967–73 would have had 1.62 children instead of 1.49, and 18% would be childless instead of 22%.
@@ -52,7 +52,7 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 - **Children per woman:** women born abroad had 1.70 in 2007 and 1.19 in 2025; Spain-born women had 1.31 and 1.09.
 - **Effect on the national figure:** women born abroad raise it by only 0.01 now, down from 0.07–0.08 in 2007–08.
 - **Mix vs within** (**Component**): their fall is almost all within countries (−0.45), not a change of country mix (−0.02).
-- **By country:** from 3.70 (Mali, 2023–25) to 0.67 (Chile).
+- **By country:** from 3.70 (Mali, 2023–25) to 0.67 (Chile). Of the 38 countries with data in both 2008–10 and 2023–25, only Italy rose (0.72 to 0.78).
 
 **F10 Wanted vs had.**
 - **Desired number** (women 18–49): 2.10 in 1999, 1.95 in 2018, 1.84 in 2025 (provisional). The share who want no children rose from 11% to 16%.
@@ -93,3 +93,4 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 - **9 December 2026, F12:** Extremadura's share of births to mothers born abroad is 13% (13.45%), not 14%.
 - **10 December 2026, F09:** women born abroad had 1.70 children per woman in 2007, not 1.69. A rounding error dropped fractions of births when records with no birthplace were shared out. No other text figure changed.
 - **10 December 2026, F03:** the shares of births to mothers under 20 and aged 40 or over now cover 1979 and 2013. One birth with no recorded age had blanked each of those years.
+- **11 December 2026, F08:** the top education level was called "degree-level". It also includes FP de grado superior, so it is now "higher education". The numbers did not change.

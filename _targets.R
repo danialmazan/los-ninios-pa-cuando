@@ -185,7 +185,13 @@ list(
     provenance(c("cen91_per_2", "cen11_personas_nacional", "Mujeres_Individual", "^mnp/nacim_", "^ine/t56934"), lock_file, sources_file))), format = "file"),
   tar_target(fig_f07, write_figure(figure_f07(f07_childless,
     provenance(c("Mujeres_Individual", "Mujeres_Tabla_Hijos", "^mnp/nacim_", "^ine/t56934"), lock_file, sources_file))), format = "file"),
-  tar_target(web_manifest, write_manifest(c(tokens_json, fig_f01, fig_f02, fig_f03, fig_f04, fig_f05, fig_f06, fig_f07)), format = "file"),
+  tar_target(fig_f08, write_figure(figure_f08(f08_pooled, f08_split,
+    provenance(c("cen91_per_2", "cen11_personas_nacional", "Mujeres_Individual", "Mujeres_Tabla_Hijos", "^mnp/nacim_", "^ine/t56934"), lock_file, sources_file))), format = "file"),
+  tar_target(fig_f09, write_figure(figure_f09(f09_shares, f09_contribution, f09_region_tfr, f09_country_tfr,
+    provenance(c("^mnp/nacim_", "^ine/t56937", "^ine/t56938"), lock_file, sources_file))), format = "file"),
+  tar_target(fig_f12, write_figure(figure_f12(f12_regions,
+    provenance(c("^ine/t1441", "^ine/t1580", "^mnp/nacim_"), lock_file, sources_file))), format = "file"),
+  tar_target(web_manifest, write_manifest(c(tokens_json, fig_f01, fig_f02, fig_f03, fig_f04, fig_f05, fig_f06, fig_f07, fig_f08, fig_f09, fig_f12)), format = "file"),
 
   # Official and external series ------------------------------------------
   tar_target(ine_tfr, ine_indicator(ine_1407_file)),
