@@ -45,3 +45,29 @@ test_that("cheque-bebé model recovers a known step", {
   f <- its_fit(m, ym(2003L, 1L), ym(2013L, 12L), steps = c(intro = INTRO_YM))
   expect_equal(f$effect_pct, 100 * (exp(0.05) - 1), tolerance = 0.5)
 })
+
+test_that("the register is adjusted to the census, and young birth years take the late mean", {
+  # Each birth year reaches a share of mothers by its age at the end of 2010 and 2011.
+  first <- data.table::CJ(birth_year = c(1970L, 1974:1979, 1990L), year = 2010:2011)
+  first[, `:=`(age = year - birth_year, mothers = data.table::fifelse(birth_year == 1990L, .1, .8))]
+  cen <- data.table::data.table(birth_year = c(1970L, 1974:1979, 1990L), childless = c(1 - .8 * .9, rep(1 - .8 * .95, 6), .5))
+  cen[, age := 2011L - birth_year]
+  f <- register_factors(first, cen)
+  expect_equal(f[birth_year == 1970L, factor], .9)   # its own census figure
+  expect_equal(f[birth_year == 1990L, factor], .95)  # under 32 in 2011: the mean of 1974-79, not its own
+})
+
+test_that("childless at an exact age is halfway between the two year-ends around it, and stays missing after the last", {
+  first <- data.table::data.table(birth_year = 1990L, age = 33:35, mothers = c(.3, .4, .5))
+  s <- f07_series(first, data.table::data.table(birth_year = 1990L, factor = 1), 20:45)
+  expect_equal(s[age == 35L, childless], 1 - .45)
+  expect_equal(max(s$age), 35L)
+  expect_true(all(s$status == "modelled"))
+})
+
+test_that("childlessness far from the census or the survey stops the pipeline", {
+  s <- data.table::data.table(birth_year = 1960:1961, age = 45L, childless = .20)
+  fs <- data.table::data.table(birth_year = 1960:1961, role = "level", none = .15, source = "census_2011")
+  ba <- data.table::data.table(birth_year = 1970L, age = 35L, calibrated = .3, survey = .3)
+  expect_error(check_childless(s, fs, ba), "more than 2 points")
+})

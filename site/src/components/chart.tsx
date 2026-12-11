@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useT } from "../i18n";
 import { useWidth } from "../lib/hooks";
 
 export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -9,18 +10,46 @@ export const band = (xs: number[], a: number[], b: number[]) => `${path(xs.map((
 /** Rough half width of a label, to keep centred text inside the chart. */
 export const halfWidth = (text: string, px = 7.8) => (text.length * px) / 2;
 
+/** Breaks a label into lines of at most `chars` characters. */
+export const wrap = (text: string, chars: number) => text.split(" ").reduce<string[]>((lines, word) => {
+  const last = lines[lines.length - 1];
+  return last && last.length + word.length < chars ? [...lines.slice(0, -1), `${last} ${word}`] : [...lines, word];
+}, []);
+
+/** Moves label positions apart until each is at least `gap` from the next, keeping their order. */
+export function spread(at: number[], gap: number, min = -Infinity, max = Infinity): number[] {
+  const order = at.map((_, i) => i).sort((a, b) => at[a] - at[b]), out = [...at];
+  for (let round = 0; round < 200; round++) {
+    for (let k = 1; k < order.length; k++) {
+      const a = order[k - 1], b = order[k], push = (gap - (out[b] - out[a])) / 2;
+      if (push > 0) { out[a] -= push; out[b] += push; }
+    }
+    for (const i of order) out[i] = clamp(out[i], min, max);
+  }
+  return out;
+}
+
+/** Years under a chart, with the reader's one in green; ticks that would touch it are left out. */
+export function XYears({ years, x, y, width, reader }: { years: number[]; x: (year: number) => number; y: number; width: number; reader?: number | null }) {
+  const t = useT(), text = reader ? t.mine(reader) : "", half = halfWidth(text, 8), at = reader ? clamp(x(reader), half, width - half) : 0;
+  return <>
+    {years.filter((v) => !reader || Math.abs(x(v) - at) > half + 20).map((v) => <text key={v} className="tick" x={x(v)} y={y} textAnchor="middle">{v}</text>)}
+    {reader && <><path className="you" d={`M${x(reader)} ${y - 25}l-6 10h12z`} /><text className="label you" x={at} y={y} textAnchor="middle">{text}</text></>}
+  </>;
+}
+
 /** A responsive chart: measures its width, follows the pointer and shows a small tooltip.
- *  `at` turns a pointer position into an item (a year, an age) or null. */
+ *  `at` turns a pointer position into an item (a year, an age, a row) or null. A tooltip with a `y` sits above that point. */
 export function Plot({ heights, label, at, tip, children }: {
   heights: [phone: number, desktop: number]; label: string;
-  at?: (x: number, width: number) => number | null;
-  tip?: (item: number, width: number) => { x: number; content: React.ReactNode };
+  at?: (x: number, width: number, y: number) => number | null;
+  tip?: (item: number, width: number) => { x: number; y?: number; content: React.ReactNode };
   children: (width: number, height: number, hover: number | null) => React.ReactNode;
 }) {
   const [box, W] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const H = heights[W < 560 ? 0 : 1];
-  const move = at && ((e: React.PointerEvent<SVGSVGElement>) => setHover(at(e.clientX - e.currentTarget.getBoundingClientRect().left, W)));
+  const move = at && ((e: React.PointerEvent<SVGSVGElement>) => { const b = e.currentTarget.getBoundingClientRect(); setHover(at(e.clientX - b.left, W, e.clientY - b.top)); });
   const t = hover != null && tip ? tip(hover, W) : null;
   return (
     <div className="plot" ref={box}>
@@ -29,7 +58,7 @@ export function Plot({ heights, label, at, tip, children }: {
           {children(W, H, hover)}
         </svg>
       )}
-      {t && <div className="tip" style={{ left: clamp(t.x, 92, W - 92) }}>{t.content}</div>}
+      {t && <div className={t.y === undefined ? "tip" : "tip above"} style={{ left: clamp(t.x, 92, W - 92), top: t.y }}>{t.content}</div>}
     </div>
   );
 }

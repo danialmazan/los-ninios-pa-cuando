@@ -16,3 +16,13 @@ Checking every source against the register's completed fertility, which birth-or
 - **Children counted:** always the woman's biological children, never INE's published "own or partner's children".
 
 Rejected: showing the raw survey shares as **Observed** with a caveat (they disagree with the census by 7–9 points of childlessness where both exist), and stopping the series at women born in 1966 (it would leave out the generation the question is about).
+## Amendment, 11 December 2026: childless by age, from the register adjusted to the 2011 census
+
+F07 (still childless at each age) used the 2018 survey's birth histories, which stop at women born in 1982 at age 35 and have about 400 women per birth year. The register covers every birth up to 2025, so it can say how many women born in 1990 had no children at 35, but only once its over-reported first births are corrected.
+
+- **What changes:** F07, and only F07, now uses first births from the register, cumulated by birth year for women born in Spain and multiplied by a factor per birth year: mothers in the 2011 census divided by mothers in the register on the census date. Women under 32 in 2011 take the mean factor of those born 1974–79 (0.971, between 0.966 and 0.975). Every value is **Modelled**. Unadjusted register parity is still never shown.
+- **What stays:** completed family sizes (F05, F06, F08) come from censuses and surveys, as above.
+- **Checks** (`validation/childless_register.csv`): against the 2011 census at 45, the mean difference is 0.1 points. Against the 2018 survey at 35, single birth years differ by up to about 5 points either way, and the mean by 0.3. The pipeline stops if any mean difference passes 2 points.
+- **What it rests on:** that registers over-report first births among women born after 1979 about as much as among those born 1974–79. Without any correction, 50.7% of women born in 1990 had no children at 35; with it, 52.1%. "About half" holds either way.
+
+Rejected: waiting for the 2025 survey microdata (it will be a check on this series, with a few hundred women per birth year, not a replacement), and INE's 2025 tables (five-year age groups only).

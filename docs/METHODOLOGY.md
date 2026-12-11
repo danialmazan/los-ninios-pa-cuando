@@ -5,7 +5,7 @@ Status: draft for sign-off, 8 December 2026. This document applies [DECISIONS.md
 ## 1. Rules that apply everywhere
 
 - **Headline figure.** The headline **Children per woman** is INE's official figure. Every other period figure is ours, and our national series must reproduce INE's within the tolerances in §11 before any breakdown is published ([ADR 0001](adr/0001-official-headline-own-breakdowns.md)).
-- **None and Fewer.** Levels come from censuses and surveys, never from register birth order ([ADR 0002](adr/0002-childlessness-from-censuses-and-surveys.md)).
+- **None and Fewer.** Completed levels come from censuses and surveys, never from register birth order. Childless by age (§5.4) uses the register, adjusted to the 2011 census ([ADR 0002](adr/0002-childlessness-from-censuses-and-surveys.md)).
 - **Labels on every figure.** Each figure carries:
   - its evidence tier: **Component**, **Correlate**, **Cause** or none
   - an **Observed** or **Modelled** flag on every series
@@ -76,7 +76,9 @@ We use INE microdata for women's children ever born, education, country of birth
 - their age mix
 - age-specific rates
 
-The change is split with the three-factor Das Gupta (Shapley) decomposition. It is a **Component**. The default comparisons are 1976 → 2025 and the 2008 peak → 2025.
+The change is split with the three-factor Das Gupta (Shapley) decomposition. It is a **Component**. The figure compares any year from 1975 with the latest. It opens on 1980, the last year at replacement level; 2008, the last peak, is quoted in the text.
+
+**Replacement level.** 2.1 children per woman, the conventional figure for countries with low mortality. It is above 2 because more boys than girls are born (106 boys per 100 girls in 2025, from the register) and because some girls die before the end of their childbearing years. The last year at or above it was 1980 (2.21); 1981 was 2.04.
 
 ## 4. Later: timing
 
@@ -174,6 +176,12 @@ For women born 1981–2007, the share still childless at each age is taken from 
 - **Born 1973–1990:** unadjusted histories are within about a point of the census on average.
 - **Therefore:** histories use calibrated weights (§5.1) for women born up to 1973 (**Modelled**) and unadjusted weights from 1974 (**Observed**).
 - **Completeness:** a birth year is shown at age *a* only if all its women had reached *a* by 2018, and with 50 or more women.
+
+**Replaced on the site (11 December 2026).** F07 now uses first births from the register, adjusted to the 2011 census, for women born in Spain from 1960 to 2005, at ages 20–45 ([ADR 0002](adr/0002-childlessness-from-censuses-and-surveys.md), last amendment).
+- **First births:** the share of births that are first ones, by birth year and age, times the rate of women born in Spain. From 2007 the share is that of mothers born in Spain; before, that of Spanish mothers or of all mothers, the same proxies as the rates.
+- **Adjustment:** mothers in the census ÷ mothers in the register on 1 November 2011, per birth year. Birth years under 32 at the census take the mean of 1974–79.
+- **Age:** the value at exact age *a* is the mean of the two year-ends around it, so a birth year has a value at 35 once all its women are 35. With births up to 2025, the last one is 1990.
+- **Status:** **Modelled** throughout. The survey histories above are now a check, not the source.
 
 ### 5.5 Your birth year (I2)
 
@@ -287,6 +295,8 @@ Summing over ages gives a split of their TFR change, 2007 → 2025. It is a **Co
 Our estimates are compared with González (2013) and González & Trommlerová (2023):
 - +3% at introduction
 - −6% after cancellation
+
+Both figures are from the 2023 paper, and both are changes in the **birth rate**, not in conceptions or in children per woman.
 
 The result is labelled a **Cause** only if it is robust and consistent with those published estimates. Otherwise the figure shows our observed series with the published estimates as the **Cause**.
 

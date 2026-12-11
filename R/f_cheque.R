@@ -9,12 +9,12 @@ INTRO_YM <- 2007L * 12L + 7L
 CANCEL_YM <- 2010L * 12L + 4L
 ym <- function(year, month) year * 12L + month
 
-# Published estimates the result is compared with (percent change in
-# conceptions or births). González (2013), American Economic Journal:
-# Economic Policy 5(3); González & Trommlerová (2023), Journal of Human
-# Resources 58(3).
+# Published estimates the result is compared with: percent change in birth
+# rates, both from González & Trommlerová (2023), Journal of Human Resources
+# 58(3), 783-818 (abstract read 11 December 2026). González (2013), American
+# Economic Journal: Economic Policy 5(3), also finds a rise at the start.
 CHEQUE_BENCHMARKS <- data.table::data.table(
-  study = c("González (2013)", "González & Trommlerová (2023)"),
+  study = "González & Trommlerová (2023)",
   event = c("introduction", "cancellation"),
   effect_pct = c(3, -6)
 )
@@ -96,7 +96,12 @@ cheque_fitted <- function(m) {
   d[, fitted := exp(stats::fitted(fit))]
   nd <- data.table::copy(d)[, `:=`(intro = 0, cancel = 0)]
   d[, without_benefit := exp(stats::predict(fit, newdata = nd))]
-  d[, .(year, month, conceptions, fitted, without_benefit)]
+  # Without the calendar: each month over its usual size in the model, so that
+  # the average month stays the same.
+  k <- stats::coef(fit)[paste0("factor(month)", 2:12)]
+  size <- exp(c(0, unname(k))); size <- size / exp(mean(log(size)))
+  d[, adjusted := conceptions / size[month]]
+  d[, .(year, month, conceptions, adjusted, fitted, without_benefit)]
 }
 
 # Robustness verdict (METHODOLOGY §10.3): Cause only if every non-placebo

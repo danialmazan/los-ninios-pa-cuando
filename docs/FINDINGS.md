@@ -38,7 +38,7 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 - **1966 → 1973:** small (−0.07 to −0.10), with **None** about 40% of it.
 
 **F07 Still childless at 35?**
-- **Childless at 35:** 24% of women born 1963 (**Modelled**), 37% of those born 1973 (**Modelled**), and 36–45% of those born 1976–82 (**Observed**, noisy single years).
+- **Childless at 35** (women born in Spain, **Modelled**): 22% of those born in 1960, 42% of those born in 1980 and 52% of those born in 1990, the last birth year whose women were all 35 by the end of 2025. By 44, the 42% of those born in 1980 had fallen to 24%. Updated 11 December 2026 (see Corrections).
 - **2018 → 2025** (INE's provisional tables, all women): childless at 35–39 rose from 28% to 40%, and at 30–34 from 52% to 60%.
 
 **F08 Education** (**Correlate**; the split is a **Component**).
@@ -94,3 +94,6 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 - **10 December 2026, F09:** women born abroad had 1.70 children per woman in 2007, not 1.69. A rounding error dropped fractions of births when records with no birthplace were shared out. No other text figure changed.
 - **10 December 2026, F03:** the shares of births to mothers under 20 and aged 40 or over now cover 1979 and 2013. One birth with no recorded age had blanked each of those years.
 - **11 December 2026, F08:** the top education level was called "degree-level". It also includes FP de grado superior, so it is now "higher education". The numbers did not change.
+- **11 December 2026, F07:** the series now comes from the register's first births, adjusted to the 2011 census, instead of the 2018 survey. It reaches women born in 1990 and has no sampling noise. At 35 it gives 38% for women born in 1973 (was 37%) and 25% for those born in 1963 (was 24%).
+- **11 December 2026, F02:** the figure opens on 1980 instead of 2008. From 1980 to 2025 births fell by 249,000: more women aged 15–49 added 85,000, their older ages took away 35,000, and fewer births at each age took away 299,000. The finding since 2008 is unchanged.
+- **11 December 2026, F06:** the same split, said with two more numbers. Mothers born in 1940 had 2.95 children on average, and those born in 1973 had 1.82.

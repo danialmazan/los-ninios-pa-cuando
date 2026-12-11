@@ -3,9 +3,9 @@ import { useLang, useT } from "../i18n";
 import { num, pct } from "../lib/format";
 import { fill } from "../lib/tokens";
 import { useParam } from "../lib/url";
-import { Plot, YAxis, band, clamp, halfWidth, path } from "./chart";
+import { Plot, YAxis, band, clamp, halfWidth, path, wrap } from "./chart";
 import { ChartMenu } from "./ChartMenu";
-import { Choice, FigureHead, Waiting } from "./figure";
+import { Choice, FigureHead, Select, Waiting } from "./figure";
 
 const ID = "nacidas-en-el-extranjero", TOP_COUNTRIES = 15;
 const VIEWS = ["hijos", "paises", "nacimientos"] as const;
@@ -15,6 +15,11 @@ const parseView = (v: string) => ((VIEWS as readonly string[]).includes(v) ? (v 
 const ORIGIN: Record<Origin, string> = { abroad: "todas", africa: "africa", south_america: "sudamerica", central_america: "centroamerica", north_america: "norteamerica", asia: "asia", europe: "europa" };
 const parseOrigin = (v: string) => (Object.values(ORIGIN).includes(v) ? v : null);
 const parseAll = (v: string) => (v === "todos" ? v : null);
+/** Births by the mother's birthplace or nationality, as a percentage or a number. */
+const BY = ["lugar", "nacionalidad"] as const, AS = ["pct", "num"] as const;
+type By = (typeof BY)[number];
+type As = (typeof AS)[number];
+const parseBy = (v: string) => ((BY as readonly string[]).includes(v) ? (v as By) : null), parseAs = (v: string) => ((AS as readonly string[]).includes(v) ? (v as As) : null);
 
 /** F09: what women born abroad add to the national figure, by country, and their part of births. */
 export function BornAbroad() {
@@ -33,6 +38,8 @@ function Body({ data }: { data: F09 }) {
   const [view, setView] = useParam<View>("ver", "hijos", parseView);
   const [param, setParam] = useParam<string>("origen", ORIGIN.abroad, parseOrigin);
   const [many, setMany] = useParam<string>("paises", "15", parseAll);
+  const [by, setBy] = useParam<By>("madre", "lugar", parseBy);
+  const [as, setAs] = useParam<As>("medida", "pct", parseAs);
   const origin = REGIONS.find((r) => ORIGIN[r] === param)!;
   const { countries: c } = data, end = data.year.length - 1, year = data.year[end];
   const name = (iso: string) => countryName(iso, lang);
@@ -45,7 +52,7 @@ function Body({ data }: { data: F09 }) {
       axis: t.axis.hijos, file: "origen",
       csv: () => [t.csv.hijos, ...data.year.flatMap((y, i) => [[y, t.national, data.all[i]], [y, t.spain, data.spain[i]], ...REGIONS.map((r) => [y, t.bornIn(t.origins[r]), data.tfr[r][i]])])],
       table: () => [[all.year, t.bornIn(t.origins[origin]), t.national, t.spain], ...data.year.map((y, i) => [String(y), two(data.tfr[origin][i]), two(data.all[i]), two(data.spain[i])])],
-      legend: [{ label: t.bornIn(t.origins[origin]), color: "var(--abroad)" }, { label: t.national, color: "var(--ink)" }, { label: t.spain, color: "var(--muted)" }],
+      legend: [{ label: t.bornIn(t.origins[origin]), color: "var(--abroad)" }, { label: t.national, color: "var(--ink)" }, { label: t.spain, color: "var(--spain)" }],
     },
     paises: {
       axis: t.axis.paises(window(c.latest)), file: "paises",
@@ -54,36 +61,27 @@ function Body({ data }: { data: F09 }) {
       legend: [{ label: window(c.before), color: "var(--muted)" }, { label: window(c.latest), color: "var(--abroad)" }],
     },
     nacimientos: {
-      axis: t.axis.nacimientos, file: "nacimientos-madre",
-      csv: () => [t.csv.nacimientos, ...data.births.year.map((y, i) => [y, data.births.abroad[i], data.births.foreign[i]])],
-      table: () => [[all.year, t.abroadMother, t.foreignMother], ...data.births.year.map((y, i) => [String(y), data.births.abroad[i], data.births.foreign[i]])],
-      legend: [{ label: t.abroadMother, color: "var(--abroad)" }, { label: t.foreignMother, color: "var(--muted)" }],
+      axis: t.axis.nacimientos[as], file: "nacimientos-madre",
+      csv: () => [t.csv.nacimientos, ...data.births.year.map((y, i) => [y, data.births.total[i], data.births.abroad[i], data.births.foreign[i], data.births.abroad_births[i], data.births.foreign_births[i]])],
+      table: () => [[all.year, t.total, ...BY.map((b) => `${t.mother[b][0]} (%)`)], ...data.births.year.map((y, i) => [String(y), data.births.total[i], data.births.abroad[i], data.births.foreign[i]])],
+      legend: undefined, // both areas carry their names
     },
   }[view];
   const note = { hijos: t.notes.hijos, paises: t.notes.paises, nacimientos: t.notes.nacimientos }[view];
   const tier = view === "hijos" ? `${all.tier.component}. ` : "";
   return (
     <>
-      <Choice label={all.f01.viewLabel} value={view} options={VIEWS.map((v) => ({ id: v, label: t.views[v] }))} onChange={setView} />
-      {view === "hijos" && (
-        <ul className="split readout">
-          <li className="abroad"><i aria-hidden="true" /><span><label className="select inline"><span>{t.bornLabel}</span>
-            <select value={param} onChange={(e) => setParam(e.target.value)}>{REGIONS.map((r) => <option key={r} value={ORIGIN[r]}>{t.origins[r]}</option>)}</select></label></span><b>{two(data.tfr[origin][end])}</b></li>
-          <li className="national"><i aria-hidden="true" /><span>{t.national}</span><b>{two(data.all[end])}</b></li>
-          <li className="base"><i aria-hidden="true" /><span>{t.spain}</span><b>{two(data.spain[end])}</b></li>
-        </ul>
-      )}
+      <Choice label={all.show} value={view} options={VIEWS.map((v) => ({ id: v, label: t.views[v] }))} onChange={setView} />
+      {view === "hijos" && <div className="pair"><Select label={t.bornLabel} value={param} options={REGIONS.map((r) => ({ id: ORIGIN[r], label: t.origins[r] }))} onChange={setParam} /></div>}
       {view === "paises" && <Choice label={t.countriesLabel} value={many} options={[{ id: "15", label: t.topCountries(TOP_COUNTRIES) }, { id: "todos", label: t.allCountries(c.iso.length) }]} onChange={setMany} />}
-      {view === "nacimientos" && (
-        <ul className="split readout">
-          <li className="abroad"><i aria-hidden="true" /><span>{t.abroadMother}</span><b>{pct(data.births.abroad[data.births.abroad.length - 1]!, lang)}</b></li>
-          <li className="base"><i aria-hidden="true" /><span>{t.foreignMother}</span><b>{pct(data.births.foreign[data.births.foreign.length - 1], lang)}</b></li>
-        </ul>
-      )}
+      {view === "nacimientos" && <div className="toggles">
+        <Choice label={t.byLabel} value={by} options={BY.map((id) => ({ id, label: t.by[id] }))} onChange={setBy} />
+        <Choice label={t.asLabel} value={as} options={AS.map((id) => ({ id, label: t.as[id] }))} onChange={setAs} />
+      </div>}
       <p className="axis-title">{views.axis}</p>
       {view === "hijos" && <Lines data={data} origin={origin} />}
       {view === "paises" && <Countries data={data} picked={picked} name={name} />}
-      {view === "nacimientos" && <Births data={data} />}
+      {view === "nacimientos" && <Births data={data} by={by} as={as} />}
       {view === "hijos" && <>
         <ul className="keys"><li><svg viewBox="0 0 20 14" aria-hidden="true"><rect className="abroad-band" width="20" height="14" /></svg>{t.bandKey}</li></ul>
         <dl className="facts">
@@ -92,10 +90,6 @@ function Body({ data }: { data: F09 }) {
         </dl>
         <p className="note"><strong>{t.scenarioLabel}.</strong> {t.scenario(year, two(data.spain[end]), two(data.all[end]))}</p>
       </>}
-      {view === "paises" && <ul className="keys">
-        <li><svg viewBox="0 0 20 14" aria-hidden="true"><circle className="dot before" cx="10" cy="7" r="5" /></svg>{window(c.before)}</li>
-        <li><svg viewBox="0 0 20 14" aria-hidden="true"><circle className="dot abroad" cx="10" cy="7" r="5.5" /></svg>{window(c.latest)}</li>
-      </ul>}
       <p className="source"><strong>{tier}{all.kind.observed}.</strong> {note} {t.padron} {all.source}: {t.source}</p>
       <ChartMenu file={views.file} csv={views.csv} table={views.table}
         meta={{ title: fill(t.title, lang), subtitle: views.axis, source: `${tier}${all.kind.observed}. ${all.source}: ${t.source}`, section: ID, legend: views.legend }} />
@@ -125,16 +119,32 @@ function Lines({ data, origin }: { data: F09; origin: Origin }) {
       tip={(i, W) => ({ x: X(i, W), content: <><b>{year[i]}</b><span>{who}: {two(line[i])}</span><span>{t.national}: {two(all[i])}</span><span>{t.spain}: {two(spain[i])}</span></> })}>
       {(W, H, hover) => {
         const Y = (v: number) => TOP + (H - TOP - BOTTOM) * (1 - (v - lo) / (hi - lo)), x = (i: number) => X(i, W), xs = year.map((_, i) => x(i));
-        const high = line[0] >= all[0], side = (i: number) => (i ? high : line[1] < line[0]) ? -11 : 21; // the first label goes where the line doesn't
+        const high = line[0] >= all[0], up = (i: number) => (i ? high : line[1] < line[0]); // the first label goes where the line doesn't
+        // A label above or below a line, clear of every point of it that the label spans.
+        const clear = (line: number[], cx: number, text: string, up: boolean) => {
+          const ys = line.map(Y).filter((_, i) => Math.abs(x(i) - cx) <= halfWidth(text, 8.4) + 6);
+          return up ? Math.min(...ys) - 10 : Math.max(...ys) + 21;
+        };
+        // Each name by its own line: the chosen group on the outside, the two national ones where the group leaves room.
+        const a = x(year.indexOf(2012)), b = x(year.indexOf(2016)), above = line[5] >= all[5], whole = t.national + "00";
+        const top = clear(all, a, whole, true), foot = clear(spain, a, t.spain + "00", false);
+        const national = above && clear(line, a, whole, false) > top ? foot + 20 : top;
+        const names = [
+          { text: t.national, x: a, y: national, color: "var(--ink)" },
+          { text: t.spain, x: a, y: !above && clear(line, a, t.spain, true) < foot ? top - 20 : foot, color: "var(--spain)" },
+          { text: who, x: clamp(b, LEFT + halfWidth(who, 8.6), W - halfWidth(who, 8.6)), y: clamp(clear(line, b, who, above), 12, H - BOTTOM - 6), color: "var(--abroad)" },
+        ];
+        const value = (v: string, s: number[], i: number, up: boolean) => { const cx = clamp(x(i), LEFT + 18, W - 18); return { x: cx, y: clear(s, cx, v, up) }; };
         return <>
           <YAxis ticks={ticks} y={Y} left={LEFT} width={W} format={(v) => num(v, lang, 1)} />
           <path className="abroad-band" d={band(xs, all.map(Y), spain.map(Y))} />
-          <path className="compare" d={path(spain.map((v, i) => [x(i), Y(v)]))} />
+          <path className="current spain-line" d={path(spain.map((v, i) => [x(i), Y(v)]))} />
           <path className="current national" d={path(all.map((v, i) => [x(i), Y(v)]))} />
           <path className="current abroad-line" d={path(line.map((v, i) => [x(i), Y(v)]))} />
           {year.filter((y) => y % 5 === 0).map((y) => <text key={y} className="tick" x={x(y - year[0])} y={H - 8} textAnchor="middle">{y}</text>)}
-          {origin === "abroad" && [most, n].map((i) => <text key={i} className="label quiet halo" x={Math.min(x(i), W - 18)} y={Y(spain[i]) + 22} textAnchor="middle">+{two(contribution[i])}</text>)}
-          {[0, n].map((i) => <g key={i}><circle className="dot abroad" cx={x(i)} cy={Y(line[i])} r="5" /><text className="label halo" x={clamp(x(i), LEFT + 18, W - 16)} y={Y(line[i]) + side(i)} textAnchor="middle">{two(line[i])}</text></g>)}
+          {origin === "abroad" && [most, n].map((i) => { const v = `+${two(contribution[i])}`; return <text key={i} className="label quiet halo" {...value(v, spain, i, false)} textAnchor="middle">{v}</text>; })}
+          {[0, n].map((i) => <g key={i}><circle className="dot abroad" cx={x(i)} cy={Y(line[i])} r="5" /><text className="label halo" {...value(two(line[i]), line, i, up(i))} textAnchor="middle">{two(line[i])}</text></g>)}
+          {names.map((m) => <text key={m.text} className="label halo" x={m.x} y={m.y} textAnchor="middle"><tspan style={{ fill: m.color }}>● </tspan>{m.text}</text>)}
           {hover != null && <path className="cross" d={`M${x(hover)} ${TOP}V${H - BOTTOM}`} />}
         </>;
       }}
@@ -143,51 +153,83 @@ function Lines({ data, origin }: { data: F09; origin: Origin }) {
 }
 
 function Countries({ data, picked, name }: { data: F09; picked: number[]; name: (iso: string) => string }) {
-  const t = useT().f09, lang = useLang(), c = data.countries;
-  const row = 30, top = 30, H = top + row * picked.length + 30, two = (v: number) => num(v, lang, 2);
+  const t = useT().f09, all = useT(), lang = useLang(), c = data.countries;
+  const row = 30, top = 52, H = top + row * picked.length + 30, two = (v: number | null) => (v == null ? all.noData : num(v, lang, 2));
   const max = Math.max(...picked.flatMap((i) => [c.to[i], c.from[i] ?? 0])) + .15, spain = `${t.spain}: ${two(c.spain)}`;
+  const window = ([a, b]: [number, number]) => `${a}–${b}`;
+  const left = (W: number) => (W < 560 ? 104 : 190), X = (v: number, W: number) => left(W) + (v / max) * (W - left(W) - 14);
+  const mid = (k: number) => top + k * row + row / 2, both = picked.findIndex((i) => c.from[i] != null); // the first row with both years is the key
   return (
-    <Plot heights={[H, H]} label={`${picked.map((i) => `${name(c.iso[i])}: ${c.from[i] == null ? "" : `${two(c.from[i]!)} → `}${two(c.to[i])}`).join("; ")}. ${t.spain}: ${two(c.spain)}.`}>
-      {(W) => {
-        const left = W < 560 ? 138 : 204, X = (v: number) => left + (v / max) * (W - left - 14), bottom = top + row * picked.length;
+    <Plot heights={[H, H]} label={`${picked.map((i) => `${name(c.iso[i])}: ${c.from[i] == null ? "" : `${two(c.from[i])} → `}${two(c.to[i])}`).join("; ")}. ${t.spain}: ${two(c.spain)}.`}
+      at={(_, __, y) => { const k = Math.floor((y - top) / row); return k >= 0 && k < picked.length ? k : null; }}
+      tip={(k, W) => { const i = picked[k], from = c.from[i]; return { x: (X(c.to[i], W) + X(from ?? c.to[i], W)) / 2, y: mid(k) - 4, content: <>
+        <b>{name(c.iso[i])}</b><span>{window(c.before)}: {two(from)}</span><span>{window(c.latest)}: {two(c.to[i])}</span></> }; }}>
+      {(W, _, hover) => {
+        const x = (v: number) => X(v, W), bottom = top + row * picked.length;
+        // The two periods are named over the first row that has both: side by side, however close its dots are.
+        const brief = ([a, b]: [number, number]) => (W < 560 ? `${a}–${b % 100}` : `${a}–${b}`), now = brief(c.latest), then = brief(c.before);
+        const thenStart = both < 0 ? 0 : Math.min(x(c.from[picked[both]]!) - halfWidth(then, 9), W - 2 * halfWidth(then, 9)), nowEnd = both < 0 ? 0 : Math.min(x(c.to[picked[both]]) + halfWidth(now, 9), thenStart - 8);
         return <>
-          {Array.from({ length: Math.floor(max) + 1 }, (_, v) => <g key={v}><path className="grid" d={`M${X(v)} ${top - 4}V${bottom}`} /><text className="tick" x={X(v)} y={bottom + 18} textAnchor="middle">{v}</text></g>)}
-          <path className="ref" d={`M${X(c.spain)} ${top - 8}V${bottom}`} />
-          <text className="label quiet" x={Math.min(X(c.spain) - 4, W - 2 * halfWidth(spain))} y={top - 15}>{spain}</text>
+          {hover != null && <rect className="wash" x="0" y={top + hover * row} width={W} height={row} />}
+          {Array.from({ length: Math.floor(max) + 1 }, (_, v) => <g key={v}><path className="grid" d={`M${x(v)} ${top - 4}V${bottom}`} /><text className="tick" x={x(v)} y={bottom + 18} textAnchor="middle">{v}</text></g>)}
+          <path className="ref" d={`M${x(c.spain)} ${top - 30}V${bottom}`} />
+          <text className="label quiet" x={Math.min(x(c.spain) - 4, W - 2 * halfWidth(spain))} y={top - 38}>{spain}</text>
           {picked.map((i, k) => {
-            const y = top + k * row + row / 2, from = c.from[i], to = c.to[i];
+            const y = mid(k), from = c.from[i], to = c.to[i];
             return (
               <g key={c.iso[i]}>
-                <text className="name" x={left - 46} y={y + 5} textAnchor="end">{(W < 560 && t.short[c.iso[i]]) || name(c.iso[i])}</text>
-                <text className="label" x={left - 6} y={y + 5} textAnchor="end">{two(to)}</text>
-                {from != null && <><path className="change abroad" d={`M${X(from)} ${y}H${X(to)}`} /><circle className="dot before" cx={X(from)} cy={y} r="4.5" /></>}
-                <circle className="dot abroad" cx={X(to)} cy={y} r="6" />
+                <text className="name" x={left(W) - 10} y={y + 5} textAnchor="end">{(W < 560 && t.short[c.iso[i]]) || name(c.iso[i])}</text>
+                {from != null && <><path className="change abroad" d={`M${x(from)} ${y}H${x(to)}`} /><circle className="dot before" cx={x(from)} cy={y} r="4.5" /></>}
+                <circle className="dot abroad" cx={x(to)} cy={y} r="6" />
               </g>
             );
           })}
+          {both >= 0 && <>
+            <text className="label halo" x={nowEnd} y={mid(both) - 11} textAnchor="end">{now}</text>
+            <text className="label quiet halo" x={thenStart} y={mid(both) - 11}>{then}</text>
+          </>}
         </>;
       }}
     </Plot>
   );
 }
-function Births({ data }: { data: F09 }) {
-  const t = useT().f09, lang = useLang(), { year, abroad, foreign } = data.births, n = year.length - 1;
-  const X = (i: number, W: number) => LEFT + 4 + (i / n) * (W - LEFT - RIGHT - 4), from = abroad.findIndex((v) => v != null);
-  const p = (v: number) => pct(v, lang);
+
+/** Births by mother, stacked: foreign-born (or foreign) at the bottom and Spanish on top. Years with no data stay empty. */
+function Births({ data, by, as }: { data: F09; by: By; as: As }) {
+  const all = useT(), t = all.f09, lang = useLang(), b = data.births, { year, total } = b, n = year.length - 1;
+  const part = by === "lugar" ? b.abroad : b.foreign, count = by === "lugar" ? b.abroad_births : b.foreign_births, percent = as === "pct";
+  const from = part.findIndex((v) => v != null), value = (i: number) => (percent ? part[i]! : count[i]!), whole = (i: number) => (percent ? 100 : total[i]);
+  const hundreds = (v: number) => num(Math.round(v / 100) * 100, lang), show = (v: number) => (percent ? pct(v, lang) : hundreds(v));
+  const max = percent ? 100 : Math.ceil(Math.max(...total) / 1e5) * 1e5, left = percent ? 34 : 62, [abroad, spain] = t.mother[by];
+  const X = (i: number, W: number) => left + (i / n) * (W - left - 8);
   return (
-    <Plot heights={[300, 380]} label={`${t.abroadMother}: ${p(abroad[from]!)}, ${year[from]}; ${p(abroad[n]!)}, ${year[n]}. ${t.foreignMother}: ${p(foreign[0])}, ${year[0]}; ${p(foreign[n])}, ${year[n]}.`}
-      at={(x, W) => { const i = Math.round(((x - LEFT - 4) / (W - LEFT - RIGHT - 4)) * n); return i >= 0 && i <= n ? i : null; }}
-      tip={(i, W) => ({ x: X(i, W), content: <><b>{year[i]}</b>{abroad[i] != null && <span>{t.abroadMother}: {p(abroad[i]!)}</span>}<span>{t.foreignMother}: {p(foreign[i])}</span></> })}>
+    <Plot heights={[330, 420]} label={`${t.axis.nacimientos[as]}. ${abroad}: ${show(value(from))}, ${year[from]}; ${show(value(n))}, ${year[n]}. ${spain}: ${show(whole(from) - value(from))}, ${year[from]}; ${show(whole(n) - value(n))}, ${year[n]}.`}
+      at={(x, W) => { const i = Math.round(((x - left) / (W - left - 8)) * n); return i >= 0 && i <= n ? i : null; }}
+      tip={(i, W) => ({ x: X(i, W), content: <><b>{year[i]}</b>{i >= from
+        ? <><span>{abroad}: {show(value(i))}</span><span>{spain}: {show(whole(i) - value(i))}</span></> : <span>{t.missing.join(" ")}</span>}<span>{t.total}: {hundreds(total[i])}</span></> })}>
       {(W, H, hover) => {
-        const Y = (v: number) => TOP + (H - TOP - BOTTOM) * (1 - v / 40), x = (i: number) => X(i, W);
+        const Y = (v: number) => TOP + (H - TOP - BOTTOM) * (1 - v / max), x = (i: number) => X(i, W), span = year.map((_, i) => i).slice(from), xs = span.map(x);
+        const phone = W < 560, gap = x(from) - left, mid = Math.round((from + n) / 2);
         return <>
-          <YAxis ticks={[0, 10, 20, 30, 40]} y={Y} left={LEFT} width={W} />
-          <path className="compare" d={path(foreign.map((v, i) => [x(i), Y(v)]))} />
-          <path className="current abroad-line" d={path(abroad.slice(from).map((v, i) => [x(i + from), Y(v!)]))} />
-          <path className="zero" d={`M${LEFT} ${Y(0)}H${W}`} />
-          {year.filter((y) => y % (W < 560 ? 10 : 5) === 0).map((y) => <text key={y} className="tick" x={x(y - year[0])} y={H - 8} textAnchor="middle">{y}</text>)}
-          {[from, n].map((i) => <g key={i}><circle className="dot abroad" cx={x(i)} cy={Y(abroad[i]!)} r="5" /><text className="label halo" x={i === n ? W - 22 : x(i) - 10} y={Y(abroad[i]!) + (i === n ? -11 : 0)} textAnchor={i === n ? "middle" : "end"}>{p(abroad[i]!)}</text></g>)}
-          {[0, n].map((i) => <g key={i}><circle className="dot base-dot" cx={x(i)} cy={Y(foreign[i])} r="4.5" /><text className="label quiet halo" x={clamp(x(i), LEFT + 22, W - 22)} y={Y(foreign[i]) + (i ? 22 : -14)} textAnchor="middle">{p(foreign[i])}</text></g>)}
+          <YAxis ticks={percent ? [0, 25, 50, 75, 100] : Array.from({ length: max / 1e5 + 1 }, (_, i) => i * 1e5)} y={Y} left={left} width={W} format={(v) => num(v, lang)} />
+          <path className="spain-area" d={band(xs, span.map((i) => Y(whole(i))), span.map((i) => Y(value(i)) - 1))} />
+          <path className="abroad-area" d={band(xs, span.map((i) => Y(value(i)) + 1), span.map(() => Y(0)))} />
+          {from > 0 && <>
+            <rect className="blank" x={left + .5} y={TOP} width={gap - 3} height={Y(0) - TOP} />
+            <text className="tick" textAnchor="middle">{wrap(t.missing.join(" "), gap / 7.5).map((s, k) => <tspan key={s} x={left + gap / 2} y={H / 2 + k * 17}>{s}</tspan>)}</text>
+          </>}
+          {!percent && <path className="current national" d={path(total.map((v, i) => [x(i), Y(v)]))} />}
+          <path className="zero" d={`M${left} ${Y(0)}H${W}`} />
+          {year.filter((y) => y % (phone ? 10 : 5) === 0).map((y) => <text key={y} className="tick" x={Math.min(x(y - year[0]), W - 16)} y={H - 8} textAnchor="middle">{y}</text>)}
+          {([[spain, Y(whole(mid) * .62), "label"], [abroad, Y(value(mid) / 2) + 5, "label on-abroad"]] as const).map(([name, y, style]) => {
+            const lines = wrap(name, (x(n) - x(from)) / 8.6);
+            return <text key={name} className={style} textAnchor="middle">{lines.map((s, k) => <tspan key={s} x={x(mid)} y={y + (k - (lines.length - 1) / 2) * 18}>{s}</tspan>)}</text>;
+          })}
+          {[from, n].map((i) => {
+            // Above the highest point that the number spans.
+            const text = show(value(i)), reach = 2 * halfWidth(text, 8.6) + 8, top = Math.min(...span.filter((k) => Math.abs(x(k) - x(i)) <= reach).map((k) => Y(value(k))));
+            return <text key={i} className="label" x={i === n ? x(n) - 6 : x(i) + 6} y={top - 8} textAnchor={i === n ? "end" : "start"}>{text}</text>;
+          })}
           {hover != null && <path className="cross" d={`M${x(hover)} ${TOP}V${Y(0)}`} />}
         </>;
       }}

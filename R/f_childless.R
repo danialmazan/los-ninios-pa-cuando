@@ -87,15 +87,61 @@ childless_2018_2025 <- function(ef25_kids, w18) {
   rbind(k18, k25, fill = TRUE)[order(age_group, year)]
 }
 
-# The F07 series: calibrated histories for birth years up to 1973, where the
-# unadjusted histories run 5-6 points above the 2011 census, and unadjusted
-# (Observed) histories from 1974 on, where they agree with the census within
-# about a point. Cells with fewer than 50 women are dropped (§11.1).
-F07_CALIBRATED_UNTIL <- 1973L
-f07_series <- function(cba, min_n = 50L) {
-  # Only birth years whose women had all reached age a by 2018.
-  x <- cba[women >= min_n & birth_year + age <= 2017L]
-  x[, `:=`(childless = data.table::fifelse(birth_year <= F07_CALIBRATED_UNTIL, calibrated, survey),
-           status = data.table::fifelse(birth_year <= F07_CALIBRATED_UNTIL, "modelled", "observed"),
-           low_precision = women < 100L)][]
+# The F07 series: childless at exact ages, by birth year, from the register's
+# first births adjusted to the 2011 census (ADR 0002, amended 11 December 2026).
+#
+# The register counts some later births as first ones, so on its own it gives
+# too few childless women. The 2011 census measures by how much: motherhood
+# (1 - childless) in the census over motherhood in the register, one factor per
+# birth year. Birth years that were under FACTOR_MIN_AGE in 2011 take the mean
+# factor of 1974-1979, which is stable (0.966 to 0.975) and is confirmed by the
+# 2018 survey (validation/childless_register.csv).
+CENSUS_2011_WEIGHT <- 10 / 12 # 1 November 2011, between the ends of 2010 and 2011
+FACTOR_MIN_AGE <- 32L
+FACTOR_LATE <- 1974:1979
+
+# Cumulated first births per Spain-born woman, by birth year and year-end.
+register_first_births <- function(bc, rates) {
+  x <- merge(bc, rates[, .(year, cohort, age, rate_spain_born, proxy)], by = c("year", "cohort"))
+  x[, first_share := data.table::fcase(
+    proxy == "birthplace", first_spain_born / pmax(spain_born, 1),
+    proxy == "nationality", first_spanish / pmax(spanish, 1),
+    default = first / pmax(order_known, 1))]
+  x <- x[cohort >= 1960L][order(cohort, age)]
+  x[, mothers := cumsum(rate_spain_born * first_share), by = cohort]
+  x[, .(birth_year = cohort, year, age, mothers)]
+}
+
+register_factors <- function(first, cen11_points) {
+  w <- data.table::dcast(first[year %in% 2010:2011], birth_year ~ year, value.var = "mothers")
+  w[, register := `2010` + (`2011` - `2010`) * CENSUS_2011_WEIGHT]
+  f <- merge(w[, .(birth_year, register)], cen11_points[, .(birth_year, census_age = age, census = 1 - childless)], by = "birth_year")
+  f[, own := census / register]
+  late <- f[birth_year %in% FACTOR_LATE, mean(own)]
+  years <- data.table::data.table(birth_year = sort(unique(first$birth_year)))
+  f <- merge(years, f, by = "birth_year", all.x = TRUE)
+  f[, factor := data.table::fifelse(!is.na(census_age) & census_age >= FACTOR_MIN_AGE, own, late)][]
+}
+
+# At the end of the year a birth year turns a, its women are on average half a
+# year older than a: the value at exact age a is the mean of the two year-ends around it.
+f07_series <- function(first, factors, ages = 20:45) {
+  x <- merge(first, factors[, .(birth_year, factor)], by = "birth_year")
+  x[, after := factor * mothers][order(birth_year, age)]
+  x[, before := data.table::shift(after), by = birth_year]
+  x[age %in% ages, .(birth_year, age, childless = 1 - (before + after) / 2, status = "modelled")][order(birth_year, age)]
+}
+
+# Against the sources that ask women directly: completed childlessness from the
+# 2011 census, and childless at 35 from the 2018 survey. The gate is on means,
+# because single birth years in the survey have about 400 women.
+check_childless <- function(series, family_sizes, by_age) {
+  a <- merge(series[age == 45L, .(birth_year, age, series = childless)],
+             family_sizes[role == "level", .(birth_year, reference = none, source)], by = "birth_year")
+  b <- merge(series[age == 35L, .(birth_year, age, series = childless)],
+             by_age[age == 35L & birth_year + age <= 2017L, .(birth_year, reference = data.table::fifelse(birth_year <= 1973L, calibrated, survey))], by = "birth_year")
+  out <- rbind(a, b[, source := "survey_2018"])[, diff := series - reference][order(age, birth_year)]
+  means <- out[, .(diff = mean(diff)), by = .(age, source)]
+  if (any(abs(means$diff) > 0.02)) stop("Childlessness from the register is more than 2 points from the census or the survey: ", paste(round(means$diff, 3), collapse = ", "))
+  out[]
 }

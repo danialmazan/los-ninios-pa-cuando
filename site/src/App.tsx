@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Ages } from "./components/Ages";
+import { BabyCheque } from "./components/BabyCheque";
 import { BirthsSplit } from "./components/BirthsSplit";
 import { BornAbroad } from "./components/BornAbroad";
 import { Education } from "./components/Education";
@@ -13,6 +14,7 @@ import { Regions } from "./components/Regions";
 import { StillChildless } from "./components/StillChildless";
 import { Timing } from "./components/Timing";
 import { Trend } from "./components/Trend";
+import { Wanted } from "./components/Wanted";
 import { BUILT, LangCtx, useT, type ChapterId, type Lang } from "./i18n";
 
 /** The figures of each chapter, in reading order. */
@@ -21,6 +23,8 @@ const FIGURES: Partial<Record<ChapterId, React.ComponentType[]>> = {
   "mas-tarde": [Ages, Timing],
   "menos-o-ninguno": [HundredWomen, NoneFewer, StillChildless],
   "quienes-y-donde": [Education, BornAbroad, Regions],
+  "querer-y-tener": [Wanted],
+  "el-cheque-bebe": [BabyCheque],
 };
 
 export function App({ lang }: { lang: Lang }) {

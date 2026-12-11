@@ -3,14 +3,13 @@ import { useLang, useT } from "../i18n";
 import { num, pct } from "../lib/format";
 import { fill } from "../lib/tokens";
 import { useReader, useYearParam } from "../lib/url";
-import { Plot, YAxis, band, path } from "./chart";
+import { Plot, XYears, YAxis, band, path } from "./chart";
 import { ChartMenu } from "./ChartMenu";
-import { FigureHead, Hatch, useHatchId, Waiting } from "./figure";
-import { Rich } from "./Mark";
+import { FigureHead, Hatch, Select, useHatchId, useYearOptions, Waiting } from "./figure";
 
 const ID = "menos-o-ninguno-parte", FROM = 1940;
 
-/** F06: how much of the change between two birth years is smaller families, and how much childlessness. */
+/** F06: how much of the change between two birth years comes from mothers' children, and how much from women with none. */
 export function NoneFewer() {
   const t = useT().f06;
   const { data, failed } = useFigure<F06>("f06");
@@ -23,7 +22,7 @@ export function NoneFewer() {
 }
 
 function Body({ data }: { data: F06 }) {
-  const all = useT(), t = all.f06, lang = useLang();
+  const all = useT(), t = all.f06, lang = useLang(), options = useYearOptions();
   const first = data.year[0], last = data.year[data.year.length - 1];
   const [a, setA] = useYearParam("de", FROM, first, last - 1);
   const [b0, setB] = useYearParam("a", last, first + 1, last);
@@ -35,26 +34,30 @@ function Body({ data }: { data: F06 }) {
   const signed = (v: number) => `${v > 0 ? "+" : ""}${num(v, lang, 2)}`;
   // Percentages only make sense when both parts push the same way.
   const share = (v: number) => (n * f > 0 ? pct((100 * v) / total, lang, 0) : "");
-  const rows = [{ part: 1, label: t.fewer(f < 0), value: f }, { part: 2, label: t.none(n < 0), value: n }];
+  const without = (y: number) => 100 * data.childless[y - first], perMother = (y: number) => data.ccf[y - first] / (1 - data.childless[y - first]);
+  const two = (v: number) => num(v, lang, 2), whole = (v: number) => num(v, lang, 0);
+  const rows = [
+    { part: 1, label: t.fewer(f < 0), sub: t.fewerSub(two(perMother(a)), two(perMother(b))), value: f },
+    { part: 2, label: t.none(n < 0), sub: t.noneSub(whole(without(a)), whole(without(b))), value: n },
+  ];
   const years = data.year.filter((y) => y > a);
-  const csv = () => [t.csv, ...years.map((y) => [a, y, data.ccf[y - first], +change(y).toFixed(3), +(change(y) - none(y)).toFixed(3), none(y), all.kind[data.kind[y - first]]])];
-  const table = () => [t.csv.slice(1), ...years.map((y) => [String(y), num(data.ccf[y - first], lang, 2), signed(change(y)), signed(change(y) - none(y)), signed(none(y)), all.kind[data.kind[y - first]]])];
+  const csv = () => [t.csv, ...years.map((y) => [a, y, data.ccf[y - first], +perMother(y).toFixed(3), +without(y).toFixed(1), +change(y).toFixed(3), +(change(y) - none(y)).toFixed(3), none(y), all.kind[data.kind[y - first]]])];
+  const table = () => [t.csv.slice(1), ...years.map((y) => [String(y), two(data.ccf[y - first]), two(perMother(y)), num(without(y), lang, 1), signed(change(y)), signed(change(y) - none(y)), signed(none(y)), all.kind[data.kind[y - first]]])];
   const modelled = data.kind[b - first] === "modelled" || data.kind[a - first] === "modelled";
   const kind = all.kind[modelled ? "modelled" : "observed"];
-  const mine = reader && reader > a && reader <= last ? reader : null;
+  const mine = reader && reader >= first && reader <= last ? reader : null;
   return (
     <>
       <div className="pair">
-        <Select label={t.from} value={a} years={data.year.slice(0, -1)} onChange={setA} />
-        <Select label={t.to} value={b} years={years} onChange={setB} />
-        {mine && mine !== b && <button type="button" className="jump" onClick={() => setB(mine)}>{all.f05.you(mine)}</button>}
+        <Select label={t.from} value={a} options={options(data.year.slice(0, -1), mine)} onChange={setA} />
+        <Select label={t.to} value={b} options={options(years, mine)} onChange={setB} />
+        {mine && mine > a && mine !== b && <button type="button" className="jump mine" onClick={() => setB(mine)}>{all.mine(mine)}</button>}
       </div>
       <p className="step">{t.result(b, a, num(Math.abs(total), lang, 2), total < 0)}</p>
-      <ul className="split">{rows.map((r) => <li key={r.part} className={`p${r.part}`}><i aria-hidden="true" /><span>{r.label}</span><b>{signed(r.value)}</b><em>{share(r.value)}</em></li>)}</ul>
+      <ul className="split">{rows.map((r) => <li key={r.part} className={`p${r.part}`}><i aria-hidden="true" /><span>{r.label}<small>{r.sub}</small></span><b>{signed(r.value)}</b><em>{share(r.value)}</em></li>)}</ul>
       {n * f < 0 && <p className="step quiet">{t.opposite}</p>}
       <p className="axis-title">{t.axis}</p>
-      <Loss data={data} a={a} b={b} reader={reader && reader >= first && reader <= last ? reader : null} none={none} />
-      <p className="note"><Rich text={t.sum} /></p>
+      <Loss data={data} a={a} b={b} reader={mine} none={none} tip={(y) => <><b>{t.born(y)}</b><span>{t.children(two(data.ccf[y - first]))}</span><span>{t.perMother(two(perMother(y)))}</span><span>{t.without(whole(without(y)))}</span></>} />
       <p className="source"><strong>{all.tier.component}. {kind}.</strong> {t.note} {all.source}: {all.f05.source}</p>
       <ChartMenu file="menos-o-ninguno" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: t.result(b, a, num(Math.abs(total), lang, 2), total < 0), source: `${all.tier.component}. ${kind}. ${all.f05.note} ${all.source}: ${all.f05.source}`, section: ID,
@@ -63,20 +66,16 @@ function Body({ data }: { data: F06 }) {
   );
 }
 
-function Select({ label, value, years, onChange }: { label: string; value: number; years: number[]; onChange: (y: number) => void }) {
-  return <label className="select"><span>{label}</span><select value={value} onChange={(e) => onChange(+e.target.value)}>{years.map((y) => <option key={y}>{y}</option>)}</select></label>;
-}
-
 const LEFT = 34, TOP = 14, BOTTOM = 44, LOW = 1.2, HIGH = 2.9;
 
-function Loss({ data, a, b, reader, none }: { data: F06; a: number; b: number; reader: number | null; none: (y: number) => number }) {
-  const all = useT(), t = all.f06, lang = useLang(), id = useHatchId();
+function Loss({ data, a, b, reader, none, tip }: { data: F06; a: number; b: number; reader: number | null; none: (y: number) => number; tip: (y: number) => React.ReactNode }) {
+  const t = useT().f06, lang = useLang(), id = useHatchId();
   const { year, ccf } = data, first = year[0], last = year[year.length - 1], base = ccf[a - first];
   const X = (y: number, W: number) => LEFT + 4 + ((y - first) / (last - first)) * (W - LEFT - 14);
   return (
     <Plot heights={[320, 400]} label={t.label(a, b, num(base, lang, 2), num(ccf[b - first], lang, 2))}
       at={(x, W) => { const y = Math.round(first + ((x - LEFT - 4) / (W - LEFT - 14)) * (last - first)); return y >= first && y <= last ? y : null; }}
-      tip={(y, W) => ({ x: X(y, W), content: <><b>{t.born(y)}</b><span>{t.children(num(ccf[y - first], lang, 2))}</span></> })}>
+      tip={(y, W) => ({ x: X(y, W), content: tip(y) })}>
       {(W, H, hover) => {
         const Y = (v: number) => TOP + ((H - TOP - BOTTOM) * (HIGH - v)) / (HIGH - LOW), x = (y: number) => X(y, W);
         const span = year.filter((y) => y >= a && y <= b), xs = span.map(x), top = span.map(() => Y(base));
@@ -106,14 +105,14 @@ function Loss({ data, a, b, reader, none }: { data: F06; a: number; b: number; r
           <path className="current" d={path(solid.map((y) => [x(y), Y(ccf[y - first])]))} />
           <path className="current modelled" d={path(model.map((y) => [x(y), Y(ccf[y - first])]))} />
           <path className="zero" d={`M${LEFT} ${H - BOTTOM}H${W}`} />
-          {year.filter((y) => y % (W < 560 ? 20 : 10) === 0).map((y) => <text key={y} className="tick" x={x(y)} y={H - BOTTOM + 28} textAnchor="middle">{y}</text>)}
+          <XYears years={year.filter((y) => y % (W < 560 ? 20 : 10) === 0)} x={x} y={H - BOTTOM + 28} width={W} reader={reader} />
+          {reader && reader !== a && reader !== b && <circle className="dot you-dot" cx={x(reader)} cy={Y(ccf[reader - first])} r="5.5" />}
           {[a, b].map((y, i) => (
             <g key={i}>
               <circle className="dot" cx={x(y)} cy={Y(ccf[y - first])} r="5" />
               <text className="label halo" x={Math.min(x(y), W - 18)} y={Y(ccf[y - first]) + ((i === 1) === ccf[b - first] < base ? 24 : -13)} textAnchor="middle">{num(ccf[y - first], lang, 2)}</text>
             </g>
           ))}
-          {reader && <path className="you" d={`M${x(reader)} ${H - BOTTOM + 2}l-6 10h12z`} />}
           {hover != null && <path className="cross" d={`M${x(hover)} ${TOP}V${H - BOTTOM}`} />}
         </>;
       }}

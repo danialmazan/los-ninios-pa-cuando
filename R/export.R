@@ -109,12 +109,15 @@ figure_f01 <- function(long_run, peers, covid, sources) {
 
 # F02: change in births between two years, split into the number of women,
 # their ages and the rates at each age. Births to resident mothers aged 15-49.
-figure_f02 <- function(split, sources) {
-  x <- split[order(-from)]
-  stopifnot(all(abs(x$women + x$age_mix + x$rates - x$change) < 1e-6))
+figure_f02 <- function(split, over40, sources) {
+  x <- split[order(from)]
+  stopifnot(all(abs(x$women + x$age_mix + x$rates - x$change) < 1e-6), length(unique(x$to)) == 1L)
   list(
     id = "f02", tier = "component", kind = "observed", units = list(births = "births"),
-    pairs = lapply(seq_len(nrow(x)), function(i) lapply(as.list(x[i]), round)),
+    to = x$to[1], from = x$from, births_from = round(x$births_from), births_to = round(x$births_to[1]),
+    women = round(x$women), age_mix = round(x$age_mix), rates = round(x$rates),
+    # Women 15-49 who are 40 or over, out of 100: why an older age mix means fewer births.
+    over40_from = round(100 * over40[match(x$from, year), over40], 1), over40_to = round(100 * over40[year == x$to[1], over40], 1),
     provenance = list(sources = sources, caveats = c("resident_mothers_15_49"))
   )
 }
@@ -144,24 +147,24 @@ figure_f06 <- function(family_sizes, sources) {
   list(
     id = "f06", tier = "component", units = list(ccf = "children per woman", none = "children per woman"),
     year = y, ccf = round(lev$ccf, 4), kind = lev$status,
+    # Women with no children, as a share: the mean per mother is ccf / (1 - childless).
+    childless = round(lev$none, 4),
     none = lapply(i, function(a) I(round(pairs[from == y[a]][order(to), none], 4))),
     provenance = list(sources = sources, caveats = c("survey_calibrated_to_register"))
   )
 }
 
 # F07: women out of 100 still childless at each age, by birth year. Rows end
-# at the last age every woman of that birth year had reached.
+# at the last age every woman of that birth year had reached by the latest year.
 figure_f07 <- function(childless, sources) {
   x <- childless[order(birth_year, age)]
   by <- split(x, x$birth_year)
   stopifnot(all(vapply(by, function(d) identical(as.integer(d$age), min(x$age):max(d$age)), logical(1))))
   list(
-    id = "f07", tier = NA, units = list(childless = "percent of women"),
+    id = "f07", tier = NA, kind = "modelled", units = list(childless = "percent of women"),
     year = as.integer(names(by)), first_age = min(x$age),
-    kind = vapply(by, function(d) d$status[1], "", USE.NAMES = FALSE),
     childless = unname(lapply(by, function(d) I(round(100 * d$childless, 2)))),
-    women = vapply(by, function(d) min(d$women), numeric(1), USE.NAMES = FALSE),
-    provenance = list(sources = sources, caveats = c("survey_calibrated_to_register"))
+    provenance = list(sources = sources, caveats = c("register_first_births_adjusted_to_census"))
   )
 }
 
@@ -213,7 +216,9 @@ figure_f09 <- function(shares, contribution, region_tfr, country_tfr, sources, b
   if (anyNA(k$iso)) stop("No ISO code for: ", paste(k[is.na(iso), category], collapse = ", "))
   list(
     id = "f09", tier = "component", units = list(share = "percent of births", tfr = "children per woman"),
-    births = list(year = s$year, foreign = round(100 * s$foreign_nat, 1), abroad = round(100 * s$born_abroad, 1)),
+    # Out of 100, and as births: the few with no birthplace or nationality are spread pro rata.
+    births = list(year = s$year, total = s$births, foreign = round(100 * s$foreign_nat, 1), abroad = round(100 * s$born_abroad, 1),
+                  foreign_births = round(s$births * s$foreign_nat), abroad_births = round(s$births * s$born_abroad)),
     year = co$year, all = round(co$tfr_all, 4), spain = round(co$tfr_spain_born, 4), contribution = round(co$contribution, 4),
     tfr = lapply(F09_REGIONS, one),
     # Three-year windows; a country needs 1,000 births in a window to be shown.
@@ -234,6 +239,44 @@ figure_f12 <- function(regions, sources) {
     id = "f12", tier = NA, units = list(tfr = "children per woman", mab = "years", abroad = "percent of births"),
     year = y, code = code, tfr = m(x$tfr), mab = m(round(x$mab, 1)), abroad = m(round(100 * x$born_abroad_share, 2)),
     provenance = list(sources = sources, caveats = c("padron_2025"))
+  )
+}
+
+# F10: the number of children women wanted and, at 40-49, how many they have;
+# and why those who have fewer say they do. Housing and preference were only
+# separate answers in 2018, so both years count them under "other".
+F10_REASONS <- c(health = "Health and age", worklife = "Work-life", money = "Money", partner = "Partner", later = "Still intends", other = "Other")
+figure_f10 <- function(desired, gap40, reasons, sources) {
+  d <- desired[comparable == TRUE][order(survey)]
+  g <- rbind(gap40[women_group == "spain_born" & version == "calibrated"], gap40[version == "tables"])[order(survey)]
+  r <- data.table::copy(reasons)[category %in% c("Housing", "Preference"), category := "Other"][, .(share = sum(share)), by = .(survey, category)]
+  stopifnot(identical(d$survey, g$survey), all(r$category %in% F10_REASONS))
+  share <- function(y) round(100 * r[survey == y][match(F10_REASONS, category), share], 1)
+  list(
+    id = "f10", tier = NA, units = list(wanted = "children per woman", sizes = "percent of women", reasons = "percent of women"),
+    year = d$survey, provisional = d$provisional,
+    sizes = lapply(rows(d[, .(none, one, two, three_plus)]), function(v) round(100 * v, 1)), mean = round(d$mean_desired, 2),
+    # At 40-49. 1999 and 2018: Spain-born women, children adjusted to the register. 2025: INE's provisional tables.
+    gap = list(wanted = round(g$mean_desired, 2), have = round(g$mean_children, 2), gap = round(g$gap, 2), kind = g$status,
+               fewer = round(100 * g$fewer, 1)),
+    reasons = list(id = names(F10_REASONS), before = share(2018L), latest = share(2025L)),
+    provenance = list(sources = sources, caveats = c("survey_2025_provisional", "children_2025_include_partners", "reported_reasons_not_effects"))
+  )
+}
+
+# F11: conceptions per month without the calendar, around the cheque-bebé. The
+# size of the effect is the published one; our series is the context.
+figure_f11 <- function(fitted, benchmarks, sources) {
+  x <- fitted[order(year, month)]
+  stopifnot(nrow(x) == 12L * length(unique(x$year)))
+  list(
+    id = "f11", tier = "cause", kind = "observed", units = list(conceptions = "conceptions per month", effect = "percent change in birth rates"),
+    from = x$year[1], conceptions = round(x$adjusted),
+    # First month of conceptions that could respond to the announcement, and first one due after the benefit ended.
+    start = c(INTRO_YM %/% 12L, INTRO_YM %% 12L), end = c(CANCEL_YM %/% 12L, CANCEL_YM %% 12L),
+    effect = list(introduction = benchmarks[event == "introduction", effect_pct], cancellation = benchmarks[event == "cancellation", effect_pct]),
+    study = benchmarks$study[1],
+    provenance = list(sources = sources, caveats = c("published_estimates", "cancellation_overlaps_recession"))
   )
 }
 

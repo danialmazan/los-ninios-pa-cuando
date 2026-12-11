@@ -234,3 +234,15 @@ A card for the reader's birth year that can be shared as an image. It uses "wome
 
 - **11 December 2026, F08 and the bridge to chapter 4:** "universitarias" and "women with degrees" became "mujeres con estudios superiores" and "women with higher education". The top level is ISCED 5+, which includes FP de grado superior: about a third of that group among women born 1967–73 (16.5 of 47.8 points in the 2018 survey).
 - **11 December 2026, F09:** "dentro de cada país de origen" became "entre las mujeres de casi todos los países de origen". Of the 38 countries with data in both 2008–10 and 2023–25, children per woman fell in 37 and rose in Italy (0.72 to 0.78).
+- **11 December 2026, after reading chapters 1–4 on the page.** The texts now live in `site/src/i18n.ts`; the drafts above are kept as signed off.
+  - **Opening:** the question is its own paragraph, and births are compared with 1980 instead of 1976.
+  - **F01:** the headline is about 2.1, the replacement level, instead of 1.5. A box explains why it is 2.1 and not 2. The other countries are dots on the same chart, in 2024, switched on with a button.
+  - **F02:** the headline is about the fall since 1980. "Half the fall" is only true since 2008, so it moved to the subtitle. Each bar says what changed, and a note explains why the ages of women aged 15–49 matter.
+  - **F04:** a box explains why having children later lowers each year's figure.
+  - **F06:** the headline separates mothers having fewer children (81%) from more women having none (19%).
+  - **F07:** the headline compares the oldest and youngest birth years with data at 35, 1960 and 1990.
+  - **F08:** one figure with two panels, women without children by level of education and how many women have each level. Children per woman by education is only in the CSV.
+  - **F09:** the tables of numbers are gone, since the charts carry them. Births are an area chart, by birthplace or nationality, in percentage or number.
+  - **F12:** opens on Madrid. The map is the only way to choose a region.
+  - **Bridge to chapter 4:** now a question about education and country of birth.
+- **11 December 2026, F11:** the headline says "natalidad" and "birth rate", because the published effects are on the birth rate. The amount of the payment isn't mentioned, because the law that set it isn't among the sources.

@@ -18,13 +18,17 @@ export interface F01 {
   peers: { year: number; code: string[]; tfr: number[]; source: string[] };
   covid_dip_pct: number; provenance: Provenance;
 }
-export interface Split { from: number; to: number; births_from: number; births_to: number; change: number; women: number; age_mix: number; rates: number }
-export interface F02 { pairs: Split[]; provenance: Provenance }
+/** Births in each year `from` against `to`: the part due to how many women there are, to their ages and to births at each age.
+ *  over40: women 15-49 aged 40 or over, out of 100. */
+export interface F02 {
+  to: number; from: number[]; births_from: number[]; births_to: number; women: number[]; age_mix: number[]; rates: number[];
+  over40_from: number[]; over40_to: number; provenance: Provenance;
+}
 export interface F04 { year: number[]; tfr: number[]; low: number[]; high: number[]; single: number[]; provenance: Provenance }
 /** none[i][j]: children lost (or gained) to childlessness from year[i] to year[i + j + 1]. */
-export interface F06 { year: number[]; ccf: number[]; kind: Kind[]; none: number[][]; provenance: Provenance }
+export interface F06 { year: number[]; ccf: number[]; childless: number[]; kind: Kind[]; none: number[][]; provenance: Provenance }
 /** childless[i][j]: women out of 100 born in year[i] with no children at age first_age + j. */
-export interface F07 { year: number[]; first_age: number; kind: Kind[]; childless: number[][]; women: number[]; provenance: Provenance }
+export interface F07 { year: number[]; first_age: number; kind: Kind; childless: number[][]; provenance: Provenance }
 
 /** Values by education level, in the order of `edu` (low, medium, high), for each group of birth years. */
 interface ByEducation { edu: number[][]; all: number[]; scenario: number[]; mix: number; within: number }
@@ -32,13 +36,22 @@ export interface F08 { edu: string[]; from: number[]; to: number[]; kind: Kind[]
 export const REGIONS = ["abroad", "africa", "south_america", "central_america", "north_america", "asia", "europe"] as const;
 export type Origin = (typeof REGIONS)[number];
 export interface F09 {
-  births: { year: number[]; foreign: number[]; abroad: (number | null)[] };
+  births: { year: number[]; total: number[]; foreign: number[]; abroad: (number | null)[]; foreign_births: number[]; abroad_births: (number | null)[] };
   year: number[]; all: number[]; spain: number[]; contribution: number[]; tfr: Record<Origin, number[]>;
   countries: { before: [number, number]; latest: [number, number]; iso: string[]; births: number[]; from: (number | null)[]; to: number[]; spain: number };
   provenance: Provenance;
 }
 /** Code 0 is the whole of Spain; the rest are INE's region codes. Each measure is [code][year]. */
 export interface F12 { year: number[]; code: number[]; tfr: number[][]; mab: number[][]; abroad: (number | null)[][]; provenance: Provenance }
+
+/** Wanted family sizes (none to three or more, out of 100) and, at 40-49, children wanted and had. */
+export interface F10 {
+  year: number[]; provisional: boolean[]; sizes: Sizes[]; mean: number[];
+  gap: { wanted: number[]; have: number[]; gap: number[]; kind: Kind[]; fewer: (number | null)[] };
+  reasons: { id: string[]; before: number[]; latest: number[] }; provenance: Provenance;
+}
+/** Conceptions per month from January of year `from`; `start` and `end` are [year, month]. */
+export interface F11 { from: number; conceptions: number[]; start: [number, number]; end: [number, number]; effect: { introduction: number; cancellation: number }; study: string; provenance: Provenance }
 
 export const ORDERS = ["first", "second", "third_plus", "all"] as const;
 export type Order = (typeof ORDERS)[number];

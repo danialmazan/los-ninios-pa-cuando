@@ -12,7 +12,10 @@ births_by_cohort <- function(mnp) {
   if (!"foreign" %in% names(d)) d[, foreign := NA]
   d[, .(births = .N,
         bp_known = sum(!is.na(born_abroad)), spain_born = sum(born_abroad %in% FALSE),
-        nat_known = sum(!is.na(foreign)), spanish = sum(foreign %in% FALSE)),
+        nat_known = sum(!is.na(foreign)), spanish = sum(foreign %in% FALSE),
+        # First births, for childlessness by age only (ADR 0002, amended 11 December 2026).
+        order_known = sum(!is.na(order)), first = sum(order %in% 1L),
+        first_spain_born = sum(order %in% 1L & born_abroad %in% FALSE), first_spanish = sum(order %in% 1L & foreign %in% FALSE)),
     by = .(year, cohort = mb_year)]
 }
 

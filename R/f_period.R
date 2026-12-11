@@ -74,6 +74,18 @@ births_split <- function(inputs, pairs) {
   }))
 }
 
+# Share of women 15-49 who are 40 or over, by year.
+share_40plus <- function(inputs) inputs[, .(over40 = sum(mix[age >= 40L])), by = year][order(year)]
+
+# Boys born for every 100 girls. From 2007 the record gives the newborn's sex
+# in byte 167 (1 boy, 6 girl).
+boys_per_100_girls <- function(zip) {
+  con <- unz(zip, mnp_data_member(zip)); on.exit(close(con))
+  sex <- table(substring(readLines(con, encoding = "bytes", warn = FALSE), 167, 167))
+  stopifnot(setequal(names(sex), c("1", "6")))
+  100 * sex[["1"]] / sex[["6"]]
+}
+
 # F03 ---------------------------------------------------------------------
 
 # Mother's age at birth in months, by year and birth order (all records).

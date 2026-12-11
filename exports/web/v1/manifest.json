@@ -11,10 +11,10 @@
     },
     {
       "path": "figures/f02.json",
-      "bytes": 1126,
-      "gzip": 549,
+      "bytes": 2806,
+      "gzip": 1397,
       "budget_gzip": 153600,
-      "sha256": "8aea33f659184510f3a9e6cd0db40ae5119238a422aa685855da491b9a1b875e"
+      "sha256": "8d812f4b4b50d67e96c04fa0ddb3e0d0d23a97c9078353cd1444eba6ba37b563"
     },
     {
       "path": "figures/f03.json",
@@ -39,17 +39,17 @@
     },
     {
       "path": "figures/f06.json",
-      "bytes": 19406,
-      "gzip": 6403,
+      "bytes": 19884,
+      "gzip": 6562,
       "budget_gzip": 153600,
-      "sha256": "a8ba43fdaa4f0fcf21335e6b046a7fd439fe700c8921e19b0ecc2545e9eee969"
+      "sha256": "1ba705637541b04030e786aface8ea06f76564683932ca3e3966b2defc62d2b7"
     },
     {
       "path": "figures/f07.json",
-      "bytes": 5625,
-      "gzip": 2413,
+      "bytes": 6756,
+      "gzip": 3006,
       "budget_gzip": 153600,
-      "sha256": "3fb288257005a307344480c74a25be7329b9830baa4e81b07fed2426fb8e7f92"
+      "sha256": "1218955e8b29e7f0937a13446d29ad26b52915539f59209306af3efb6ad5ac45"
     },
     {
       "path": "figures/f08.json",
@@ -60,10 +60,24 @@
     },
     {
       "path": "figures/f09.json",
-      "bytes": 3658,
-      "gzip": 1592,
+      "bytes": 4277,
+      "gzip": 1899,
       "budget_gzip": 153600,
-      "sha256": "c9250731666abbf1bb9da75f0b9db27df8ee12342a69f96d3e06cb1bbbbbdb17"
+      "sha256": "72ac9eee3583fbd035fa3797d7704627c8b17e1a0463b54cd6fe858b9422c9dc"
+    },
+    {
+      "path": "figures/f10.json",
+      "bytes": 2589,
+      "gzip": 1063,
+      "budget_gzip": 153600,
+      "sha256": "97c9e8c554864e7b454f065e4442ba9fa7bcfa14e1c4746d8255f4ace740a7f1"
+    },
+    {
+      "path": "figures/f11.json",
+      "bytes": 1553,
+      "gzip": 873,
+      "budget_gzip": 153600,
+      "sha256": "9a679180ab1812fe4816e9073a20f9bc82d19db9e42b8a9bfe1f2e69607c7284"
     },
     {
       "path": "figures/f12.json",
@@ -74,10 +88,10 @@
     },
     {
       "path": "meta/tokens.json",
-      "bytes": 15828,
-      "gzip": 2030,
+      "bytes": 16609,
+      "gzip": 2160,
       "budget_gzip": 153600,
-      "sha256": "2a28663e12b2bc74fb6f5b5a5c09c697c5820c8d5e12676014aee4b2b2ff6833"
+      "sha256": "0205a9ed3ef7a1a2dbba49f5d737382ef5dcc9da8e2bf35de2ac76c6b7b5fb22"
     }
   ]
 }

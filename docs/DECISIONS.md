@@ -111,8 +111,19 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
   - **Born abroad.** Green, used for nothing else. It passes the colour-blind check against the blue and the magenta (11 December 2026).
   - **Regions.** A tile map, one square per region or autonomous city, so small regions count as much as large ones and no external map data is needed. Five fixed steps per measure, the same for every year: blue for children per woman, ochre for mothers' age, green for mothers born abroad.
   - **Later, Fewer, None.** Three form checkboxes under each headline mark what the figure explains. Wherever the three words appear, in texts and charts, each has its colour and its own underline (11 December 2026): ochre and an arrow for **Later**, the families' blue and three shortening bars for **Fewer**, magenta and a dotted line for **None**.
-  - **The seal** lights up year by year, with that year's children per woman, on hover or tap.
+  - **The seal** lights up year by year, with that year's children per woman, on hover or tap. The highlight is the green of its lines, darker and thicker.
+  - **The reader's year** is always the same dark green, in the field, on the axes and in the curves, and always written "1990 (tu año)".
+  - **Born in Spain** is violet in the figures that compare it with **Born abroad** and with all women, which is ink.
+  - **Other countries** in F01 have a colour each (France blue, Sweden yellow, Greece light blue, Germany black, Japan white, Portugal red, Italy green, South Korea orange). Eight colours can't all be told apart by everyone, so each dot has an outline and its name.
+  - **Line breaks.** Titles and subtitles run wider (34 and 80 characters) and are no longer balanced.
 - **Personal entry point.** The reader's birth year is asked for (optionally) in the opening and carries through the **Cohort** charts. The article closes with a "Tu año" card for that birth year, shareable as an image.
+- **Chapter menu.** A three-bar button in the fixed bar opens a floating list of chapters (11 December 2026). The bar no longer shows their names.
+- **Years to compare** (11 December 2026). Every figure follows the same order:
+  1. A year the data choose: the last year at 2.1 children per woman (1980), the last birth year with complete data (1973), or the first and last birth years with data at 35 (1960 and 1990).
+  2. If the data don't choose one, a year ending in 0 or 5 (women born in 1940).
+  3. The reader's year is the second comparison wherever it has data.
+
+  Calendar-year figures (F01, F02, F03) all start from 1980. 2008, the last peak in births, stays in F02's text.
 - **Chart menu.** Each chart has a link to the current view, a PNG and a CSV, with **Modelled** values flagged.
 - **Site form.** A long-form article with normal scrolling and a chapter menu, not a scroll story ([ADR 0003](adr/0003-long-form-article-not-scroll-story.md)).
   - Each figure stands alone, with its own controls, step or play animations, URL state and share menu, and works in light and dark.

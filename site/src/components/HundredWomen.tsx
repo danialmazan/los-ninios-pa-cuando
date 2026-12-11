@@ -4,11 +4,12 @@ import { useLang, useT } from "../i18n";
 import { useWidth, usePlayback } from "../lib/hooks";
 import { fill } from "../lib/tokens";
 import { readParam, useReader, useYearParam } from "../lib/url";
+import { XYears } from "./chart";
 import { ChartMenu } from "./ChartMenu";
 import { FigureHead, Hatch, PlayButton, useHatchId, Waiting } from "./figure";
 
 const ID = "cien-mujeres", FROM = 1940, TO = 1973;
-/** Family sizes are drawn from the largest to none. */
+/** 1973 is the last birth year with data. Family sizes are drawn from the largest to none. */
 const DOWN = [3, 2, 1, 0] as const;
 
 /** F05: one hundred women by birth year, as pages of the family register. */
@@ -53,13 +54,13 @@ function Women({ data, head }: { data: F05; head: React.ReactNode }) {
           <div className="buttons">
             <PlayButton playing={playing} onClick={toggle} />
             {[FROM, TO].map((y) => <button key={y} type="button" className="jump" aria-pressed={born === y} onClick={() => jump(y)}>{y}</button>)}
-            {mine && mine !== FROM && mine !== TO && <button type="button" className="jump" aria-pressed={born === mine} onClick={() => jump(mine)}>{t.you(mine)}</button>}
+            {mine && mine !== FROM && mine !== TO && <button type="button" className="jump mine" aria-pressed={born === mine} onClick={() => jump(mine)}>{all.mine(mine)}</button>}
           </div>
         </div>
         <div className="pages"><Pages women={women} modelled={modelled} label={summary} /></div>
         <div className="counts">
           <p className="soft">{t.had}</p>
-          <ul>{DOWN.map((k) => <li key={k}><svg viewBox="0 0 26 33" aria-hidden="true"><Page k={k} /></svg><span>{all.sizes[k]}</span><b>{women[k]}</b></li>)}</ul>
+          <ul className="tally">{DOWN.map((k) => <li key={k}><b><svg viewBox="0 0 26 33" aria-hidden="true"><Page k={k} /></svg>{women[k]}</b><span className="tally-name">{all.sizes[k]}</span></li>)}</ul>
           <p className="state"><strong>{kind}.</strong> {state}</p>
         </div>
       </div>
@@ -142,14 +143,13 @@ function Timeline({ data, born, reader, summary, onChange }: { data: F05; born: 
       <input className="vh" type="range" min={first} max={last} value={born} aria-label={all.f05.born} aria-valuetext={summary} onChange={(e) => onChange(+e.target.value)} onClick={(e) => e.stopPropagation()} />
       <div ref={box}>
         {W > 0 && (
-          <svg viewBox={`0 0 ${W} ${HEIGHT + TOP + 30}`} width={W} height={HEIGHT + TOP + 30} aria-hidden="true">
+          <svg viewBox={`0 0 ${W} ${HEIGHT + TOP + 34}`} width={W} height={HEIGHT + TOP + 34} aria-hidden="true">
             <defs><Hatch id={id} /></defs>
             {areas}
             {mean.map((v, k) => <text key={k} className={`band k${k}`} x={X(first + 2)} y={TOP + HEIGHT * (1 - (mean.slice(0, k).reduce((p, c) => p + c, 0) + v / 2) / 100) + 5}>{all.sizes[k]}</text>)}
             <rect className="blank" x={X(from) + 2} y={TOP + 0.5} width={Math.max(0, w * (to - from + 1) - 3)} height={HEIGHT - 1} />
             <path className="seam" d={`M${X(data.source_changes[0])} ${TOP - 5}V${TOP + HEIGHT + 6}`} />
-            {data.year.map((y) => y % 10 === 0 && <text key={y} className="tick" x={X(y) + w / 2} y={TOP + HEIGHT + 20} textAnchor="middle">{y}</text>)}
-            {reader && reader <= to && <path className="you" d={`M${X(reader) + w / 2} ${TOP + HEIGHT + 4}l-6 10h12z`} />}
+            <XYears years={data.year.filter((y) => y % 10 === 0)} x={(y) => X(y) + w / 2} y={TOP + HEIGHT + 28} width={W} reader={reader && reader <= to ? reader : null} />
             <g transform={`translate(${X(born)} 0)`} className="head">
               <rect className="edge" x="-2.5" y={TOP - 2.5} width={w + 5} height={HEIGHT + 5} /><rect x="-1.5" y={TOP - 2} width={w + 3} height={HEIGHT + 4} />
               <text className="label" x={w / 2} y={TOP - 9} textAnchor="middle">{born}</text>

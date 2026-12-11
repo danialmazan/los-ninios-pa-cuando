@@ -25,26 +25,34 @@ function useActiveChapter(): ChapterId | null {
   return active;
 }
 
-/** Slim row, always visible. Past the opening, it also shows the chapter menu. */
+/** Three bars that open the list of chapters. Escape, a click outside or choosing one closes it. */
+function Menu() {
+  const t = useT(), active = useActiveChapter();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLElement>(null), button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); button.current?.focus(); } };
+    addEventListener("pointerdown", outside); addEventListener("keydown", key);
+    return () => { removeEventListener("pointerdown", outside); removeEventListener("keydown", key); };
+  }, [open]);
+  return (
+    <nav className="menu" ref={box} aria-label={t.menu} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+      <button type="button" ref={button} aria-expanded={open} aria-controls="chapters" aria-label={t.menu} title={t.menu} onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={open ? "M5.5 5.5l13 13M18.5 5.5l-13 13" : "M4 6.5h16M4 12h16M4 17.5h16"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+      </button>
+      <ul id="chapters" hidden={!open}>
+        {BUILT.map((id) => <li key={id}><a href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{plain(t.chapters[id])}</a></li>)}
+      </ul>
+    </nav>
+  );
+}
+
+/** Slim row, always visible. */
 export function Header({ lang }: { lang: Lang }) {
   const t = useT();
   useLocationTick();
-  const [past, setPast] = useState(false);
-  const active = useActiveChapter();
-  useEffect(() => {
-    const opening = document.getElementById("inicio");
-    if (!opening) return;
-    const io = new IntersectionObserver((entries) => setPast(!entries[entries.length - 1].isIntersecting), // the latest, when several arrive together
-      { rootMargin: "-64px 0px 0px 0px" });
-    io.observe(opening);
-    return () => io.disconnect();
-  }, []);
-  // On narrow screens the menu scrolls sideways: keep the current chapter in sight.
-  const menu = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = menu.current, a = el?.querySelector<HTMLElement>("[aria-current]");
-    if (el && a && el.scrollWidth > el.clientWidth) el.scrollLeft += a.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth - a.offsetWidth) / 2;
-  }, [active, past]);
   const base = import.meta.env.BASE_URL, here = location.search + location.hash;
   const toTop = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -52,7 +60,7 @@ export function Header({ lang }: { lang: Lang }) {
     scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   return (
-    <header className="topbar" data-past={past}>
+    <header className="topbar">
       <div className="row">
         <a className="crumb" href="https://danielalmazan.com/" aria-label={t.home}>
           <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M6 6h9v20H6zM17 6a9 9 0 0 1 9 9h-9z" /><path fill="currentColor" fillOpacity=".42" d="M17 17h9a9 9 0 0 1-9 9z" /></svg>
@@ -60,9 +68,6 @@ export function Header({ lang }: { lang: Lang }) {
         </a>
         <span className="slash" aria-hidden="true">/</span>
         <a className="brand" href="#inicio" onClick={toTop} aria-label={t.toTop}><span>{t.title}</span><Logo /></a>
-        <nav className="menu" ref={menu} aria-label={t.menu}>
-          {BUILT.map((id) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>{plain(t.chapters[id])}</a>)}
-        </nav>
         <div className="tools">
           <nav className="lang" aria-label={t.language}>
             <a href={base + here} lang="es" hrefLang="es" aria-current={lang === "es" ? "page" : undefined} aria-label="ES, español">ES</a>
@@ -71,6 +76,7 @@ export function Header({ lang }: { lang: Lang }) {
           <button type="button" className="theme" onClick={toggleTheme} aria-label={t.theme} title={t.theme}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M12 5v14a7 7 0 0 0 0-14z" fill="currentColor" /></svg>
           </button>
+          <Menu />
         </div>
       </div>
     </header>

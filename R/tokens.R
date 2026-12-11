@@ -19,16 +19,19 @@ tok <- function(id, value, unit = c("number", "percent", "children", "years", "y
                          source = source, status = status, provisional = provisional)
 }
 
+REPLACEMENT <- 2.1
+BASE_YEAR <- 1980L # the last year at replacement level, and a round one (docs/DECISIONS.md, Years)
+
 build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percentiles, f04_timing,
                          family_sizes, none_fewer_pairs, f08_pooled, f08_split, f09_shares,
                          f09_contribution, f09_mix, f10_desired, f10_gap40, f11_verdict, f12_regions,
-                         f01_peers, f07_childless, f10_reasons, f08_scenario) {
+                         f01_peers, f07_childless, f10_reasons, f08_scenario, boys_per_100) {
   lr <- f01_long_run; last <- max(lr$year)
   lr75 <- lr[year >= 1975L]
   fs <- family_sizes[role == "level"]
   lvl <- function(y, v) fs[birth_year == y][[v]]
   nf <- none_fewer_pairs[from == 1940L & to == 1973L & to_version == "calibrated"]
-  split08 <- f02_split[from == 2008L]
+  split80 <- f02_split[from == BASE_YEAR]
   band <- f04_timing$band
   pct <- f03_percentiles
   ep <- f08_pooled[version %in% c("census", "calibrated")]
@@ -40,11 +43,15 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
   g25 <- f10_gap40[survey == 2025L]
   rs <- f10_reasons
   ch <- f07_childless
+  at35 <- ch[age == 35L][order(birth_year)]
+  born <- function(y, a) ch[birth_year == y & age == a, childless]
+  mothers <- function(y) lvl(y, "ccf") / (1 - lvl(y, "none"))
   pr <- f01_peers[year == 2024L]
   reg <- f12_regions[year == last & ccaa_code %in% 1:19]
   edu <- function(g, e, v) ep[group == g & edu3 == e][[v]]
   bench <- CHEQUE_BENCHMARKS
   # Provisional: from INE's 2025 provisional tables, or set to change with the 2025 microdata.
+  stopifnot(lr[tfr >= REPLACEMENT, max(year)] == BASE_YEAR)
   rbind(
     tok("latest_year", last, "year", source = "f01_long_run"),
     tok("tfr_latest", lr[year == last, tfr], "children", 2L, "f01_long_run (INE 1407)"),
@@ -52,12 +59,16 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("tfr_1975", lr[year == 1975L, tfr], "children", 2L, "f01_long_run (INE 1407)"),
     tok("tfr_min_value", min(lr75$tfr), "children", 2L, "f01_long_run (INE 1407)"),
     tok("tfr_min_year", lr75[which.min(tfr), year], "year", source = "f01_long_run"),
-    tok("births_2008", lr[year == 2008L, births], "number", 0L, "f01_long_run"),
     tok("mab_latest", period[order == 0L & year == last, mab], "years", 1L, "period"),
-    tok("births_drop_2008", -split08$change, "number", 0L, "f02_split"),
-    tok("births_drop_2008_women", -split08$women, "number", 0L, "f02_split"),
-    tok("births_drop_2008_agemix", -split08$age_mix, "number", 0L, "f02_split"),
-    tok("births_drop_2008_rates", -split08$rates, "number", 0L, "f02_split"),
+    tok("births_drop_1980", -round(split80$change, -3), "number", 0L, "f02_split"),
+    tok("births_drop_1980_pct", 1 - lr[year == last, births] / lr[year == BASE_YEAR, births], "percent", 0L, "f01_long_run"),
+    # The last year at replacement level is also the baseline for every yearly comparison.
+    tok("replacement", REPLACEMENT, "children", 1L, "definition: replacement level (docs/METHODOLOGY.md, 4.1)"),
+    tok("replacement_last_year", lr[tfr >= REPLACEMENT, max(year)], "year", source = "f01_long_run (INE 1407)"),
+    tok("below_replacement_since", lr[tfr >= REPLACEMENT, max(year)] + 1L, "year", source = "f01_long_run (INE 1407)"),
+    tok("boys_per_100_girls", boys_per_100, "number", 0L, "boys_per_100 (INE, birth microdata)"),
+    tok("mothers_ccf_1940", mothers(1940L), "children", 2L, "family_sizes (census 1991)"),
+    tok("mothers_ccf_1973", mothers(1973L), "children", 2L, "family_sizes (survey 2018, calibrated)", "modelled"),
     tok("share_40plus_latest", f03_tails[year == last, over40], "percent", 1L, "f03_tails"),
     tok("share_40plus_1980", f03_tails[year == 1980L, over40], "percent", 1L, "f03_tails"),
     tok("share_under20_latest", f03_tails[year == last, under20], "percent", 1L, "f03_tails"),
@@ -95,9 +106,6 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("regions_tfr_max", f12_regions[year == last & ccaa_code %in% 1:17, max(tfr)], "children", 2L, "f12_regions (INE 1441)"),
     tok("regions_tfr_min", f12_regions[year == last & ccaa_code %in% 1:17, min(tfr)], "children", 2L, "f12_regions (INE 1441)"),
     # Added for the outline (Phase 3a).
-    tok("births_1976", lr[year == 1976L, births], "number", 0L, "f01_long_run"),
-    tok("births_latest_vs_1976", lr[year == last, births] / lr[year == 1976L, births], "percent", 0L, "f01_long_run"),
-    tok("tfr_below_1_5_since", lr[tfr >= 1.5, max(year)] + 1L, "year", source = "f01_long_run (INE 1407)"),
     tok("peer_kr_2024", pr[code == "KR", tfr], "children", 2L, "f01_peers (HFD)"),
     tok("peer_jp_2024", pr[code == "JP", tfr], "children", 2L, "f01_peers (HFD)"),
     tok("peer_it_2024", pr[code == "IT", tfr], "children", 2L, "f01_peers (Eurostat)"),
@@ -107,9 +115,13 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("adjusted_max_2022_latest", band[year >= 2022L, max(adj_high)], "children", 2L, "f04_timing", "modelled"),
     tok("childless_1973", lvl(1973L, "none"), "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
     tok("two_1973", lvl(1973L, "two"), "percent", 0L, "family_sizes (survey 2018, calibrated)", "modelled"),
-    tok("childless_35_1963", ch[birth_year == 1963L & age == 35L, childless], "percent", 0L, "f07_childless (calibrated)", "modelled"),
-    tok("childless_35_1973", ch[birth_year == 1973L & age == 35L, childless], "percent", 0L, "f07_childless (calibrated)", "modelled"),
-    tok("childless_44_1973", ch[birth_year == 1973L & age == 44L, childless], "percent", 0L, "f07_childless (calibrated)", "modelled"),
+    # The oldest and the youngest birth years followed to 35.
+    tok("born_35_first", at35[1, birth_year], "year", source = "f07_childless", status = "modelled"),
+    tok("born_35_last", at35[.N, birth_year], "year", source = "f07_childless", status = "modelled"),
+    tok("childless_35_first", at35[1, childless], "percent", 0L, "f07_childless (register, adjusted to the 2011 census)", "modelled"),
+    tok("childless_35_last", at35[.N, childless], "percent", 0L, "f07_childless (register, adjusted to the 2011 census)", "modelled"),
+    tok("childless_35_1980", born(1980L, 35L), "percent", 0L, "f07_childless (register, adjusted to the 2011 census)", "modelled"),
+    tok("childless_44_1980", born(1980L, 44L), "percent", 0L, "f07_childless (register, adjusted to the 2011 census)", "modelled"),
     tok("childless_low_edu_1941_1945", edu("1941-1945", "low", "none"), "percent", 0L, "f08_pooled (census 1991)"),
     tok("childless_low_edu_1967_1973", edu("1967-1973", "low", "none"), "percent", 0L, "f08_pooled (survey 2018, calibrated)", "modelled"),
     tok("childless_high_edu_1941_1945", edu("1941-1945", "high", "none"), "percent", 0L, "f08_pooled (census 1991)"),
@@ -126,7 +138,7 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("reason_worklife_latest", rs[survey == 2025L & category == "Work-life", share], "percent", 0L, "f10_reasons (2025 provisional tables)", provisional = TRUE),
     tok("reason_health_latest", rs[survey == 2025L & category == "Health and age", share], "percent", 0L, "f10_reasons (2025 provisional tables)", provisional = TRUE),
     tok("reason_money_latest", rs[survey == 2025L & category == "Money", share], "percent", 0L, "f10_reasons (2025 provisional tables)", provisional = TRUE),
-    tok("cheque_intro_published", bench[event == "introduction", effect_pct] / 100, "percent", 0L, "CHEQUE_BENCHMARKS (González 2013)", "published"),
+    tok("cheque_intro_published", bench[event == "introduction", effect_pct] / 100, "percent", 0L, "CHEQUE_BENCHMARKS (González & Trommlerová 2023)", "published"),
     tok("cheque_cancel_published", -bench[event == "cancellation", effect_pct] / 100, "percent", 0L, "CHEQUE_BENCHMARKS (González & Trommlerová 2023)", "published")
   )
 }

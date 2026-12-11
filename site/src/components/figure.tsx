@@ -14,6 +14,26 @@ export function FigureHead({ title, dek, explains }: { title: string; dek: strin
   );
 }
 
+/** A highlighted box for the one idea a chart needs explained first. */
+export function Callout({ title, text }: { title: string; text: string[] }) {
+  const lang = useLang();
+  return <div className="callout" role="note" aria-label={fill(title, lang)}><p className="callout-title">{fill(title, lang)}</p>{text.map((p) => <p key={p}><Rich text={p} /></p>)}</div>;
+}
+
+/** A list to choose from, inside a sentence. */
+export function Select<V extends string | number>({ label, value, options, onChange }: { label: string; value: V; options: { id: V; label: string }[]; onChange: (v: V) => void }) {
+  return (
+    <label className="select"><span>{label}</span>
+      <select value={value} onChange={(e) => onChange(options[e.target.selectedIndex].id)}>{options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}</select>
+    </label>
+  );
+}
+/** Birth years or calendar years, with the reader's one named. */
+export function useYearOptions() {
+  const t = useT();
+  return (years: number[], reader: number | null) => years.map((y) => ({ id: y, label: y === reader ? t.mine(y) : String(y) }));
+}
+
 export function PlayButton({ playing, onClick }: { playing: boolean; onClick: () => void }) {
   const t = useT();
   return (
