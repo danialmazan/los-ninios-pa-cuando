@@ -33,7 +33,7 @@ provenance <- function(patterns, lock_file, sources_file) {
 rows <- function(m) unname(lapply(seq_len(nrow(m)), function(i) unname(unlist(m[i]))))
 
 # F05: family sizes by birth year ------------------------------------------
-figure_f05 <- function(family_sizes, sources, pending = c(1974L, 1980L)) {
+figure_f05 <- function(family_sizes, sources) {
   sizes <- c("none", "one", "two", "three_plus")
   lev <- family_sizes[role == "level"][order(birth_year)]
   rng <- family_sizes[role == "range" & version == "survey"][order(birth_year)]
@@ -51,7 +51,6 @@ figure_f05 <- function(family_sizes, sources, pending = c(1974L, 1980L)) {
     # Other edge of the range for modelled years: the unadjusted survey.
     unadjusted = list(year = rng$birth_year, share = lapply(rows(rng[, ..sizes]), function(r) round(100 * r, 1))),
     source_changes = lev$birth_year[change],
-    pending = list(from = pending[1], to = pending[2]),
     provenance = list(sources = sources, caveats = c("census_change_1946", "survey_calibrated_to_register"))
   )
 }
@@ -169,17 +168,17 @@ figure_f07 <- function(childless, sources) {
 }
 
 # F08: childlessness and children per woman by education, for groups of birth
-# years from `base` on. `scenario` gives every group the education mix of `base`.
-figure_f08 <- function(pooled, split, sources, base = "1941-1945") {
+# years from `base` to `last`. `scenario` gives every group the education mix of `base`.
+figure_f08 <- function(pooled, split, sources, base = "1941-1945", last = "1974-1980") {
   edu <- c("low", "medium", "high")
-  x <- pooled[version %in% c("census", "calibrated") & group >= base][order(group, match(edu3, edu))]
+  x <- pooled[version %in% c("census", "calibrated") & group >= base & group <= last][order(group, match(edu3, edu))]
   g <- unique(x$group)
   stopifnot(nrow(x) == 3L * length(g), all(x[, abs(sum(share) - 1), by = group]$V1 < 1e-9))
   by_edu <- function(col, digits, k = 1) unname(lapply(split(x[[col]], x$group), function(v) round(k * v, digits)))
   total <- function(col, mix) unname(vapply(split(x, x$group), function(d) sum(d[[col]] * mix(d)), numeric(1)))
   own <- function(d) d$share
   first <- function(d) x[group == base, share]
-  parts <- split[from == base & to == g[length(g)]]
+  parts <- split[from == base & to == last]
   list(
     id = "f08", tier = "correlate", units = list(none = "percent of women", ccf = "children per woman", share = "percent of women"),
     edu = edu,
@@ -244,24 +243,25 @@ figure_f12 <- function(regions, sources) {
 }
 
 # F10: the number of children women wanted and, at 40-49, how many they have;
-# and why those who have fewer say they do. Housing and preference were only
-# separate answers in 2018, so both years count them under "other".
+# and why those who have fewer say they do. Housing and preference are too few
+# to show on their own, so they count under "other".
 F10_REASONS <- c(health = "Health and age", worklife = "Work-life", money = "Money", partner = "Partner", later = "Still intends", other = "Other")
 figure_f10 <- function(desired, gap40, reasons, sources) {
   d <- desired[comparable == TRUE][order(survey)]
-  g <- rbind(gap40[women_group == "spain_born" & version == "calibrated"], gap40[version == "tables"])[order(survey)]
+  g <- gap40[women_group == "spain_born" & version == "calibrated"][order(survey)]
   r <- data.table::copy(reasons)[category %in% c("Housing", "Preference"), category := "Other"][, .(share = sum(share)), by = .(survey, category)]
   stopifnot(identical(d$survey, g$survey), all(r$category %in% F10_REASONS))
-  share <- function(y) round(100 * r[survey == y][match(F10_REASONS, category), share], 1)
+  # Two decimals, so that the whole numbers on the chart round the same as the text.
+  share <- function(y) round(100 * r[survey == y][match(F10_REASONS, category), share], 2)
   list(
     id = "f10", tier = NA, units = list(wanted = "children per woman", sizes = "percent of women", reasons = "percent of women"),
-    year = d$survey, provisional = d$provisional,
+    year = d$survey,
     sizes = lapply(rows(d[, .(none, one, two, three_plus)]), function(v) round(100 * v, 1)), mean = round(d$mean_desired, 2),
-    # At 40-49. 1999 and 2018: Spain-born women, children adjusted to the register. 2025: INE's provisional tables.
+    # At 40-49: Spain-born women, children adjusted to the register.
     gap = list(wanted = round(g$mean_desired, 2), have = round(g$mean_children, 2), gap = round(g$gap, 2), kind = g$status,
                fewer = round(100 * g$fewer, 1)),
     reasons = list(id = names(F10_REASONS), before = share(2018L), latest = share(2025L)),
-    provenance = list(sources = sources, caveats = c("survey_2025_provisional", "children_2025_include_partners", "reported_reasons_not_effects"))
+    provenance = list(sources = sources, caveats = c("survey_calibrated_to_register", "reported_reasons_not_effects"))
   )
 }
 
@@ -297,12 +297,17 @@ methods_page <- function(gates, calibration, childless_check, factors, family_si
     checks = list(
       children_per_woman = gate("INE 1407", "children per woman, all"), mean_age = gate("INE 1579", "mean age at birth, all"),
       births = gate("INE 58930", "births, total"), cohort = gate("HFD ccfrVH", "Cohort fertility at 45"),
+      # Women by age and number of children, in percent: both surveys against INE's tables.
+      surveys = { g <- gates[source %in% c("INE 30239", "INE EF2025 annex, sheet 1")]; stopifnot(data.table::uniqueN(g$source) == 2L, all(g$passed == g$n))
+                  list(n = sum(g$n), max_diff = signif(max(g$max_abs_diff), 2)) },
       childless_45 = as.list(ck[age == 45L & source == "census_2011", .(n, mean_diff, max_diff)]),
-      childless_35 = as.list(ck[age == 35L & source == "survey_2018", .(n, mean_diff, max_diff)])),
+      childless_35 = as.list(ck[age == 35L & source == "survey_2018", .(n, mean_diff, max_diff)]),
+      childless_35_2025 = as.list(ck[age == 35L & source == "survey_2025", .(n, mean_diff, max_diff)])),
     # Women born 1962-1966, in both sources: none, one, two, three or more, out of 100.
     backtest = list(census = round(size("reference"), 1), survey = round(size("unadjusted"), 1), adjusted = round(size("ours"), 1)),
     first_birth_factor = list(mean = round(mean(late), 3), min = round(min(late), 3), max = round(max(late), 3)),
-    survey_women_per_year = as.integer(round(family_sizes[role == "level" & source == "survey_2018", mean(women)], -1)),
+    # Women per birth year behind each survey level.
+    survey_women_per_year = as.list(vapply(SURVEY_LEVELS, function(s) as.integer(round(family_sizes[role == "level" & source == s, mean(women)], -1)), 1L)),
     sources = unname(lapply(split(src, src$group), function(s) list(
       group = s$group[1], citation = sub("{date}", max(s$retrieved), s$citation[1], fixed = TRUE), licence = s$licence[1],
       retrieved = max(s$retrieved), urls = as.list(sort(unique(unlist(s$urls)))), figures = I(sort(unique(s$figure))))))

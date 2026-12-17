@@ -14,8 +14,7 @@ export function BirthYear({ brief = false }: { brief?: boolean }) {
   useEffect(() => { if (document.activeElement !== input.current) setText(year ? String(year) : ""); }, [year]); // changed in the other field
   const message = !text ? (brief ? "" : t.hint)
     : !year ? t.range(BIRTH_MIN, BIRTH_MAX)
-      : brief ? "" : !data || year < data.pending.from ? t.done(year)
-        : year <= data.pending.to ? t.pending(year) : t.young(year);
+      : brief ? "" : !data || year <= data.year[data.year.length - 1] ? t.done(year) : t.young(year);
   return (
     <div className={brief ? "born brief" : "born"}>
       <label htmlFor={id}>{t.label}</label>

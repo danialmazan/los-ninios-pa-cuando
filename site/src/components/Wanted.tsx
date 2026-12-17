@@ -34,7 +34,7 @@ function Body({ data }: { data: F10 }) {
     razones: () => [t.csv.razones, ...r.id.map((id, i) => [t.reasons[id], r.before[i], r.latest[i]])],
   }[view];
   const csv = () => (view === "tienen" ? [t.csv.tienen, ...year.map((y, i) => [y, g.wanted[i], g.have[i], g.gap[i], all.kind[g.kind[i]]])] : rows());
-  const kind = view === "tienen" ? `${all.kind.modelled}, 1999${all.and}2018; ${all.kind.observed.toLowerCase()}, 2025` : all.kind.observed;
+  const kind = view === "tienen" ? all.kind.modelled : all.kind.observed;
   const legend = view === "razones" ? [{ label: "2025", color: "var(--ink)" }, { label: "2018", color: "var(--muted)" }] : undefined;
   return (
     <>
@@ -80,10 +80,10 @@ function Sizes({ data }: { data: F10 }) {
   );
 }
 
-/** Children wanted and had at 40-49. The latest survey isn't comparable yet, so it stands apart. */
+/** Children wanted and had at 40-49, one row per survey. */
 function Gap({ data }: { data: F10 }) {
-  const t = useT().f10, lang = useLang(), id = useHatchId(), g = data.gap, row = 80, top = 26, apart = 46, n = data.year.length, two = (v: number) => num(v, lang, 2);
-  const H = top + row * n + apart + 24, y = (i: number) => top + i * row + row / 2 + (i === n - 1 ? apart : 0), LOW = 1, HIGH = 2.6;
+  const t = useT().f10, lang = useLang(), id = useHatchId(), g = data.gap, row = 80, top = 26, n = data.year.length, two = (v: number) => num(v, lang, 2);
+  const H = top + row * n + 24, y = (i: number) => top + i * row + row / 2, LOW = 1, HIGH = 2.6;
   return (
     <Plot heights={[H, H]} label={data.year.map((s, i) => `${s}: ${t.wanted.toLowerCase()} ${two(g.wanted[i])}, ${t.have.toLowerCase()} ${two(g.have[i])}.`).join(" ")}>
       {(W) => {
@@ -91,7 +91,6 @@ function Gap({ data }: { data: F10 }) {
         return <>
           <defs><Hatch id={id} /></defs>
           {[1, 1.5, 2, 2.5].map((v) => <g key={v}><path className="grid" d={`M${X(v)} ${top - 8}V${bottom}`} /><text className="tick" x={X(v)} y={bottom + 18} textAnchor="middle">{num(v, lang, 1)}</text></g>)}
-          <path className="link" d={`M0 ${y(n - 1) - row / 2 - 14}H${W}`} /><text className="tick halo" x="0" y={y(n - 1) - row / 2 + 4}>{t.apart}</text>
           {data.year.map((s, i) => {
             const a = X(g.have[i]), b = X(g.wanted[i]);
             return (

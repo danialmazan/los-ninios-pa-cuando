@@ -6,9 +6,10 @@
 # as completed family sizes (ADR 0002, amended 9 December 2026), birth year by
 # birth year, and checked against the 2011 census.
 
-# Biological children from the 2018 child table: woman id and birth month.
+# Biological children from a survey's child table (2018 or 2025): woman id and
+# birth month.
 ef2018_children <- function(zip) {
-  member <- grep("^CSV/.*\\.csv$", utils::unzip(zip, list = TRUE)$Name, value = TRUE)
+  member <- grep("^CSV/.*\\.(csv|tab)$", utils::unzip(zip, list = TRUE)$Name, value = TRUE)
   d <- data.table::fread(cmd = sprintf("unzip -p %s %s", shQuote(zip), shQuote(member)),
                          sep = "\t", colClasses = "character", encoding = "UTF-8")
   d <- d[trimws(REH) == "3"]
@@ -27,6 +28,12 @@ register_target_2018 <- function(cum, years) {
     if (length(v) == 2L) data.table::data.table(birth_year = y, ccf = mean(v))
     else if (2017L - y < min(r$age)) data.table::data.table(birth_year = y, ccf = 0)
   }))
+}
+
+# The same for the 2025 survey. Interviews ran from September 2025 to March
+# 2026, so the births counted are those up to the end of 2025.
+register_target_2025 <- function(cum, years) {
+  cum[cohort %in% years & age == pmin(45L, 2025L - cohort), .(birth_year = cohort, ccf = cum_spain_born)][order(birth_year)]
 }
 
 # 2018 women (Spain-born) with age at first biological birth in months and
@@ -75,16 +82,36 @@ histories_backtest <- function(h, cen11_points, years = 1963:1990) {
   merge(s, cen11_points[, .(birth_year, census_age = age, census = childless)], by = "birth_year")[order(birth_year)]
 }
 
-# 2025 survey tables: share childless by age group (provisional; INE counts
-# her own or her partner's children), with the same table for 2018 computed
-# from the microdata on INE's definition, so the two years compare like for like.
-childless_2018_2025 <- function(ef25_kids, w18) {
-  k25 <- ef25_kids[kids == INE_KIDS[1], .(age_group, year = 2025L, childless = pct / 100)]
-  w18 <- w18[!is.na(children_incl_partner)]
-  w18[, age_group := survey_age_group(age)]
-  k18 <- w18[!is.na(age_group), .(year = 2018L, childless = weighted.mean(children_incl_partner == 0L, weight),
-                                 childless_bio = weighted.mean(children == 0L, weight)), by = age_group]
-  rbind(k18, k25, fill = TRUE)[order(age_group, year)]
+# Share childless by age group in both surveys: on INE's definition (her own or
+# her partner's children) and counting only her own.
+childless_2018_2025 <- function(w18, w25) {
+  one <- function(w) {
+    w <- data.table::copy(w)[!is.na(children_incl_partner)][, age_group := survey_age_group(age)]
+    w[!is.na(age_group), .(year = survey[1], childless = weighted.mean(children_incl_partner == 0L, weight),
+                           childless_bio = weighted.mean(children == 0L, weight)), by = age_group]
+  }
+  rbind(one(w18), one(w25))[order(age_group, year)]
+}
+
+# The F07 series against what Spain-born women answered in the 2025 survey, at
+# the exact age each one had at the interview. Comparing age groups directly is
+# misleading: at the interview women aged "30-34" are 32.5 on average, not 32.
+childless_at_interview <- function(h25, series) {
+  # Childless at an exact age, between two birthdays; after the last one with
+  # data (at most a few months), the last year's fall carries on.
+  at <- function(s, exact) {
+    n <- nrow(s)
+    if (n < 2L) return(rep(NA_real_, length(exact)))
+    last <- s$childless[n] + (exact - s$age[n]) * (s$childless[n] - s$childless[n - 1L])
+    data.table::fifelse(exact <= s$age[n], stats::approx(s$age, s$childless, exact)$y, last)
+  }
+  d <- h25[!is.na(birth_month)][, exact := (interview_ym - (birth_year * 12L + birth_month)) / 12]
+  d <- d[exact >= 20 & exact < 46]
+  for (y in unique(d$birth_year)) d[birth_year == y, f07 := at(series[birth_year == y][order(age)], exact)]
+  d[!is.na(f07), .(women = .N, mean_age = weighted.mean(exact, weight), survey = weighted.mean(children == 0L, weight),
+                   calibrated = weighted.mean(children == 0L, weight_cal), f07 = weighted.mean(f07, weight),
+                   se = sqrt(sum((weight * ((children == 0L) - weighted.mean(children == 0L, weight)))^2)) / sum(weight)),
+    by = .(age_group = survey_age_group(age))][order(mean_age)]
 }
 
 # The F07 series: childless at exact ages, by birth year, from the register's
@@ -135,12 +162,15 @@ f07_series <- function(first, factors, ages = 20:45) {
 # Against the sources that ask women directly: completed childlessness from the
 # 2011 census, and childless at 35 from the 2018 survey. The gate is on means,
 # because single birth years in the survey have about 400 women.
-check_childless <- function(series, family_sizes, by_age) {
+check_childless <- function(series, family_sizes, by_age, by_age_25) {
   a <- merge(series[age == 45L, .(birth_year, age, series = childless)],
              family_sizes[role == "level", .(birth_year, reference = none, source)], by = "birth_year")
   b <- merge(series[age == 35L, .(birth_year, age, series = childless)],
              by_age[age == 35L & birth_year + age <= 2017L, .(birth_year, reference = data.table::fifelse(birth_year <= 1973L, calibrated, survey))], by = "birth_year")
-  out <- rbind(a, b[, source := "survey_2018"])[, diff := series - reference][order(age, birth_year)]
+  # 2025: women who had all reached 35 by the first interviews, after the 2018 survey's last birth year.
+  c <- merge(series[age == 35L, .(birth_year, age, series = childless)],
+             by_age_25[age == 35L & birth_year %in% 1983:1989, .(birth_year, reference = calibrated)], by = "birth_year")
+  out <- rbind(a, b[, source := "survey_2018"], c[, source := "survey_2025"])[, diff := series - reference][order(age, birth_year)]
   means <- out[, .(diff = mean(diff)), by = .(age, source)]
   if (any(abs(means$diff) > 0.02)) stop("Childlessness from the register is more than 2 points from the census or the survey: ", paste(round(means$diff, 3), collapse = ", "))
   out[]

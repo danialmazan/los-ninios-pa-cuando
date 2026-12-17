@@ -69,5 +69,15 @@ test_that("childlessness far from the census or the survey stops the pipeline", 
   s <- data.table::data.table(birth_year = 1960:1961, age = 45L, childless = .20)
   fs <- data.table::data.table(birth_year = 1960:1961, role = "level", none = .15, source = "census_2011")
   ba <- data.table::data.table(birth_year = 1970L, age = 35L, calibrated = .3, survey = .3)
-  expect_error(check_childless(s, fs, ba), "more than 2 points")
+  expect_error(check_childless(s, fs, ba, ba), "more than 2 points")
+})
+
+test_that("the survey is compared with the register series at the age each woman had at the interview", {
+  series <- data.table::data.table(birth_year = 1990L, age = 33:35, childless = c(.7, .6, .5))
+  # Born in January 1990: 34.5 at an interview in July 2024, and 35.5 a year later, past the last age with data.
+  w <- data.table::data.table(birth_year = 1990L, birth_month = 1L, interview_ym = c(2024L, 2025L) * 12L + 7L,
+                              children = c(0L, 1L), weight = 1, weight_cal = 1, age = 34:35)
+  x <- childless_at_interview(w, series)
+  expect_equal(x[order(mean_age), f07], c(.55, .45))
+  expect_equal(x[order(mean_age), survey], c(1, 0))
 })

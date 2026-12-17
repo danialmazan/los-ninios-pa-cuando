@@ -23,7 +23,7 @@ export function Education() {
 
 function Body({ data }: { data: F08 }) {
   const all = useT(), t = all.f08, lang = useLang(), [reader] = useReader();
-  const last = data.from.length - 1, years = (i: number) => `${data.from[i]}–${data.to[i]}`;
+  const last = data.from.length - 1, years = (i: number) => `${data.from[i]}–${data.to[i]}`, modelled = data.kind.indexOf("modelled");
   const { edu } = data.none;
   const csv = () => [t.csv, ...data.from.flatMap((_, i) => data.edu.map((_, e) => [years(i), t.levels[e], data.share[i][e], edu[i][e], data.ccf.edu[i][e], data.women[i][e], all.kind[data.kind[i]]]))];
   const table = () => [[t.born, ...t.levels.map((l) => `${all.sizes[0]}: ${l}`), ...t.levels], ...data.from.map((_, i) => [years(i), ...edu[i], ...data.share[i]])];
@@ -33,7 +33,7 @@ function Body({ data }: { data: F08 }) {
       <ul className="keys"><li><HatchKey color="var(--edu1)" />{all.kind.modelled}</li></ul>
       <p className="source"><strong>{all.tier.correlate}. {all.tier.component}.</strong> {t.note} {all.source}: {all.f05.source}</p>
       <ChartMenu file="estudios" csv={csv} table={table}
-        meta={{ title: fill(t.title, lang), subtitle: `${t.axis}: ${years(0)} → ${years(last)}`, source: `${all.tier.correlate}. ${all.tier.component}. ${all.kind.modelled}: ${years(last)}. ${all.source}: ${all.f05.source}`, section: ID }} />
+        meta={{ title: fill(t.title, lang), subtitle: `${t.axis}: ${years(0)} → ${years(last)}`, source: `${all.tier.correlate}. ${all.tier.component}. ${all.kind.modelled}: ${data.from[modelled]}–${data.to[last]}. ${all.source}: ${all.f05.source}`, section: ID }} />
     </>
   );
 }

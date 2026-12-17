@@ -18,25 +18,13 @@ desired_summary <- function(desired, w) {
                          two = sum(w * (d == 2L)) / sum(w), three_plus = sum(w * (d >= 3L)) / sum(w))
 }
 
-# 2025 survey table 80352: desired number by age group and whether she has
-# children (provisional).
-ef2025_desired <- function(path) {
-  d <- read_ine_csv(path)
-  d[, .(age_group = Edad, has_kids = `Tiene hijos`, desired = `Número de hijos deseado`, value = Total)]
-}
-
-desired_trend <- function(ef85, ef99, ef18, d25) {
-  s85 <- ef85[age %in% AGE_18_49, desired_summary(desired_now, weight)][, `:=`(survey = 1985L, comparable = FALSE)]
-  s99 <- ef99[age %in% AGE_18_49, desired_summary(desired, weight)][, `:=`(survey = 1999L, comparable = TRUE)]
-  s18 <- ef18[age %in% AGE_18_49, desired_summary(desired, weight)][, `:=`(survey = 2018L, comparable = TRUE)]
-  t <- d25[has_kids == "Total" & age_group != "50 y más años"]
-  tot <- t[desired == "Total", .(age_group, n = value)]
-  mn <- t[desired == "Nº medio de hijos deseados", .(age_group, m = value)]
-  sh <- function(lbl) t[desired == lbl, sum(value, na.rm = TRUE)] / sum(tot$n)
-  s25 <- data.table::data.table(women = NA_integer_, mean_desired = sum(merge(tot, mn)[, n * m]) / sum(tot$n),
-                                none = sh("Ninguno"), one = sh("1 hijo"), two = sh("2 hijos"),
-                                three_plus = sh("3 y más hijos"), survey = 2025L, comparable = TRUE)
-  rbind(s85, s99, s18, s25)[, provisional := survey == 2025L][]
+desired_trend <- function(ef85, ef99, ef18, ef25) {
+  one <- function(w, var, year, comparable) {
+    d <- w[age %in% AGE_18_49]
+    desired_summary(d[[var]], d$weight)[, `:=`(survey = year, comparable = comparable)]
+  }
+  rbind(one(ef85, "desired_now", 1985L, FALSE), one(ef99, "desired", 1999L, TRUE),
+        one(ef18, "desired", 2018L, TRUE), one(ef25, "desired", 2025L, TRUE))[]
 }
 
 # Register target for the 1999 survey (women born 1950-1959, aged 40-49):
@@ -73,39 +61,28 @@ gap_summary <- function(d, wcol) {
 
 # Gap at 40-49 by survey: all women unadjusted (Observed), and Spain-born
 # women with unadjusted and calibrated weights (the calibrated one Modelled).
-# 2025 comes from the provisional tables (means only; INE's children count
-# includes the partner's).
-gap_40 <- function(ef99c, ef18c, d25, ef25_kids) {
+gap_40 <- function(ef99c, ef18c, ef25c) {
   one <- function(w, survey) {
     a <- w[age %in% 40:49]
     rbind(gap_summary(a, "weight")[, `:=`(women_group = "all", version = "survey")],
           gap_summary(a[born_abroad %in% FALSE], "weight")[, `:=`(women_group = "spain_born", version = "survey")],
           gap_summary(a[born_abroad %in% FALSE & !is.na(weight_cal)], "weight_cal")[, `:=`(women_group = "spain_born", version = "calibrated")])[, survey := survey]
   }
-  t <- d25[has_kids == "Total" & age_group %in% c("De 40 a 44 años", "De 45 a 49 años")]
-  n <- t[desired == "Total", .(age_group, n = value)]
-  md <- t[desired == "Nº medio de hijos deseados", .(age_group, md = value)]
-  mk <- unique(ef25_kids[age_group %in% n$age_group, .(age_group, mk = mean_kids)])
-  x <- Reduce(merge, list(n, md, mk))
-  s25 <- data.table::data.table(women = NA_integer_, mean_desired = sum(x$n * x$md) / sum(x$n),
-                                mean_children = sum(x$n * x$mk) / sum(x$n), fewer = NA_real_, same = NA_real_,
-                                more = NA_real_)[, `:=`(gap = mean_desired - mean_children, women_group = "all",
-                                                        version = "tables", survey = 2025L)]
-  rbind(one(ef99c, 1999L), one(ef18c, 2018L), s25)[, status := data.table::fifelse(version == "calibrated", "modelled", "observed")][]
+  rbind(one(ef99c, 1999L), one(ef18c, 2018L), one(ef25c, 2025L))[, status := data.table::fifelse(version == "calibrated", "modelled", "observed")][]
 }
 
-# Outlook under 40 (2018): desired minus (children so far + intended). Women
+# Outlook under 40, by survey: desired minus (children so far + intended). Women
 # who intend a child only after the next three years were not asked how many;
 # they count as intending one.
-outlook_under40 <- function(ef18) {
-  d <- ef18[age %in% 18:39 & !is.na(desired) & !is.na(children)]
+outlook_under40 <- function(w) {
+  d <- w[age %in% 18:39 & !is.na(desired) & !is.na(children)]
   d[, intended := data.table::fcase(intend_3y %in% TRUE, data.table::fifelse(is.na(n_intended), 1L, n_intended),
                                     intend_later %in% TRUE, 1L, default = 0L)]
   d[, expected := children + intended]
   d[, age_group := survey_age_group(age)]
   d[, .(women = .N, mean_desired = weighted.mean(desired, weight), mean_expected = weighted.mean(expected, weight),
         gap = weighted.mean(desired - expected, weight),
-        fewer = weighted.mean(expected < desired, weight)), by = age_group][order(age_group)]
+        fewer = weighted.mean(expected < desired, weight)), by = .(survey, age_group)][order(survey, age_group)]
 }
 
 # Reasons, mapped to the site's categories (METHODOLOGY §7). Job situation is
@@ -116,20 +93,21 @@ REASONS_GAP_2018 <- c(`1` = "Still intends", `2` = "Partner", `3` = "Work-life",
                       `13` = "Work-life", `14` = "Work-life", `15` = "Work-life", `16` = "Health and age",
                       `17` = "Preference", `18` = "Preference", `19` = "Partner", `20` = "Partner",
                       `21` = "Other", `22` = "Other", `23` = "Other", `24` = "Partner", `25` = "Other")
-REASONS_2025 <- c("Demasiada edad para tener más hijos" = "Health and age", "Otros motivos" = "Other",
-                  "Por razones de salud" = "Health and age", "Por razones económicas" = "Money",
-                  "Por razones laborales o de conciliación de la vida familiar y laboral" = "Work-life",
-                  "Porque no he tenido una pareja adecuada" = "Partner",
-                  "Porque todavía quiero tener más hijos" = "Still intends")
+# The 2025 questionnaire numbers its reasons differently and drops seven of
+# them; each one keeps the category its wording had in 2018.
+REASONS_GAP_2025 <- c(`1` = "Still intends", `2` = "Partner", `3` = "Work-life", `4` = "Health and age",
+                      `5` = "Health and age", `6` = "Preference", `7` = "Health and age", `8` = "Work-life",
+                      `9` = "Money", `10` = "Housing", `11` = "Work-life", `12` = "Health and age",
+                      `13` = "Partner", `14` = "Other", `15` = "Other", `16` = "Other", `17` = "Other",
+                      `18` = "Partner", `19` = "Other")
 
 # Main reason among women 40-49 who had fewer children than they wanted.
-gap_reasons <- function(ef18c, reasons25_path) {
-  d <- ef18c[age %in% 40:49 & !is.na(desired) & !is.na(children) & children < desired & !is.na(reason_gap)]
-  d[, category := REASONS_GAP_2018[as.character(reason_gap)]]
-  r18 <- d[, .(women = .N, w = sum(weight)), by = category][, `:=`(share = w / sum(w), survey = 2018L)]
-  t <- read_ine_csv(reasons25_path)
-  t <- t[Edad %in% c("De 40 a 44 años", "De 45 a 49 años") & Motivo != "Total"]
-  t[, category := REASONS_2025[Motivo]]
-  r25 <- t[, .(women = NA_integer_, w = sum(Total, na.rm = TRUE)), by = category][, `:=`(share = w / sum(w), survey = 2025L)]
-  rbind(r18, r25)[, w := NULL][order(survey, -share)]
+gap_reasons <- function(ef18, ef25) {
+  one <- function(w, codes) {
+    d <- w[age %in% 40:49 & !is.na(desired) & !is.na(children) & children < desired & !is.na(reason_gap)]
+    d[, category := codes[as.character(reason_gap)]]
+    stopifnot(!anyNA(d$category))
+    d[, .(women = .N, w = sum(weight)), by = .(survey, category)][, share := w / sum(w), by = survey][, w := NULL]
+  }
+  rbind(one(ef18, REASONS_GAP_2018), one(ef25, REASONS_GAP_2025))[order(survey, -share)]
 }

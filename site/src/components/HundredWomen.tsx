@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useFigure, type F05, type Sizes } from "../data";
+import { surveyYears, useFigure, type F05, type Sizes } from "../data";
 import { useLang, useT } from "../i18n";
 import { useWidth, usePlayback } from "../lib/hooks";
 import { fill } from "../lib/tokens";
@@ -9,7 +9,7 @@ import { ChartMenu } from "./ChartMenu";
 import { FigureHead, Fold, Hatch, HatchKey, PlayButton, useHatchId, Waiting } from "./figure";
 import { Page } from "./Page";
 
-/** The years in the headline (docs/DECISIONS.md, Years). The data go on to 1973. */
+/** The years in the headline (docs/DECISIONS.md, Years). The data go on to 1980. */
 const ID = "cien-mujeres", FROM = 1940, TO = 1970;
 /** Family sizes are drawn from the largest to none. */
 const DOWN = [3, 2, 1, 0] as const;
@@ -41,7 +41,7 @@ function Women({ data, head }: { data: F05; head: React.ReactNode }) {
   const i = born - first, women = data.women[i], modelled = data.kind[i] === "modelled";
   const jump = (y: number) => { stop(); setBorn(y); };
   const summary = t.summary(born, women.map((n, k) => `${n} ${all.sizesIn[k]}`).join(", "));
-  const state = modelled ? t.modelled : t.census(data.source[i] === "census_1991" ? 1991 : 2011);
+  const state = modelled ? t.modelled(surveyYears(data.source[i])) : t.census(data.source[i] === "census_1991" ? 1991 : 2011);
   const hatched = [data.year[data.kind.indexOf("modelled")], last] as const;
 
   const csv = () => [t.csv, ...data.year.map((y, k) => [y, ...data.share[k], data.ccf[k], all.kind[data.kind[k]], data.source[k]])];
@@ -70,7 +70,6 @@ function Women({ data, head }: { data: F05; head: React.ReactNode }) {
       <ul className="keys">
         <li><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M10 0v14" className="seam" /></svg>{t.change(data.source_changes[0])}</li>
         <li><HatchKey />{t.hatched(...hatched)}</li>
-        <li><svg viewBox="0 0 20 14" aria-hidden="true"><rect x=".5" y=".5" width="19" height="13" className="blank" /></svg>{t.pending(data.pending.from, data.pending.to)}</li>
       </ul>
       <Fold title={t.why} text={t.because} />
       <p className="source">{t.note} {all.source}: {t.source}</p>
@@ -98,11 +97,11 @@ const TOP = 24, HEIGHT = 168;
 function Timeline({ data, born, reader, summary, onChange }: { data: F05; born: number; reader: number | null; summary: string; onChange: (y: number) => void }) {
   const all = useT(), id = useHatchId();
   const [box, W] = useWidth<HTMLDivElement>();
-  const first = data.year[0], last = data.year[data.year.length - 1], { from, to } = data.pending;
-  const w = W / (to - first + 1), X = useCallback((y: number) => (y - first) * w, [first, w]);
+  const first = data.year[0], last = data.year[data.year.length - 1];
+  const w = W / (last - first + 1), X = useCallback((y: number) => (y - first) * w, [first, w]);
   const pick = (e: React.PointerEvent | React.MouseEvent) => {
     const b = box.current!.getBoundingClientRect();
-    onChange(Math.min(last, Math.max(first, Math.floor(first + ((e.clientX - b.left) / b.width) * (to - first + 1)))));
+    onChange(Math.min(last, Math.max(first, Math.floor(first + ((e.clientX - b.left) / b.width) * (last - first + 1)))));
   };
   // One block per source, so each change of source stays visible.
   const areas = useMemo(() => {
@@ -133,9 +132,8 @@ function Timeline({ data, born, reader, summary, onChange }: { data: F05; born: 
             <defs><Hatch id={id} /></defs>
             {areas}
             {mean.map((v, k) => <text key={k} className={`band k${k}`} x={X(first + 2)} y={TOP + HEIGHT * (1 - (mean.slice(0, k).reduce((p, c) => p + c, 0) + v / 2) / 100) + 5}>{all.sizes[k]}</text>)}
-            <rect className="blank" x={X(from) + 2} y={TOP + 0.5} width={Math.max(0, w * (to - from + 1) - 3)} height={HEIGHT - 1} />
             <path className="seam" d={`M${X(data.source_changes[0])} ${TOP - 5}V${TOP + HEIGHT + 6}`} />
-            <XYears years={data.year.filter((y) => y % 10 === 0)} x={(y) => X(y) + w / 2} y={TOP + HEIGHT + 28} width={W} reader={reader && reader <= to ? reader : null} />
+            <XYears years={data.year.filter((y) => y % 10 === 0)} x={(y) => X(y) + w / 2} y={TOP + HEIGHT + 28} width={W} reader={reader && reader <= last ? reader : null} />
             <g transform={`translate(${X(born)} 0)`} className="head">
               <rect className="edge" x="-2.5" y={TOP - 2.5} width={w + 5} height={HEIGHT + 5} /><rect x="-1.5" y={TOP - 2} width={w + 3} height={HEIGHT + 4} />
               <text className="label" x={w / 2} y={TOP - 9} textAnchor="middle">{born}</text>

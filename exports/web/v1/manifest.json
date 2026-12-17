@@ -39,17 +39,17 @@
     },
     {
       "path": "figures/f05.json",
-      "bytes": 6689,
-      "gzip": 2123,
+      "bytes": 7669,
+      "gzip": 2348,
       "budget_gzip": 153600,
-      "sha256": "728c79327d4787af11c19f2f668570f9c26cd6f82b81c60cd6d0a201784a2b43"
+      "sha256": "fc66e8641e9f78e22180d69dfdcd866eb948fbea8705f1aaaaa0bcd7bbb9739c"
     },
     {
       "path": "figures/f06.json",
-      "bytes": 19884,
-      "gzip": 6562,
+      "bytes": 24219,
+      "gzip": 7850,
       "budget_gzip": 153600,
-      "sha256": "1ba705637541b04030e786aface8ea06f76564683932ca3e3966b2defc62d2b7"
+      "sha256": "258bfada4ff272d5366ef9b103867d125fa9ae3c998bb2208e2f6af657ed401f"
     },
     {
       "path": "figures/f07.json",
@@ -60,10 +60,10 @@
     },
     {
       "path": "figures/f08.json",
-      "bytes": 2570,
-      "gzip": 1079,
+      "bytes": 2934,
+      "gzip": 1170,
       "budget_gzip": 153600,
-      "sha256": "124c3847c7e037bdda849becf8601e281678438fae0780be62cf67b9d5fa62d5"
+      "sha256": "534069a8cb48499eaa3c85233f97c46571fb14f46613b78c5ba930f127536bb7"
     },
     {
       "path": "figures/f09.json",
@@ -74,10 +74,10 @@
     },
     {
       "path": "figures/f10.json",
-      "bytes": 2589,
-      "gzip": 1063,
+      "bytes": 2442,
+      "gzip": 1025,
       "budget_gzip": 153600,
-      "sha256": "97c9e8c554864e7b454f065e4442ba9fa7bcfa14e1c4746d8255f4ace740a7f1"
+      "sha256": "e8c648d75ad6a6dd7a79ac7e1f62a45e6c9b806940dad8e225eeb55dd4db4f62"
     },
     {
       "path": "figures/f12.json",
@@ -88,17 +88,17 @@
     },
     {
       "path": "meta/methods.json",
-      "bytes": 5043,
-      "gzip": 1300,
+      "bytes": 5112,
+      "gzip": 1313,
       "budget_gzip": 153600,
-      "sha256": "73bf5cd7f9afc8c0a0a3814d2473398422c322bfbeee01287e3b63175dfa4988"
+      "sha256": "aac048f1456edece09530d50f22fc6a8d25fb8f2f232c4a1ffa9cb2d4ab892cb"
     },
     {
       "path": "meta/tokens.json",
-      "bytes": 17282,
-      "gzip": 2183,
+      "bytes": 17291,
+      "gzip": 2145,
       "budget_gzip": 153600,
-      "sha256": "0d9fe2356bc0d221e2c4d29745282e4dd8eb63619f46e6732feedc8d052f8970"
+      "sha256": "6dfaffce0ff22f3fc3d20462d36caa0762c9b0f49e99b9c6c274b992409fd800"
     }
   ]
 }

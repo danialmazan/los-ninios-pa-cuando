@@ -179,6 +179,28 @@ ef_microdata:
     - key: ef/dr_EFhijos_2018.xlsx
       url: "https://www.ine.es/ftp/microdatos/fecun/dr_EFhijos_2018.xlsx"
 
+ef2025_microdata:
+  licence: INE (reuse with attribution, https://www.ine.es/aviso_legal)
+  citation: INE, Encuesta de Fecundidad 2025, microdatos y tablas definitivas (17 December 2026).
+  files:
+    - key: ef2025/Mujeres_Individual.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/2025/Mujeres_Individual.zip"
+    - key: ef2025/Mujeres_Tabla_Hijos.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/2025/Mujeres_Tabla_Hijos.zip"
+    - key: ef2025/Hombres_Individual.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/2025/Hombres_Individual.zip"
+      note: "Not used yet (v2)"
+    - key: ef2025/Hombres_Tabla_Hijos.zip
+      url: "https://www.ine.es/ftp/microdatos/fecun/2025/Hombres_Tabla_Hijos.zip"
+      note: "Not used yet (v2)"
+    - key: ef2025/dr_EFindividual_2025.xlsx
+      url: "https://www.ine.es/ftp/microdatos/fecun/dr_EFindividual_2025.xlsx"
+    - key: ef2025/dr_EFhijos_2025.xlsx
+      url: "https://www.ine.es/ftp/microdatos/fecun/dr_EFhijos_2025.xlsx"
+    - key: ef2025/EF2025_anexo_tablas.xlsx
+      url: "https://www.ine.es/prensa/anexo_tablas/es/EF2025.xlsx"
+      note: "Final tables published with the press release; used to check the microdata"
+
 ef2025_provisional_tables:
   licence: INE (reuse with attribution, https://www.ine.es/aviso_legal)
   citation: INE, Encuesta de Fecundidad 2025, datos avance (29 September 2026).

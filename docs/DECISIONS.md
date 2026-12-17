@@ -77,6 +77,7 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
   - v1 is built on the provisional tables (29 Sep) and switches to the final tables on 17 Dec.
   - If the microdata arrive with the final tables, as INE says, v1 uses them only to improve figures already on the site: country of birth, childlessness by **Cohort**, and the **Gap** by education and **Partnership status**.
   - From the start, the survey code is written against the 2018 microdata layout.
+  - INE published both on 17 December 2026. The pipeline uses the microdata, and the provisional tables are no longer used.
 - **v2** (mid-to-late January 2027) adds:
   - the **Partnership status** split
   - job and contract histories
@@ -123,7 +124,7 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
   - **Choosing on the chart.** Where a chart follows one value, such as the age in F07, the reader picks it by clicking or tapping the chart, with no play button or slider. The chart is a slider for the keyboard and screen readers.
   - **Line breaks.** Titles and subtitles run wider (34 and 80 characters) and are no longer balanced.
 - **Personal entry point.** The reader's birth year is asked for (optionally) in the opening and carries through the **Cohort** charts. The article closes with a "Tu año" card for that birth year, shareable as an image.
-  - **The card** (11 December 2026) is a register page: the year, its births and children per woman, its stroke on the seal, and a hundred women born that year. Up to 1973 they are drawn by family size and compared with women born in 1940 (1940 itself, with 1970). From 1974 they are drawn with or without children, at the latest age with data, and compared with women born in 1960 at the same age. Before any year is typed it shows 1990 as an example.
+  - **The card** (11 December 2026) is a register page: the year, its births and children per woman, its stroke on the seal, and a hundred women born that year. Up to 1980 (1973 before the 2025 survey) they are drawn by family size and compared with women born in 1940 (1940 itself, with 1970). From 1974 they are drawn with or without children, at the latest age with data, and compared with women born in 1960 at the same age. Before any year is typed it shows 1990 as an example.
   - After it, "Lo que aún no sabemos" lists what the data can't say: why, how younger women will end up, and men.
 - **Chapter menu.** A three-bar button in the fixed bar opens a floating list of chapters (11 December 2026). The bar no longer shows their names.
 - **Years to compare** (11 December 2026). Every figure follows the same order:

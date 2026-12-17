@@ -121,6 +121,62 @@
       "group": "ef2018_published_tables"
     },
     {
+      "key": "ef2025/dr_EFhijos_2025.xlsx",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/dr_EFhijos_2025.xlsx",
+      "bytes": 33195,
+      "sha256": "fa3d3b8bc51fccfd92900f2c0f1e232b4a628c427836ced32b3a1ee18e5b013b",
+      "retrieved": "2026-12-17",
+      "group": "ef2025_microdata"
+    },
+    {
+      "key": "ef2025/dr_EFindividual_2025.xlsx",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/dr_EFindividual_2025.xlsx",
+      "bytes": 122765,
+      "sha256": "99a6838adee6d22a61d7bdb0391c1ebc7f645d6fed193bd9c29f9cead11f7e0f",
+      "retrieved": "2026-12-17",
+      "group": "ef2025_microdata"
+    },
+    {
+      "key": "ef2025/EF2025_anexo_tablas.xlsx",
+      "url": "https://www.ine.es/prensa/anexo_tablas/es/EF2025.xlsx",
+      "bytes": 231753,
+      "sha256": "2d65e5635ad6590f9b530907a129fd922cd8b11aec9a155667a0456510f0322e",
+      "retrieved": "2026-12-17",
+      "group": "ef2025_microdata"
+    },
+    {
+      "key": "ef2025/Hombres_Individual.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/2025/Hombres_Individual.zip",
+      "bytes": 3443095,
+      "sha256": "71291c68b9ca29cf5be4357f53e1df31a34b6ecc526eef674c7c9ceae1c8a1b8",
+      "retrieved": "2026-12-17",
+      "group": "ef2025_microdata"
+    },
+    {
+      "key": "ef2025/Hombres_Tabla_Hijos.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/2025/Hombres_Tabla_Hijos.zip",
+      "bytes": 230939,
+      "sha256": "edf25ab7ab573511b81e1e72e5846d693476d8ea367672e4c5b820a4b5f32d22",
+      "retrieved": "2026-12-17",
+      "group": "ef2025_microdata"
+    },
+    {
+      "key": "ef2025/Mujeres_Individual.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/2025/Mujeres_Individual.zip",
+      "bytes": 18149593,
+      "sha256": "598c5a7b0a7656b1c4741d8e4174fabc2f90665efb9a4c39bbd3825c1d49669d",
+      "retrieved": "2026-12-17",
+      "group": "ef2025_microdata"
+    },
+    {
+      "key": "ef2025/Mujeres_Tabla_Hijos.zip",
+      "url": "https://www.ine.es/ftp/microdatos/fecun/2025/Mujeres_Tabla_Hijos.zip",
+      "bytes": 1136096,
+      "sha256": "e22b1571e6220947b6eea0c84450ef607c0d3f434cfae76b0f8f47d693078664",
+      "retrieved": "2026-12-17",
+      "group": "ef2025_microdata"
+    },
+    {
       "key": "ef2025/tpx80339.csv",
       "url": "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80339.csv",
       "bytes": 2405,

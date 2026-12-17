@@ -81,20 +81,48 @@ register_target <- function(cum, ccf, survey_year, years) {
 # other census is kept as a check. At ages 65+ the 2011 census gives about
 # 0.06 fewer children than the register and 1-3 points more childlessness
 # than the 1991 census for the same women.
+#
+# Women born 1970-1973 are in both surveys (aged 45-48 in 2018 and 52-55 in
+# 2025), which are combined: about 770 women per birth year instead of 430.
 FAMILY_SIZE_LEVELS <- list(
   census_1991 = 1907:1945,
   census_2011 = 1946:1966,
-  survey_2018 = 1967:1973
+  survey_2018 = 1967:1969,
+  surveys_2018_2025 = 1970:1973,
+  survey_2025 = 1974:1980
 )
+SURVEY_LEVELS <- c("survey_2018", "surveys_2018_2025", "survey_2025")
+
+# The Spain-born women behind the survey levels, one row per woman, with the
+# source of their birth year's level and calibrated weights. Where two surveys
+# are combined, each counts in proportion to its number of women, and the
+# total is the mean of the two, so birth years keep their size when pooled.
+survey_level_women <- function(ef18, ef25, target, levels = FAMILY_SIZE_LEVELS) {
+  cols <- c("survey", "birth_year", "age", "born_abroad", "edu3", "children", "weight")
+  take <- function(w, years) completed_women(w, 44L)[birth_year %in% years, ..cols]
+  x <- rbind(take(ef18, c(levels$survey_2018, levels$surveys_2018_2025)),
+             take(ef25, c(levels$surveys_2018_2025, levels$survey_2025)))
+  x[, source := names(levels)[vapply(birth_year, function(y) which(vapply(levels, function(l) y %in% l, TRUE)), 1L)]]
+  x[, `:=`(n_s = .N, w_s = sum(weight)), by = .(birth_year, survey)]
+  x[, `:=`(n = .N, total = sum(unique(w_s)) / data.table::uniqueN(survey)), by = birth_year]
+  x[, weight := weight / w_s * n_s / n * total][, c("n_s", "w_s", "n", "total") := NULL]
+  x <- calibrate_by_year(x, target)
+  stopifnot(!anyNA(x$weight_cal))
+  x[]
+}
 
 # All family-size rows by birth year. role: "level" is the series shown;
 # "range" is the unadjusted survey edge of a Modelled level; "check" rows are
 # other sources for the same women (incl. the calibration back-test years).
-family_sizes_by_cohort <- function(cen91, cen11, ef18, target18, levels = FAMILY_SIZE_LEVELS) {
+family_sizes_by_cohort <- function(cen91, cen11, ef18, ef25, pooled, target, levels = FAMILY_SIZE_LEVELS) {
   c91 <- observed_family_sizes(cen91, "census_1991", 1905:1946)[, version := "census"]
   c11 <- observed_family_sizes(cen11, "census_2011", 1925:1966)[, version := "census"]
-  s18 <- calibrated_family_sizes(ef18, "survey_2018", c(1962:1966, levels$survey_2018), target18)
-  x <- data.table::rbindlist(list(c91, c11, s18), fill = TRUE)
+  # The 2018 survey also for 1962-1966 (the back-test), and each survey alone
+  # for 1970-1973, as checks.
+  s18 <- calibrated_family_sizes(ef18, "survey_2018", 1962:1973, target)
+  both <- calibrated_family_sizes(pooled, "surveys_2018_2025", levels$surveys_2018_2025, target)
+  s25 <- calibrated_family_sizes(ef25, "survey_2025", 1970:1980, target)
+  x <- data.table::rbindlist(list(c91, c11, s18, both, s25), fill = TRUE)
   x[, role := "check"]
   for (s in names(levels)) {
     x[source == s & birth_year %in% levels[[s]] & version %in% c("census", "calibrated"), role := "level"]

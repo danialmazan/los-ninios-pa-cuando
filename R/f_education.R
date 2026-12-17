@@ -2,8 +2,8 @@
 #
 # Spain-born women aged 45+, education measured at the census or survey date
 # and treated as final. Sources by birth year follow F05: census 1991 up to
-# 1945, census 2011 for 1946-1966, the 2018 survey for 1967-1973 with the
-# register-calibrated weights (Modelled).
+# 1945, census 2011 for 1946-1966, and the 2018 and 2025 surveys from 1967 on,
+# with the register-calibrated weights (Modelled).
 
 edu_rows <- function(w, source, years, weight = "weight", min_age = 45L) {
   d <- w[born_abroad %in% FALSE & !is.na(children) & !is.na(edu3) & birth_year %in% years & age >= min_age]
@@ -14,14 +14,15 @@ edu_rows <- function(w, source, years, weight = "weight", min_age = 45L) {
   out[, `:=`(source = source, w = NULL)][order(birth_year, edu3)]
 }
 
-# By single birth year, from each level source. The 2018 rows also come
+# By single birth year, from each level source. The survey rows also come
 # unadjusted, as the other edge of the Modelled range.
-education_by_cohort <- function(cen91, cen11, h18, levels = FAMILY_SIZE_LEVELS) {
+education_by_cohort <- function(cen91, cen11, surveys, levels = FAMILY_SIZE_LEVELS) {
+  years <- unlist(levels[SURVEY_LEVELS])
   rbind(
     edu_rows(cen91, "census_1991", levels$census_1991)[, version := "census"],
     edu_rows(cen11, "census_2011", levels$census_2011)[, version := "census"],
-    edu_rows(h18, "survey_2018", levels$survey_2018, "weight_cal", 44L)[, version := "calibrated"],
-    edu_rows(h18, "survey_2018", levels$survey_2018, "weight", 44L)[, version := "survey"]
+    edu_rows(surveys, "surveys", years, "weight_cal", 44L)[, version := "calibrated"],
+    edu_rows(surveys, "surveys", years, "weight", 44L)[, version := "survey"]
   )[, status := data.table::fifelse(version == "calibrated", "modelled", "observed")][]
 }
 
@@ -30,8 +31,9 @@ education_by_cohort <- function(cen91, cen11, h18, levels = FAMILY_SIZE_LEVELS) 
 EDU_GROUPS <- list(`1911-1915` = 1911:1915, `1916-1920` = 1916:1920, `1921-1925` = 1921:1925,
                    `1926-1930` = 1926:1930, `1931-1935` = 1931:1935, `1936-1940` = 1936:1940,
                    `1941-1945` = 1941:1945, `1946-1950` = 1946:1950, `1951-1955` = 1951:1955,
-                   `1956-1960` = 1956:1960, `1961-1966` = 1961:1966, `1967-1973` = 1967:1973)
-education_pooled <- function(cen91, cen11, h18) {
+                   `1956-1960` = 1956:1960, `1961-1966` = 1961:1966, `1967-1973` = 1967:1973,
+                   `1974-1980` = 1974:1980)
+education_pooled <- function(cen91, cen11, surveys) {
   grp <- function(w, source, years, weight, version, min_age = 45L) {
     d <- w[born_abroad %in% FALSE & !is.na(children) & !is.na(edu3) & birth_year %in% years & age >= min_age]
     d[, wt := .wcol, env = list(.wcol = as.name(weight))]
@@ -45,8 +47,8 @@ education_pooled <- function(cen91, cen11, h18) {
   lv <- FAMILY_SIZE_LEVELS
   rbind(grp(cen91, "census_1991", intersect(lv$census_1991, 1911:1945), "weight", "census"),
         grp(cen11, "census_2011", lv$census_2011, "weight", "census"),
-        grp(h18, "survey_2018", lv$survey_2018, "weight_cal", "calibrated", 44L),
-        grp(h18, "survey_2018", lv$survey_2018, "weight", "survey", 44L))[order(group, edu3)]
+        grp(surveys, "surveys", unlist(lv[SURVEY_LEVELS]), "weight_cal", "calibrated", 44L),
+        grp(surveys, "surveys", unlist(lv[SURVEY_LEVELS]), "weight", "survey", 44L))[order(group, edu3)]
 }
 
 # Kitagawa split of a change between two groups of birth years into the
@@ -66,7 +68,7 @@ education_mix_split <- function(ep, pairs, measure = c("ccf", "none")) {
 
 # Scenario: the education mix of one group of birth years with the fertility
 # of each level in another. Modelled.
-education_mix_scenario <- function(ep, mix_from = "1941-1945", rates_from = "1967-1973") {
+education_mix_scenario <- function(ep, mix_from = "1941-1945", rates_from = "1974-1980") {
   lv <- ep[version %in% c("census", "calibrated")]
   m <- lv[group == mix_from, .(edu3, share_mix = share)]
   r <- lv[group == rates_from, .(edu3, ccf, none, share)]

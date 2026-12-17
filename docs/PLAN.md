@@ -103,6 +103,7 @@ The final order and headlines are set in Phase 3. Each figure stands alone, with
 - Rerun the survey branches. Microdata replaces the tables where it adds detail: country of birth, childlessness by birth year, **Gap** by education and **Partnership status**.
 - Re-check the validation gates, and note any changes to findings.
 - Redraw the images for sharing with `npm run social` if a number they show has changed.
+- Done 17 December 2026: microdata in the pipeline, site texts updated in both languages. The share images did not need redrawing.
 
 ### Phase 3: story and visual design
 

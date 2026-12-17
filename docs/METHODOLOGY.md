@@ -46,7 +46,7 @@ Our national birth counts must match INE's published totals exactly for every ye
 | 1985 | Women 18–49 | Desired number, shown separately (§7) |
 | 1999 | Women 15–49 | Desired number; reasons. Not used for family-size levels (§5.1) |
 | 2018 | Women and men 18–55 | "2018" comparison points; birth histories; family sizes for women born 1967–73, calibrated to the register (§5.1) |
-| 2025 | Women and men 18–55 | Provisional tables now; final tables and, if released, microdata on 17 Dec |
+| 2025 | Women and men 18–55, interviewed September 2025 – March 2026 | Microdata (17 December 2026): desired number; gap; reasons; family sizes for women born 1970–80, calibrated (§5.1); check on childless by age (§5.4) |
 
 - Trends across editions use women aged 18–49, the population every edition covers.
 - All estimates use the survey weights (`FACTOR`, `FELEVACI`).
@@ -114,12 +114,15 @@ The VID tempo-and-parity-adjusted figure (1.27 in 2022) is drawn as a benchmark 
 |---|---|---|
 | Census 1991 | 1907–1945 (aged 45–84 in 1991) | **Observed** |
 | Census 2011 | 1946–1966 | **Observed** |
-| Survey 2018, calibrated | 1967–1973 | **Modelled** |
-| Survey 2025, calibrated | 1974–1980, and 1970–1973 with 2018 | **Modelled** (microdata due 17 December 2026) |
+| Survey 2018, calibrated | 1967–1969 | **Modelled** |
+| Surveys 2018 and 2025 together, calibrated | 1970–1973 | **Modelled** |
+| Survey 2025, calibrated | 1974–1980 | **Modelled** |
+
+- **Two surveys, same women (1970–1973).** They were 45–48 in 2018 and 52–55 in 2025. Each survey counts in proportion to its number of women, and the two are then calibrated together: about 770 women per birth year instead of 430. From 1974 there are about 330.
 
 - **Two censuses, same women (1925–1945).** The census taken nearer to age 45 is used. In 2011 these women were 65–85: the 2011 census gives about 0.06 fewer children than the register and 1–3 points more childlessness than the 1991 census for the same birth years.
 - **The 1985 and 1999 surveys** are not used for levels. Single women are under-represented in the 1999 survey at 45–49, and its childlessness is 6–7% against 13–14% in the 2011 census for the same women.
-- **Children counted.** Biological children only (`NHIJOBIO` in 2018), never INE's "own or partner's children".
+- **Children counted.** Biological children only (`NHIJOBIO` in 2018 and 2025), never INE's "own or partner's children".
 
 **Calibrating the surveys to the register (women born 1967 on).** Among Spain-born women aged 45 and over, the 2018 survey reports about 0.2–0.3 fewer biological children than the register. Its childlessness is 7–9 points above the 2011 census where both exist ([survey vs register](research/survey_vs_register.md)). So within each birth year:
 1. **Target.** The register's completed fertility for Spain-born women of that birth year, cumulated to the interview year or to age 45, whichever comes first.
@@ -183,11 +186,16 @@ For women born 1981–2007, the share still childless at each age is taken from 
 - **Age:** the value at exact age *a* is the mean of the two year-ends around it, so a birth year has a value at 35 once all its women are 35. With births up to 2025, the last one is 1990.
 - **Status:** **Modelled** throughout. The survey histories above are now a check, not the source.
 
+**Checked against the 2025 survey (17 December 2026).**
+- **Same exact age** (`validation/childless_at_interview.csv`). Each Spain-born woman's answer is set against the F07 series at the exact age she had at her interview. Childless, survey / F07: 67% / 68% at 30–34, 45% / 41% at 35–39, 29% / 28% at 40–44. With calibrated weights the survey gives 66%, 41% and 27%.
+- **At 35** (`validation/childless_register.csv`). For women born 1983–1989, the mean difference is 0.5 points.
+- **Why INE's table looks lower at 30–34.** INE publishes 64% for Spanish women, and F07 averages 70% over exact ages 30 to 34. Women aged "30 to 34" are 32.5 on average, not 32, which takes 2 points off. INE also counts the partner's children and goes by nationality, not birthplace, which explains about 3 more. The rest, about a point, is within the survey's margin.
+
 ### 5.5 Your birth year (I2)
 
 Children by each age for every birth year (1907–2010) come from HFD cohort rates. Total cohort births are not affected by birth-order errors. Childlessness by age for the reader's birth year comes only from surveys and censuses (§5.1, §5.4).
 
-**As built (11 December 2026).** The card uses our own register series for women born in Spain from 1960 to 2005, so that it matches F07: children per woman so far at exact ages 20–45 (the mean of the two year-ends around each age), **Observed**. Childlessness comes from the F07 series (§5.4), **Modelled**. Up to women born in 1973 the card shows family sizes (§5.1).
+**As built (11 December 2026).** The card uses our own register series for women born in Spain from 1960 to 2005, so that it matches F07: children per woman so far at exact ages 20–45 (the mean of the two year-ends around each age), **Observed**. Childlessness comes from the F07 series (§5.4), **Modelled**. Up to women born in 1980 the card shows family sizes (§5.1); until 17 December 2026 it was up to 1973.
 
 ## 6. Age at birth (C1–C4)
 
@@ -238,7 +246,12 @@ Reasons are shown as shares of the women who report a **Gap**, never as effects.
 - **Calibrated children.** The **Gap** at 40–49 uses children calibrated to the register for Spain-born women: 1999 against HFD's cohort fertility to mid-1999, 2018 as in §5.1. It is **Modelled**; unadjusted figures for all women are kept alongside.
 - **Job situation.** It counts under Work–life, as in INE's 2025 tables, which group "razones laborales o de conciliación" together.
 - **Still intends.** "Porque todavía quiero tener más hijos" is kept as its own category.
-- **Outlook under 40 (2018).** The intended number was asked only of women intending a child in the next three years. Women who intend one later count as intending one.
+- **Outlook under 40.** The intended number was asked only of women intending a child in the next three years. Women who intend one later count as intending one.
+
+**2025 microdata (17 December 2026).**
+- **Gap.** 2025 is now measured as 1999 and 2018: Spain-born women, their own children, calibrated to the register. **Modelled**.
+- **Reasons.** The 2025 questionnaire numbers its answers differently from 2018 and drops seven of them. Each one keeps the category its wording had in 2018 (`REASONS_GAP_2025` in `R/f_wanted.R`).
+- **Intentions.** In 2025 codes 1–2 mean yes and 3–4 no; in 2018, 1 yes and 6 no.
 
 ## 8. Women born abroad (F1–F5)
 
@@ -338,6 +351,8 @@ Each check must pass before a figure is exported:
 | Share of births outside marriage vs INE table 1410 | ±0.05 points |
 | Our cohort fertility at 45 (all women) vs HFD `ccfrVH`, born 1960–1978 | ±0.02 |
 | Calibrated 2018 survey vs census 2011, women born 1962–66 pooled, each family size | ±3 points |
+
+- **2025 survey** (17 December 2026). The 24 shares of women by age and number of children match INE's final table (annex, sheet 1) exactly.
 
 First results (8 December 2026, `validation/summary.csv`). The build stops if any gate fails.
 - Children per woman, overall and by order, matches INE in all 51 years (largest gap 0.008). Mean age at birth also matches in all 51 years (largest gap 0.007 years). This confirms the denominator in §2.2.

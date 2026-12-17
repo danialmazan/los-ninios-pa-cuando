@@ -7,10 +7,12 @@ export interface Provenance { sources: Source[]; caveats: string[] }
 
 /** Family sizes are always in this order: none, one, two, three or more. */
 export type Sizes = [number, number, number, number];
+/** The survey years in a source id such as "survey_2025" or "surveys_2018_2025". */
+export const surveyYears = (source: string) => (source.match(/\d{4}/g) ?? []).map(Number);
 export interface F05 {
   year: number[]; women: Sizes[]; share: Sizes[]; ccf: number[]; kind: Kind[]; source: string[];
   unadjusted: { year: number[]; share: Sizes[] };
-  source_changes: number[]; pending: { from: number; to: number }; provenance: Provenance;
+  source_changes: number[]; provenance: Provenance;
 }
 
 export interface F01 {
@@ -46,7 +48,7 @@ export interface F12 { year: number[]; code: number[]; tfr: number[][]; mab: num
 
 /** Wanted family sizes (none to three or more, out of 100) and, at 40-49, children wanted and had. */
 export interface F10 {
-  year: number[]; provisional: boolean[]; sizes: Sizes[]; mean: number[];
+  year: number[]; sizes: Sizes[]; mean: number[];
   gap: { wanted: number[]; have: number[]; gap: number[]; kind: Kind[]; fewer: (number | null)[] };
   reasons: { id: string[]; before: number[]; latest: number[] }; provenance: Provenance;
 }

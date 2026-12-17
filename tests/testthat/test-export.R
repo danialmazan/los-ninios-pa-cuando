@@ -30,12 +30,12 @@ test_that("a birth year's ages must be consecutive", {
 })
 
 test_that("the education scenario changes the mix and nothing else", {
-  p <- data.table::CJ(group = c("1941-1945", "1967-1973"), edu3 = c("low", "medium", "high"))
+  p <- data.table::CJ(group = c("1941-1945", "1974-1980"), edu3 = c("low", "medium", "high"))
   p[, `:=`(version = ifelse(group == "1941-1945", "census", "calibrated"), women = 100L)]
   p[, share := rep(c(high = .1, low = .8, medium = .1), 2)[seq_len(.N)]]
-  p[group == "1967-1973", share := c(.5, .3, .2)]
+  p[group == "1974-1980", share := c(.5, .3, .2)]
   p[, none := ifelse(edu3 == "high", .3, .1)][, ccf := ifelse(edu3 == "high", 1, 2)]
-  s <- data.table::data.table(from = "1941-1945", to = "1967-1973", measure = c("none", "ccf"), mix = c(.08, -.4), within = 0)
+  s <- data.table::data.table(from = "1941-1945", to = "1974-1980", measure = c("none", "ccf"), mix = c(.08, -.4), within = 0)
   f <- figure_f08(p, s, list())
   expect_equal(f$kind, c("observed", "modelled"))
   expect_equal(f$none$all, c(12, 20)); expect_equal(f$none$scenario, c(12, 12)); expect_equal(f$ccf$scenario, c(1.9, 1.9))

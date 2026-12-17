@@ -90,7 +90,7 @@ describe("claims written in words", () => {
     expect((-change(1970)).toFixed(2)).toBe(v("ccf_drop_1940_1970").toFixed(2));
     expect(Math.round((100 * none(1970)) / change(1970))).toBe(Math.round(v("none_share_1940_1970")));
     for (const y of [1940, 1970]) { expect(perMother(y)).toBeCloseTo(v(`mothers_ccf_${y}`), 2); expect(100 * f06.childless[f06.year.indexOf(y)]).toBeCloseTo(v(`childless_${y}`), 0); }
-    for (let y = 1950; y <= 1973; y++) expect(none(y), String(y)).toBeLessThan(-0.02);
+    for (let y = 1950; y <= Math.max(...f06.year); y++) expect(none(y), String(y)).toBeLessThan(-0.02);
   });
   it("F07: 1960 and 1990 are the first and last birth years with data at 35, and about half of the youngest had no children", () => {
     const at = (born: number, age: number) => f07.childless[f07.year.indexOf(born)][age - f07.first_age] as number | undefined;
@@ -101,17 +101,17 @@ describe("claims written in words", () => {
     expect(f07.kind).toBe("modelled");
     for (const row of f07.childless) row.forEach((x, i) => { if (i) expect(x).toBeLessThanOrEqual(row[i - 1]); });
   });
-  it("F08: one in four with higher education at both ends, basic education closer than ever, and six of ten points from the mix", () => {
+  it("F08: one in four with higher education at both ends, basic education closer than ever, and almost half the rise from the mix", () => {
     const { edu, all, scenario, mix, within } = f08.none, last = edu.length - 1;
     for (const i of [0, last]) { expect(edu[i][2]).toBeGreaterThan(23.5); expect(edu[i][2]).toBeLessThan(26.5); }
-    expect(edu[0][0]).toBeCloseTo(v("childless_low_edu_1941_1945"), 1); expect(edu[last][0]).toBeCloseTo(v("childless_low_edu_1967_1973"), 1); expect(edu[last][0] - edu[0][0]).toBeGreaterThan(4);
+    expect(edu[0][0]).toBeCloseTo(v("childless_low_edu_1941_1945"), 1); expect(edu[last][0]).toBeCloseTo(v("childless_low_edu_1974_1980"), 1); expect(edu[last][2]).toBeCloseTo(v("childless_high_edu_1974_1980"), 1); expect(edu[last][0] - edu[0][0]).toBeGreaterThan(4);
     for (const row of edu) expect(row[2]).toBeGreaterThan(Math.max(row[0], row[1])); // always more without children
     const gap = edu.map((row) => row[2] - row[0]); expect(Math.min(...gap)).toBe(gap[last]); expect(Math.min(...edu.map((row) => -row[0]))).toBe(-edu[last][0]);
-    expect(mix).toBeGreaterThan(within);
-    expect(Math.round(mix)).toBe(6); expect(Math.round(mix + within)).toBe(10); expect(Math.abs(all[last] - all[0] - mix - within)).toBeLessThan(0.1);
+    expect(mix / (mix + within)).toBeGreaterThan(.4); expect(mix / (mix + within)).toBeLessThan(.5); // "casi la mitad"
+    expect(Math.round(mix)).toBe(Math.round(v("childless_rise_edu_mix"))); expect(Math.round(mix + within)).toBe(Math.round(v("childless_rise_total"))); expect(Math.abs(all[last] - all[0] - mix - within)).toBeLessThan(0.1);
     expect(scenario[last]).toBeCloseTo(v("edu_scenario_childless"), 1); expect(all[last]).toBeCloseTo(v("edu_scenario_childless_actual"), 1);
-    expect(f08.share[0][2]).toBeCloseTo(v("high_edu_1941_1945"), 1); expect(f08.share[last][2]).toBeCloseTo(v("high_edu_1967_1973"), 1);
-    expect(f08.kind.map((k) => k === "modelled")).toEqual([false, false, false, false, false, true]);
+    expect(f08.share[0][2]).toBeCloseTo(v("high_edu_1941_1945"), 1); expect(f08.share[last][2]).toBeCloseTo(v("high_edu_1974_1980"), 1); expect([f08.from[last], f08.to[last]]).toEqual([1974, 1980]);
+    expect(f08.kind.map((k) => k === "modelled")).toEqual([false, false, false, false, false, true, true]);
   });
   it("F09: one baby in three, 0.01 children, and a fall in nearly every country of origin", () => {
     const share = f09.births.abroad[f09.births.abroad.length - 1]!, end = f09.year.length - 1;
@@ -135,6 +135,7 @@ describe("claims written in words", () => {
     f10.year.forEach((y, i) => { expect(f10.gap.wanted[i] - f10.gap.have[i], String(y)).toBeCloseTo(f10.gap.gap[i], 1); expect(f10.gap.gap[i]).toBeGreaterThan(0); expect(f10.sizes[i].reduce((a, b) => a + b)).toBeCloseTo(100, 0); });
     const top = [...f10.reasons.id].sort((a, b) => f10.reasons.latest[f10.reasons.id.indexOf(b)] - f10.reasons.latest[f10.reasons.id.indexOf(a)]).slice(0, 2);
     expect(top.sort()).toEqual(["health", "worklife"]);
+    expect(f10.gap.gap[2]).toBeCloseTo(v("gap40_latest"), 2); expect(f10.gap.kind).toEqual(["modelled", "modelled", "modelled"]);
     for (const l of ["es", "en"] as const) expect(Object.keys(T[l].f10.reasons).sort()).toEqual([...f10.reasons.id].sort());
   });
   it("F12: no region reaches 1.4, four are below 1, and the named ones are right", () => {
@@ -161,9 +162,9 @@ describe("figures match the texts", () => {
     expect(at(f05.women, 1970)[3]).toBe(Math.round(v("three_plus_1970")));
     expect([at(f05.women, 1940)[0], at(f05.women, 1970)[0], at(f05.women, 1970)[2]]).toEqual([Math.round(v("childless_1940")), Math.round(v("childless_1970")), Math.round(v("two_1970"))]);
   });
-  it("F05: the 2018 survey is always modelled, and the missing years stay missing", () => {
-    f05.year.forEach((_, i) => expect(f05.kind[i]).toBe(f05.source[i] === "survey_2018" ? "modelled" : "observed"));
-    expect(f05.pending.from).toBe(Math.max(...f05.year) + 1);
+  it("F05: the surveys are always modelled, and every year from 1907 to 1980 has data", () => {
+    f05.year.forEach((_, i) => expect(f05.kind[i]).toBe(f05.source[i].startsWith("survey") ? "modelled" : "observed"));
+    expect([f05.year[0], f05.year[f05.year.length - 1], f05.year.length]).toEqual([1907, 1980, 74]);
   });
   it("F03: the medians are the numbers in the headline", () => {
     const p = f03.percentiles.first.p50;
@@ -178,7 +179,7 @@ describe("the card", () => {
   it("family sizes while their childbearing years are over, and with or without children before that", () => {
     for (let y = BIRTH_MIN; y <= BIRTH_MAX; y++) {
       const m = of(y), then = of(compareWith(y, f05), m.age ?? undefined);
-      expect(m.sizes != null, String(y)).toBe(y <= 1973); expect(m.age != null, String(y)).toBe(y >= 1974 && y <= 2005);
+      expect(m.sizes != null, String(y)).toBe(y <= 1980); expect(m.age != null, String(y)).toBe(y >= 1981 && y <= 2005);
       if (y <= 2005) { // compared at the same age, or both at the end
         expect(then.age, String(y)).toBe(m.age);
         for (const f of [m, then]) { expect(f.none, String(y)).toBeGreaterThan(0); expect(f.children!, String(y)).toBeGreaterThan(0); }
@@ -187,7 +188,7 @@ describe("the card", () => {
     }
   });
   it("uses the latest age each birth year has reached", () => {
-    expect([1974, 1980, 1985, 1990, 2000, 2005].map((y) => of(y).age)).toEqual([45, 45, 40, 35, 25, 20]);
+    expect([1981, 1985, 1990, 2000, 2005].map((y) => of(y).age)).toEqual([44, 40, 35, 25, 20]);
     expect(of(1990).none).toBe(Math.round(v("childless_35_last"))); expect(of(1960, 35).none).toBe(Math.round(v("childless_35_first")));
     expect([of(1990).modelled, of(1970).modelled, of(1940).modelled]).toEqual([true, true, false]);
   });
@@ -210,7 +211,7 @@ describe("methodology", () => {
     const [es, en] = (["es", "en"] as const).map((l) => METHODS[l].sections(methodNumbers(l)));
     expect(en.map((s) => [s.id, s.blocks.length])).toEqual(es.map((s) => [s.id, s.blocks.length]));
     expect(f04.single).toEqual([1976, 2024, 2025]); expect(f01.year[0]).toBe(1922); expect(f01.lower_quality_until).toBe(1974);
-    expect(f05.source_changes).toEqual([1946, 1967]); expect(f09.births.year[f09.births.abroad.findIndex((x) => x != null)]).toBe(2007);
+    expect(f05.source_changes).toEqual([1946, 1967, 1970, 1974]); expect(f09.births.year[f09.births.abroad.findIndex((x) => x != null)]).toBe(2007);
     expect(Math.min(...f09.countries.births)).toBeGreaterThanOrEqual(1000);
   });
   it("the adjustment improves the test against the census, and the checks are as close as the text says", () => {

@@ -16,6 +16,14 @@ Checking every source against the register's completed fertility, which birth-or
 - **Children counted:** always the woman's biological children, never INE's published "own or partner's children".
 
 Rejected: showing the raw survey shares as **Observed** with a caveat (they disagree with the census by 7–9 points of childlessness where both exist), and stopping the series at women born in 1966 (it would leave out the generation the question is about).
+
+## Amendment, 17 December 2026: the 2025 survey
+
+- **Born 1970–1973:** both surveys are used together, each in proportion to its number of women, instead of the 2018 survey alone. For women born in 1970 the two surveys differ on childlessness (24% in 2018, 19% in 2025, both calibrated), and together they give 22%, the same as F07 at 45.
+- **Born 1974–1980:** the 2025 survey, calibrated in the same way.
+
+Rejected: using only one survey for 1970–1973 (it would keep half the sample and a standard error of about 2 points instead of 1.5).
+
 ## Amendment, 11 December 2026: childless by age, from the register adjusted to the 2011 census
 
 F07 (still childless at each age) used the 2018 survey's birth histories, which stop at women born in 1982 at age 35 and have about 400 women per birth year. The register covers every birth up to 2025, so it can say how many women born in 1990 had no children at 35, but only once its over-reported first births are corrected.

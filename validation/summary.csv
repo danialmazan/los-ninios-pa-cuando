@@ -41,6 +41,30 @@ INE 30239,"survey 2018, % women Menos de 25 años, 1 hijo",1,1,0.004348050550690
 INE 30239,"survey 2018, % women Menos de 25 años, 2 hijos",1,1,0.00374441857597874
 INE 30239,"survey 2018, % women Menos de 25 años, 3 y más hijos",1,1,0.00220843082947761
 INE 30239,"survey 2018, % women Menos de 25 años, Sin hijos",1,1,0.0028120628041961
+"INE EF2025 annex, sheet 1","survey 2025, % women De 25 a 29 años, 1 hijo",1,1,3.88489240776835e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 25 a 29 años, 2 hijos",1,1,2.10897965757795e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 25 a 29 años, 3 y más hijos",1,1,2.47235565353776e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 25 a 29 años, Sin hijos",1,1,1.01607611213694e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 30 a 34 años, 1 hijo",1,1,4.78550532534428e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 30 a 34 años, 2 hijos",1,1,1.46638257092491e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 30 a 34 años, 3 y más hijos",1,1,2.43245423803273e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 30 a 34 años, Sin hijos",1,1,1.63069557856943e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 35 a 39 años, 1 hijo",1,1,3.73177044821205e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 35 a 39 años, 2 hijos",1,1,1.15960574476048e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 35 a 39 años, 3 y más hijos",1,1,4.72653027827619e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 35 a 39 años, Sin hijos",1,1,2.15365503208886e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 40 a 44 años, 1 hijo",1,1,3.25997007166734e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 40 a 44 años, 2 hijos",1,1,3.47313289239537e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 40 a 44 años, 3 y más hijos",1,1,4.28705959620856e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 40 a 44 años, Sin hijos",1,1,1.71986869190732e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 45 y más años, 1 hijo",1,1,8.76454464560084e-12
+"INE EF2025 annex, sheet 1","survey 2025, % women De 45 y más años, 2 hijos",1,1,2.17212914321863e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women De 45 y más años, 3 y más hijos",1,1,1.15640830244956e-12
+"INE EF2025 annex, sheet 1","survey 2025, % women De 45 y más años, Sin hijos",1,1,1.09423581307055e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women Menos de 25 años, 1 hijo",1,1,1.14841469667226e-12
+"INE EF2025 annex, sheet 1","survey 2025, % women Menos de 25 años, 2 hijos",1,1,1.82416304284061e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women Menos de 25 años, 3 y más hijos",1,1,1.42999501129282e-11
+"INE EF2025 annex, sheet 1","survey 2025, % women Menos de 25 años, Sin hijos",1,1,2.24531504500192e-11
 HFD ccfrVH,Cohort fertility at 45,19,19,0.00735933857397364
 Census 2011 (born 1962-66),Calibrated survey share (none),1,1,0.87434707074639
 Census 2011 (born 1962-66),Calibrated survey share (one),1,1,0.132625443288556

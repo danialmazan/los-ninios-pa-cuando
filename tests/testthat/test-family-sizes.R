@@ -32,3 +32,24 @@ test_that("cohort exposure follows women born in t-x-1", {
   expect_equal(e$year, 2000L)
   expect_equal(e$pop, 110)
 })
+
+test_that("birth years in both surveys give each one the weight of its number of women", {
+  w <- function(survey, year, age, children, weight) data.table::data.table(survey = survey, birth_year = year, age = age,
+    born_abroad = FALSE, edu3 = factor("low", EDU3), children = children, weight = weight)
+  ef18 <- w(2018L, 1970L, 48L, c(0L, 2L, 3L), 100)     # three women, total weight 300
+  ef25 <- rbind(w(2025L, 1970L, 55L, 1L, 100), w(2025L, 1975L, 50L, c(0L, 2L), 50))
+  lv <- list(survey_2018 = 1967:1969, surveys_2018_2025 = 1970:1973, survey_2025 = 1974:1980)
+  x <- survey_level_women(ef18, ef25, data.table::data.table(birth_year = c(1970L, 1975L), ccf = c(1.5, 1.2)), lv)
+  both <- x[birth_year == 1970L]
+  expect_equal(both$source, rep("surveys_2018_2025", 4))
+  expect_equal(both[, sum(weight), by = survey]$V1, c(150, 50))   # 3 to 1, adding up to the mean of 300 and 100
+  expect_equal(both[, weighted.mean(children, weight_cal)], 1.5, tolerance = 1e-9)
+  expect_equal(x[birth_year == 1975L, unique(source)], "survey_2025")
+  expect_equal(x[birth_year == 1975L, sum(weight)], 100)
+})
+
+test_that("every reason in both questionnaires has a category shown on the site", {
+  expect_setequal(names(REASONS_GAP_2025), as.character(1:19))
+  shown <- c(F10_REASONS, "Housing", "Preference")
+  expect_true(all(c(REASONS_GAP_2018, REASONS_GAP_2025) %in% shown))
+})

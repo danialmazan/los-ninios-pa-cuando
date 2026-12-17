@@ -49,6 +49,47 @@ ef2018_women <- function(zip) {
   out[]
 }
 
+# 2025 ---------------------------------------------------------------------
+
+# Same variable names as 2018, but other codes for intentions (1-2 yes, 3-4
+# no) and for the reasons (REASONS_GAP_2025), and the interview date, which
+# 2018 did not give. Interviews ran from September 2025 to March 2026.
+ef2025_women <- function(zip) {
+  d <- data.table::fread(cmd = sprintf("unzip -p %s CSV/EFindivM_2025.tab", shQuote(zip)),
+                         sep = "\t", colClasses = "character", encoding = "UTF-8")
+  num <- function(x) as_int(x)
+  tipo <- num(d$TIPOUNION)
+  edu <- num(d$ESTUDIOSA)
+  yes_no <- function(x) data.table::fcase(num(x) %in% 1:2, TRUE, num(x) %in% 3:4, FALSE)
+  out <- data.table::data.table(
+    survey = 2025L,
+    id = d$IDEN,
+    weight = as.numeric(d$FACTOR),
+    age = num(d$EDAD),
+    birth_year = num(d$ANON),
+    birth_month = num(d$MESN),
+    interview_ym = num(d$ANOENT) * 12L + num(d$MESENT),
+    born_abroad = data.table::fcase(d$NACIM == "1", FALSE, d$NACIM == "2", TRUE),
+    foreign = data.table::fcase(d$NAC %in% c("1", "3"), FALSE, d$NAC == "2", TRUE),
+    edu3 = factor(data.table::fcase(edu %in% 1:3, "low", edu %in% 4:5, "medium", edu %in% 6:9, "high"), EDU3),
+    children = num(d$NHIJOBIO),
+    children_incl_partner = num(d$NHIJOS),
+    desired = num(d$NDESEOHIJO),
+    partner = data.table::fcase(
+      d$PARNOCONVI == "1", "apart", d$PARNOCONVI == "6", "none",
+      tipo == 1L, "married", tipo %in% 2:3, "cohabiting"
+    ),
+    intend_3y = yes_no(d$INTENHIJOS),
+    intend_later = yes_no(d$INTENHIJOSDESP),
+    n_intended = data.table::fifelse(num(d$NINTENHIJOS) <= 9L, num(d$NINTENHIJOS), NA_integer_),
+    reason_gap = num(d$M_NOCOINNHIJOS1),
+    reason_none = num(d$M_NOHIJOS1),
+    reason_no_intent = num(d$M_NOINTENHIJOS1)
+  )
+  stopifnot(!anyNA(out$weight), !anyNA(out$birth_year), !anyNA(out$children))
+  out[]
+}
+
 # 1999 ---------------------------------------------------------------------
 
 # Fixed width, women 15-49 (record length 985).
@@ -151,16 +192,25 @@ validate_ef2018 <- function(w18, ine_tab) {
         pass = abs(pct - pct_ine) <= 0.5)]
 }
 
-# 2025 provisional tables (absolute numbers): women by age and children.
-ef2025_kids_by_age <- function(path) {
-  d <- read_ine_csv(path)
-  d <- d[Edad %in% INE_AGE_GROUPS]
-  tot <- d[`Número de hijos` == "Total", .(age_group = Edad, total = Total)]
-  mean_kids <- d[`Número de hijos` == "Número medio de hijos", .(age_group = Edad, mean_kids = Total)]
-  out <- merge(d[`Número de hijos` %in% INE_KIDS, .(age_group = Edad, kids = `Número de hijos`, women = Total)],
-               tot, by = "age_group")
-  out[, pct := 100 * women / total]
-  merge(out, mean_kids, by = "age_group")[]
+# The 2025 microdata against the final tables INE published with them (annex,
+# sheet 1: % of women by children and age, her own or her partner's children).
+ine_ef2025_kids <- function(path) {
+  x <- suppressMessages(as.matrix(readxl::read_excel(path, "Hoja 1", col_names = FALSE, col_types = "text")))
+  x <- t(apply(x[grepl("años$", x[, 1]), ], 1, function(r) r[!is.na(r)]))
+  stopifnot(nrow(x) == 6L, ncol(x) == 9L) # age, then 2018 and 2025 for each number of children
+  data.table::data.table(age_group = rep(x[, 1], 4L), kids = rep(INE_KIDS, each = 6L),
+                         pct_ine = as.numeric(x[, c(3, 5, 7, 9)]))
+}
+
+validate_ef2025 <- function(w25, ine_tab) {
+  w <- data.table::copy(w25)[, g := survey_age_group(age)][age >= 45L, g := "De 45 y más años"]
+  x <- w[, .(w = sum(weight)), by = .(age_group = g, kids = INE_KIDS[pmin(children_incl_partner, 3L) + 1L])]
+  x[, pct := 100 * w / sum(w), by = age_group]
+  x <- merge(x, ine_tab, by = c("age_group", "kids"))
+  stopifnot(nrow(x) == 24L)
+  x[, .(year = 2025L, measure = paste0("survey 2025, % women ", age_group, ", ", kids), ours = pct,
+        reference = pct_ine, source = "INE EF2025 annex, sheet 1", diff = pct - pct_ine, tolerance = 0.05,
+        pass = abs(pct - pct_ine) <= 0.05)]
 }
 
 # Completed fertility and childlessness at 45+ by birth year, from every

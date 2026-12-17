@@ -16,6 +16,10 @@
       "n": 19,
       "max_diff": 0.0074
     },
+    "surveys": {
+      "n": 52,
+      "max_diff": 0.005
+    },
     "childless_45": {
       "n": 7,
       "mean_diff": 0.1,
@@ -25,6 +29,11 @@
       "n": 21,
       "mean_diff": 0.3,
       "max_diff": 5.4
+    },
+    "childless_35_2025": {
+      "n": 7,
+      "mean_diff": 0.5,
+      "max_diff": 2.6
     }
   },
   "backtest": {
@@ -37,7 +46,11 @@
     "min": 0.966,
     "max": 0.975
   },
-  "survey_women_per_year": 430,
+  "survey_women_per_year": {
+    "survey_2018": 430,
+    "surveys_2018_2025": 770,
+    "survey_2025": 330
+  },
   "sources": [
     {
       "group": "census_microdata",
@@ -57,22 +70,19 @@
       "retrieved": "2026-12-08",
       "urls": [
         "https://www.ine.es/ftp/microdatos/fecun/datos_fecun_99.zip",
-        "https://www.ine.es/ftp/microdatos/fecun/Mujeres_Individual.zip",
-        "https://www.ine.es/ftp/microdatos/fecun/Mujeres_Tabla_Hijos.zip"
+        "https://www.ine.es/ftp/microdatos/fecun/Mujeres_Individual.zip"
       ],
       "figures": ["f05", "f06", "f08", "f10"]
     },
     {
-      "group": "ef2025_provisional_tables",
-      "citation": "INE, Encuesta de Fecundidad 2025, datos avance (29 September 2026).",
+      "group": "ef2025_microdata",
+      "citation": "INE, Encuesta de Fecundidad 2025, microdatos y tablas definitivas (17 December 2026).",
       "licence": "INE (reuse with attribution, https://www.ine.es/aviso_legal)",
-      "retrieved": "2026-12-08",
+      "retrieved": "2026-12-17",
       "urls": [
-        "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80339.csv",
-        "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80348.csv",
-        "https://www.ine.es/jaxi/files/tpx/es/csv_bdsc/80352.csv"
+        "https://www.ine.es/ftp/microdatos/fecun/2025/Mujeres_Individual.zip"
       ],
-      "figures": ["f10"]
+      "figures": ["f05", "f06", "f08", "f10"]
     },
     {
       "group": "eurostat",

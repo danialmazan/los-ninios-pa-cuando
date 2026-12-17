@@ -78,12 +78,6 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 
 ## Gaps and open items
 
-- **2025 microdata (17 December 2026):**
-  - biological children for 2025;
-  - calibrated family sizes for women born 1974–80;
-  - childlessness by age for women born 1981–2000;
-  - the 2025 **Gap** and outlook;
-  - reasons on the 2018 code list.
 - **Benchmarks not yet fetched:** the VID Data Sheet 2026 (the 1.27 timing- and parity-adjusted benchmark) and the OECD Family Database (childlessness by birth year for peers). The Eurostat EU-27 series stops at 2021 in our download.
 - **Not done:** register rates by education for 2016–2023 (they need population by education). Men (F07 and F10 secondary views).
 - **Survey intervals:** these use weights-only linearisation; the design-effect calibration to INE's published sampling errors (METHODOLOGY §11.1) is still to do.
@@ -99,3 +93,16 @@ Spain had 1.11 children per woman in 2025, up slightly from the record low of 1.
 - **11 December 2026, F02:** the figure opens on 1980 instead of 2008. From 1980 to 2025 births fell by 249,000: more women aged 15–49 added 85,000, their older ages took away 35,000, and fewer births at each age took away 299,000. The finding since 2008 is unchanged.
 - **11 December 2026, F06:** the same split, said with two more numbers. Mothers born in 1940 had 2.95 children on average, and those born in 1973 had 1.82.
 - **11 December 2026, F05 and F06:** the site now compares women born in 1940 with those born in 1970, not 1973. The split depends on that choice, because each birth year from 1967 rests on about 430 women in the 2018 survey (a standard error of about 2 points). 1970 is at the high end for women without children (24%; its neighbours are at 20–24%). With end years from 1967 to 1973, **None** is between 18% and 27% of the change (27% for 1970). **Fewer** is most of it in every case.
+
+## Changes with the 2025 microdata (17 December 2026)
+
+The sections above keep the figures signed off in December; these replace them.
+
+- **F05:** birth years 1970–1973 now use both surveys, and 1974–1980 the 2025 survey. Born 1970: 22% had none (was 24%), 22% one (was 18%), 45% two, 11% three or more (was 12%). Born 1974–80: 20–26% had none and 8–11% had three or more.
+- **F06:** between women born in 1940 and in 1970, **None** is 21% of the change (was 27%) and **Fewer** 79% (was 73%). With end years from 1967 to 1980, **None** is between 16% and 27%. Mothers born in 1970 had 1.90 children on average (was 1.96).
+- **F07:** unchanged. The survey agrees with it at the same exact ages (METHODOLOGY §5.4).
+- **F08:** the chart now ends at women born 1974–80. Their childlessness is 24% with higher education and 22% with basic education: the gap is no longer clear of the survey's margin. Between 1941–45 and 1974–80, the education mix accounts for 5 of the 11 points of the rise, almost half (it was 6 of 10 up to 1967–73). Surprise 6 holds only in part: childlessness among the most educated still did not rise, but the mix is no longer most of the rise.
+- **F10, desired number:** 1.83 in 2025, not 1.84. The earlier figure was also wrong for another reason: our reading of the provisional table counted its "Total" row, so it took in women aged 50–55.
+- **F10, gap at 40–49:** 0.63 in 2025, not 0.51. The provisional table counted partners' children. The gap is the same as in 2018 (0.63), and 44% have fewer children than they wanted (42% in 2018).
+- **F10, reasons:** health and age 31%, work–life 30%, partner 16%, money 13%. Partner passes money because answers such as "my partner didn't want to" were inside "other" in INE's table. In 2018 the order was health and age 30%, work–life 28%, money 19%, partner 13%.
+- **Surprise 2 is settled.** Most of the rise in childlessness at 35–39 is real. Among women born in Spain the register series goes from 34% in 2018 to 43% at the end of 2025, and the calibrated surveys from 32% to 41%: about 9 points, against 12 in INE's table (28% to 40%).
