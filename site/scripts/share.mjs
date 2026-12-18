@@ -12,8 +12,8 @@ import { f01, f03, FONTS, loadFonts, site, strokes, tokens } from "./seal.mjs";
 import { mp4 } from "./mp4.mjs";
 
 const W = 1080, H = 1350, FPS = 30;
-// The dark theme of src/styles.css: --bg, --guil, --ink, --muted and --flash.
-const C = { bg: "#16254E", guil: "#C6A14C", ink: "#F4EFDF", muted: "#B7C1DC", flash: "#F8E3A8" };
+// The light theme of src/styles.css, the one the site opens in: --bg, --guil, --ink, --muted and --flash.
+const C = { bg: "#E4EDE8", guil: "#8FB0A8", ink: "#14213F", muted: "#475670", flash: "#1C6A5A" };
 const TEXT = {
   es: { title: "¿Y los niños pa’ cuándo?", sub: "La fecundidad en España, en gráficos interactivos", unit: "hijos por mujer", since: (v, y) => `${v} en ${y}`,
     key: ["Cada trazo es un año: cuanto más sobresale,", "más hijos se tienen a esa edad"], source: "Datos: INE" },
@@ -47,12 +47,12 @@ function setUp({ W, H, C, strokes }) {
     g.save(); g.translate(W / 2, CY); g.scale(S, S); g.lineJoin = "round";
     g.strokeStyle = C.guil; g.lineWidth = 0.62;
     for (let j = 0; j <= i; j++) g.stroke(paths[j]);
-    if (on) { g.strokeStyle = C.flash; g.lineWidth = 2; g.stroke(paths[i]); }
+    if (on) { g.strokeStyle = C.flash; g.lineWidth = 2.6; g.stroke(paths[i]); }
     g.restore();
-    write(String(year), CY - 92, "600 62px D", C.guil);
+    write(String(year), CY - 92, "600 62px D", C.flash); // the green of the lit stroke: the fine lines' own is too pale for words
     write(value, CY + 50, "600 176px D", C.ink, "-3px");
     write(text.unit, CY + 112, "500 37px B", C.ink);
-    if (since) write(since, CY + 164, "600 38px D", C.guil);
+    if (since) write(since, CY + 164, "600 38px D", C.muted);
     write(text.key[0], 1138, "400 33px B", C.muted);
     write(text.key[1], 1180, "400 33px B", C.muted);
     write(address, 1254, "600 41px B", C.ink);
