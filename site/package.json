@@ -17,6 +17,7 @@
     "pretest": "npm run sync",
     "test": "vitest run",
     "social": "node scripts/social.mjs",
+    "share": "node scripts/share.mjs",
     "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {

@@ -135,6 +135,7 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
   Calendar-year figures (F01, F02, F03) all start from 1980. 2008, the last peak in births, stays in F02's text.
 - **Wanted and had in one chart** (18 December 2026). F10 shows, for each survey, two stacked bars (wanted and had) over the two averages and the gap between them. A toggle shows the changes from one survey to the next. The reasons are folded under the chart. Both bars are the same women, Spain-born and aged 40–49, so the text quotes their averages and no longer those of all women aged 18–49.
 - **F04 has no title** (18 December 2026). It opens with the box that explains why having children later lowers each year's figure.
+- **Posts for LinkedIn and X** (18 December 2026). The seal drawn year by year, with each year's children per woman, in the colours of the dark theme, as the cover of a passport. One video, one GIF and one still per language, 4:5, from `npm run share`.
 - **Chart menu.** Each chart has a link to the current view, a PNG and a CSV, with **Modelled** values flagged.
 - **Methodology page** (11 December 2026). One page per language, `/metodologia/` and `/en/methodology/`, linked from the menu, the footer and the end of the article. Its numbers come from `exports/web/v1/meta/methods.json`.
 - **No cheque-bebé on the site** (11 December 2026). The user took out its chapter (F11). The analysis stays in the pipeline. With it goes the site's only **Cause**, so every figure is a **Component**, a **Correlate** or has no tier.
@@ -149,7 +150,6 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
 - **Pipeline.** R 4.5.1 with renv and targets, following nos_representan: `data-raw/` is gitignored, and the web export is versioned, with provenance and size budgets.
 - **Languages.** Internal docs, code and comments are in English. The site uses Spain Spanish and British English.
 - **Repository.**
-  - Local git on `main`, with no remote until the user says so.
-  - The repository goes public at launch, with its own GitHub Pages workflow (the a_todo_gasto pattern). It is named `los-ninios-pa-cuando`, as the address.
+  - Public at `danialmazan/los-ninios-pa-cuando`, from `main`, since the user's go-ahead of 18 December 2026, with its own GitHub Pages workflow (the a_todo_gasto pattern). It is named `los-ninios-pa-cuando`, as the address.
   - **Publishing** (12 December 2026). On every push to `main`, the workflow checks the texts against the data, builds the site and runs the browser tests. It publishes only if all of them pass. It never runs the R pipeline: the exports are committed and only checked.
   - Raw and licence-restricted data are never committed.

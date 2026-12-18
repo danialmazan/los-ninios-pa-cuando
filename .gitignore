@@ -7,6 +7,8 @@ renv/staging/
 node_modules/
 dist/
 .local/
+# Posts for LinkedIn and X (npm run share draws them again)
+exports/share/
 # Site: data copied from exports/ at build time, and test output
 site/public/data/
 playwright-report/
