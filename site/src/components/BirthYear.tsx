@@ -18,9 +18,11 @@ export function BirthYear({ brief = false }: { brief?: boolean }) {
   return (
     <div className={brief ? "born brief" : "born"}>
       <label htmlFor={id}>{t.label}</label>
-      <input id={id} ref={input} inputMode="numeric" maxLength={4} autoComplete="off" placeholder="1990" value={text}
+      {/* Enter keeps the year and closes the keyboard. Without this, phones go on to the next field, which is the card's, far below. */}
+      <input id={id} ref={input} inputMode="numeric" enterKeyHint="done" maxLength={4} autoComplete="off" placeholder="1990" value={text}
         aria-describedby={`${id}-note`} aria-invalid={text.length === 4 && !year}
-        onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setText(v); setYear(v); }} />
+        onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setText(v); setYear(v); }}
+        onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.blur(); } }} />
       <p id={`${id}-note`} className="born-note" role="status">{message}</p>
     </div>
   );

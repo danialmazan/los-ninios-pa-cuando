@@ -100,6 +100,23 @@ test("the reader's birth year moves the chart and is explained when there are no
   await expect(page).not.toHaveURL(/y=/);
 });
 
+test("Enter keeps the birth year and closes the keyboard, without moving the page", async ({ page }) => {
+  await page.goto("./");
+  for (const box of [birthYear(page), page.locator(".born.brief input")]) {
+    await expect(box).toHaveAttribute("enterkeyhint", "done"); // not "next", which goes to the other field
+    await box.scrollIntoViewIfNeeded();
+    await box.fill("1988");
+    const before = await page.evaluate(() => scrollY);
+    await box.press("Enter");
+    await expect(box).toHaveValue("1988");
+    await expect(box).not.toBeFocused();
+    await expect(page).toHaveURL(/1988/);
+    await page.waitForTimeout(300); // long enough for a smooth scroll to show
+    expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(2);
+    expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("BODY");
+  }
+});
+
 test("ages: order, year and the missing-data fix", async ({ page }) => {
   await page.goto("./?anio=1979#edad");
   await expect(page.locator(".facts dd").first()).not.toHaveText("sin dato");

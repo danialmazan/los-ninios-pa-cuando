@@ -139,10 +139,10 @@ The final order and headlines are set in Phase 3. Each figure stands alone, with
 
 - `validation/hfd_comparison.csv` checked 18 December 2026: it holds the Human Fertility Database's own estimates (CC BY 4.0), credited in the README. The database's files stay out of the repository.
 - Browser tests also run once in WebKit, Safari's engine, on desktop and iPhone sizes (18 December 2026, 64 of 64). Not yet looked at on a real iPhone.
-- Create `danialmazan/los-ninios-pa-cuando` and push. The repo is public at launch. The name must match the address: danielalmazan.com serves each repository's Pages at `/<repository>/`.
-- Set the repository's Pages source to GitHub Actions. The workflow, `.github/workflows/pages.yml`, was written 12 December 2026 and its steps pass on a fresh clone.
-- Check the live site, and the link previews in WhatsApp and elsewhere.
-- Add the project to the homepage catalogue, in Daniel's separate `Web` folder.
+- Done 18 December 2026: `danialmazan/los-ninios-pa-cuando` created and pushed. The repo is public. The name must match the address: danielalmazan.com serves each repository's Pages at `/<repository>/`.
+- Done 18 December 2026: the repository's Pages source is GitHub Actions, with the workflow `.github/workflows/pages.yml`.
+- Done 18 December 2026: the live pages are the tested build, byte for byte, with no errors in either language. WhatsApp, X and LinkedIn get the page and its image. How the preview looks inside each app is still to be seen on a phone.
+- Done 18 December 2026: first in 01 Destacado on danielalmazan.com. The card and its images are in Daniel's separate `Web` folder; see `deployment/README.md` there.
 
 ### After launch
 
