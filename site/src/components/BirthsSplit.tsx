@@ -5,7 +5,7 @@ import { fill, TOKENS } from "../lib/tokens";
 import { useReader, useYearParam } from "../lib/url";
 import { Plot } from "./chart";
 import { ChartMenu } from "./ChartMenu";
-import { FigureHead, Select, useYearOptions, Waiting } from "./figure";
+import { FigureHead, MineButton, Select, useYearOptions, Waiting } from "./figure";
 
 /** The last year at replacement level, as in F01 and F03 (docs/DECISIONS.md, Years). */
 const ID = "nacimientos", BASE = TOKENS.replacement_last_year.value;
@@ -28,7 +28,7 @@ function Body({ data }: { data: F02 }) {
   const [from, setFrom] = useYearParam("desde", BASE, first, last);
   const [reader] = useReader();
   const mine = reader && reader >= first && reader <= last ? reader : null;
-  const i = from - first, change = data.births_to - data.births_from[i];
+  const i = from - first;
   const older = data.over40_to - data.over40_from[i] >= 1;
   const thousands = (v: number, signed = false) => `${signed && v > 0 ? "+" : ""}${num(Math.round(v / 1000) * 1000, lang)}`;
   const rows = [
@@ -41,13 +41,13 @@ function Body({ data }: { data: F02 }) {
     <>
       <div className="pair">
         <Select label={t.compare(to)} value={from} options={options(data.from, mine)} onChange={setFrom} />
-        {[BASE, mine].map((y) => y && y !== from && <button key={y} type="button" className={y === mine ? "jump mine" : "jump"} onClick={() => setFrom(y)}>{y === mine ? all.mine(y) : y}</button>)}
+        {from !== BASE && mine !== BASE && <button type="button" className="jump" onClick={() => setFrom(BASE)}>{BASE}</button>}
+        {mine && mine !== from && <MineButton year={mine} onClick={() => setFrom(mine)} />}
       </div>
-      <p className="step" aria-live="polite">{t.result(from, to, thousands(Math.abs(change)), change < 0)}</p>
       <Waterfall label={t.sub(from, to)} rows={rows} format={thousands} />
       {older && <p className="note">{t.whyAge(from, to, num(data.over40_from[i], lang), num(data.over40_to, lang))}</p>}
-      <p className="source"><strong>{all.tier.component}.</strong> {t.note} {all.source}: {t.source}</p>
-      <ChartMenu file="nacimientos" csv={csv} table={table}
+      <ChartMenu about={<><strong>{all.tier.component}.</strong> {t.note} {all.source}: {t.source}</>}
+        file="nacimientos" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: t.sub(from, to), source: `${all.tier.component}. ${all.source}: ${t.source}`, section: ID }} />
     </>
   );

@@ -264,3 +264,8 @@ A card for the reader's birth year that can be shared as an image. It uses "wome
   - **F08:** "frente al 5 % de 1941–1945".
   - **F09:** the two figures and the scenario under the chart are gone.
   - **F12:** the line chart has no caption; its lines are labelled.
+- **18 December 2026, after publishing:**
+  - **F02:** the line that gave the total fall between the two years is gone; the chart shows both totals.
+  - **F06:** the two bullet points say "de 2,95 a 1,76" and "de 12 a 22 de cada 100", in the order in which it happened.
+  - **F07:** "y a los 45, 24 de cada 100".
+  - **Closing:** the chapter has no visible "Tu año" heading, since the card's own title says it. It stays in the menu and for screen readers.

@@ -7,7 +7,7 @@ import { fill, TOKENS } from "../lib/tokens";
 import { useParam, useReader, useYearParam } from "../lib/url";
 import { Plot, YAxis, clamp, halfWidth, path, spread } from "./chart";
 import { ChartMenu } from "./ChartMenu";
-import { Choice, FigureHead, PlayButton, Waiting } from "./figure";
+import { Choice, FigureHead, YearControls, Waiting } from "./figure";
 
 /** 1980 is the last year at replacement level, as in F01 and F02 (docs/DECISIONS.md, Years). */
 const ID = "edad", BASE = TOKENS.replacement_last_year.value;
@@ -42,12 +42,7 @@ function AgesChart({ data }: { data: F03 }) {
   const table = () => [[t.table, ...shown.map(String)], ...data.age.map((a, j) => [String(a), ...shown.map((y) => data.rate[order][y - first][j])])];
   return (
     <>
-      <div className="controls">
-        <span className="year">{year}</span>
-        <PlayButton playing={playing} onClick={toggle} />
-        <input type="range" min={first} max={last} value={year} aria-label={all.year} onChange={(e) => { stop(); setYear(+e.target.value); }} />
-        {mine && mine !== year && <button type="button" className="jump mine" onClick={() => { stop(); setYear(mine); }}>{all.mine(mine)}</button>}
-      </div>
+      <YearControls {...{ year, first, last, mine, playing, toggle }} go={(y) => { stop(); setYear(y); }} />
       <Choice label={t.orderLabel} value={order} options={ORDERS.map((o) => ({ id: o, label: t.orders[o] }))} onChange={(o) => setParam(PARAM[o])} />
       <p className="axis-title">{t.axis[order]}</p>
       <Curves data={data} order={order} year={year} mine={mine} />
@@ -55,8 +50,8 @@ function AgesChart({ data }: { data: F03 }) {
         <div><dt>{t.under20}</dt><dd>{share(data.under20[i])}</dd></div>
         <div><dt>{t.over40}</dt><dd>{share(data.over40[i])}</dd></div>
       </dl>
-      <p className="source"><strong>{all.kind.observed}.</strong> {t.note(first, last)} {all.source}: {t.source}</p>
-      <ChartMenu file="edad-al-nacimiento" csv={csv} table={table}
+      <ChartMenu about={<><strong>{all.kind.observed}.</strong> {t.note(first, last)} {all.source}: {t.source}</>}
+        file="edad-al-nacimiento" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: `${t.axis[order]}, ${year}`, source: `${all.kind.observed}. ${all.source}: ${t.source}`, section: ID }} />
     </>
   );

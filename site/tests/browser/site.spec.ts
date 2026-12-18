@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 const f05 = JSON.parse(readFileSync(new URL("../../../exports/web/v1/figures/f05.json", import.meta.url), "utf8"));
@@ -16,6 +16,9 @@ const errors = (page: Page) => {
 };
 const counts = async (page: Page) => (await page.locator(".counts li b").first().waitFor(), await page.locator(".counts li b").allTextContents()).map(Number);
 const birthYear = (page: Page) => page.locator("#inicio").getByLabel("¿En qué año naciste?");
+/** Opens "about this chart", and the table inside it. */
+const about = async (menu: Locator) => { await menu.getByRole("button", { name: "Sobre el gráfico" }).click(); await menu.getByRole("button", { name: "Ver tabla" }).click(); };
+const choose = async (menu: Locator, name: string) => { await menu.getByRole("button", { name: "Compartir" }).first().click(); await menu.locator(".share li").getByRole("button", { name }).click(); };
 const drawn = (page: Page) => page.evaluate(() => [3, 2, 1, 0].map((k) => document.querySelectorAll(`.pages .page.k${k}`).length));
 
 test("opens in Spanish with the numbers filled in and no errors", async ({ page }) => {
@@ -173,7 +176,7 @@ test("timing: three steps", async ({ page }) => {
 test("none or fewer: the split matches the headline and follows the years chosen", async ({ page }) => {
   await page.goto("./");
   const fig = page.locator("#menos-o-ninguno-parte"), chart = fig.locator(".plot svg");
-  await expect(fig.locator(".points li")).toHaveText([/1,76 de media, frente a 2,95/, /22 de cada 100, frente a 12/]);
+  await expect(fig.locator(".points li")).toHaveText(["Las que son madres tienen menos hijos: de 2,95 a 1,76.", "Hay más mujeres que no tienen ninguno: de 12 a 22 de cada 100."]);
   await expect(fig.locator(".step")).toHaveText("Las nacidas en 1980 tuvieron, de media, 1,23 hijos menos que las nacidas en 1940.");
   await expect(fig.locator(".inside")).toHaveText(["−1,00", "−0,23"]);
   await expect(chart).toHaveAttribute("aria-label", /menos hijos: −1,00 \(81\s%\)\. Hay más mujeres sin hijos: −0,23 \(19\s%\)/);
@@ -279,7 +282,7 @@ test("wanted and had: the three surveys, the changes between them, and the reaso
   await names();
   await fig.getByRole("radio", { name: "Cada encuesta" }).check(); await names();
   await fig.getByRole("radio", { name: "Cambio desde la anterior" }).check();
-  await fig.getByRole("button", { name: "Ver tabla" }).first().click();
+  await about(fig.locator(".chart-menu").first());
   await expect(fig.locator("tbody tr").first()).toHaveText("De 1999 a 2018Quieren+1,6+5,1+5,2−11,9−0,34Modelizado");
   const reasons = fig.locator("details svg.chart-svg");
   await expect(reasons).toBeHidden();
@@ -290,6 +293,7 @@ test("wanted and had: the three surveys, the changes between them, and the reaso
 
 test("the card: an example first, then the reader's year, and what isn't known", async ({ page }) => {
   await page.goto("./");
+  await expect(page.locator("#tu-anio h2")).toHaveClass("vh"); // the card's title is enough
   const fig = page.locator("#tu-ficha"), card = fig.locator("svg.card"), box = fig.getByLabel("¿En qué año naciste?");
   await expect(card).toHaveAttribute("aria-label", /^1990\. 1,36 hijos por mujer\. 401\.425 nacimientos.*a los 35 años: 48 con hijos, 52 sin hijos; hijos por mujer, 0,78\. Nacidas en 1960: 22 sin hijos; 1,54\.$/);
   await expect(card).toContainText("Por ejemplo");
@@ -351,16 +355,16 @@ test("the menu opens, marks the current chapter, goes to another and closes", as
 });
 
 test("every figure can be saved as an image and as data", async ({ page }) => {
-  await page.addInitScript(() => { Object.defineProperty(navigator, "canShare", { value: undefined }); });
   await page.goto("./");
   await expect(page.locator(".chart-menu")).toHaveCount(13);
   await page.locator("#hijos-deseados summary").click(); // the reasons are folded
   for (const menu of await page.locator(".chart-menu").all()) {
-    const png = page.waitForEvent("download"); await menu.getByRole("button", { name: "Compartir" }).click();
+    const png = page.waitForEvent("download"); await choose(menu, "Descargar PNG");
     expect(readFileSync(await (await png).path()).length).toBeGreaterThan(30_000);
-    const csv = page.waitForEvent("download"); await menu.getByRole("button", { name: "CSV" }).click();
+    const csv = page.waitForEvent("download"); await choose(menu, "Descargar CSV");
     expect(readFileSync(await (await csv).path(), "utf8")).not.toMatch(/undefined|NaN/);
-    await menu.getByRole("button", { name: "Ver tabla" }).click();
+    await about(menu);
+    await expect(menu.locator(".source").first()).toContainText("Fuente: ");
     expect(await menu.locator("table").innerText()).not.toMatch(/undefined|NaN/);
     await page.waitForTimeout(300); // Chrome drops the 11th download when they come within about a second
   }
@@ -376,24 +380,84 @@ test("switching language keeps the view", async ({ page }) => {
 });
 
 test("CSV, image and table", async ({ page }) => {
-  await page.addInitScript(() => { Object.defineProperty(navigator, "canShare", { value: undefined }); });
   await page.goto("./?nacidas=1973");
   const menu = page.locator("#cien-mujeres .chart-menu");
-  const csv = page.waitForEvent("download"); await menu.getByRole("button", { name: "CSV" }).click();
+  const csv = page.waitForEvent("download"); await choose(menu, "Descargar CSV");
   const text = readFileSync(await (await csv).path(), "utf8");
   expect(text.trim().split("\r\n")).toHaveLength(f05.year.length + 1);
   expect(text).toMatch(/1973,.*Modelizado/);
-  const png = page.waitForEvent("download"); await menu.getByRole("button", { name: "Compartir" }).click();
+  const png = page.waitForEvent("download"); await choose(menu, "Descargar PNG");
   expect(readFileSync(await (await png).path()).length).toBeGreaterThan(30_000);
-  await menu.getByRole("button", { name: "Ver tabla" }).click();
+  await expect(menu.locator(".about")).toBeHidden();
+  await about(menu);
+  await expect(menu.locator(".about")).toContainText("¿Por qué hay años modelizados?");
   await expect(menu.locator("tbody tr")).toHaveCount(f05.year.length);
+});
+
+test("share: four choices, the image to the system's menu, and the link copied where there isn't one", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { sent?: ShareData; copied?: string; menu: boolean };
+    w.menu = true;
+    Object.defineProperty(navigator, "canShare", { value: () => w.menu });
+    Object.defineProperty(navigator, "share", { value: async (d: ShareData) => { w.sent = d; } });
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (s: string) => { w.copied = s; } } });
+  });
+  await page.goto("./?hijo=2");
+  const menu = page.locator("#edad .chart-menu"), button = menu.getByRole("button", { name: "Compartir" }).first(), list = menu.locator(".share ul");
+  await expect(list).toBeHidden();
+  await button.click();
+  await expect(list.getByRole("button")).toHaveText(["Compartir", "Descargar PNG", "Descargar CSV", "Copiar enlace"]);
+  await expect(list).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Escape");
+  await expect(list).toBeHidden(); await expect(button).toBeFocused();
+  await choose(menu, "Compartir");
+  await expect(list).toBeHidden();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { sent?: ShareData }).sent?.files?.[0].size ?? 0)).toBeGreaterThan(30_000);
+  await page.evaluate(() => { (window as unknown as { menu: boolean }).menu = false; });
+  for (const name of ["Compartir", "Copiar enlace"]) {
+    await page.evaluate(() => { (window as unknown as { copied?: string }).copied = ""; });
+    await choose(menu, name);
+    await expect(menu.getByRole("status")).toHaveText("Enlace copiado");
+    expect(await page.evaluate(() => (window as unknown as { copied?: string }).copied)).toBe("https://danielalmazan.com/los-ninios-pa-cuando/?hijo=2#edad");
+  }
+});
+
+test("playing the 100 women brings the year, the pages and the counts on screen together", async ({ page }) => {
+  for (const path of ["./", "./en/?y=1962"]) {
+    await page.goto(path);
+    const fig = page.locator("#cien-mujeres"), play = fig.locator(".play");
+    await play.evaluate((e) => e.scrollIntoView({ block: "end" })); // the pages are still below
+    await play.click();
+    await expect(async () => {
+      const bar = (await page.locator(".topbar").boundingBox())!, height = page.viewportSize()!.height;
+      for (const part of [".pick", ".pages", ".tally"]) {
+        const b = (await fig.locator(part).boundingBox())!;
+        expect(b.y, `${path} ${part}`).toBeGreaterThanOrEqual(bar.height - 1);
+        expect(b.y + b.height, `${path} ${part}`).toBeLessThanOrEqual(height);
+      }
+    }).toPass({ timeout: 4000 });
+    await expect(play).toHaveAttribute("aria-label", path === "./" ? "Parar" : "Stop"); // still playing
+  }
+});
+
+test("every control shares a row with its name", async ({ page }) => {
+  for (const path of ["./", "./en/?y=1962", "./?ver=nacimientos&y=1985", "./en/?ver=paises"]) {
+    await page.goto(path);
+    await expect(page.locator(".chart-menu")).toHaveCount(13); // every figure has its data
+    const rows = await page.evaluate(() => [".choice", ".controls", ".pair", ".hundred .pick", ".axis-row", ...(innerWidth < 600 ? [".born"] : [])].flatMap((sel) => [...document.querySelectorAll(sel)].map((row) => {
+      const parts = [...row.querySelectorAll(".choice-name, .options, .select, .select select, .year, .play, input[type=range], .jump, .axis-title, .born label, .born input")].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
+      return { row: `${sel} ${row.textContent!.slice(0, 40)}`, parts: parts.length, one: Math.max(...parts.map((r) => r.top)) < Math.min(...parts.map((r) => r.bottom)), right: Math.max(...parts.map((r) => r.right)) <= innerWidth - 15 };
+    })));
+    expect(rows.length).toBeGreaterThan(10);
+    expect(rows.filter((r) => r.parts < 2 || !r.one || !r.right), path).toEqual([]);
+  }
 });
 
 test("no control is left alone on a second line", async ({ page }) => {
   for (const path of ["./?y=1962", "./en/?y=1962"]) {
     await page.goto(path);
     await expect(page.locator(".pages .page")).toHaveCount(100);
-    for (const row of [".explains", ".options label", ".buttons > button", ".chart-menu > button"]) {
+    for (const row of [".explains", ".options label", ".buttons > button", ".chart-row > *"]) {
       const tops = await page.evaluate((sel) => {
         const group = sel.split(/ > | /)[0];
         return [...document.querySelectorAll(group)].map((g) => new Set([...(sel === group ? g.querySelectorAll(":scope > span:not(.vh)") : document.querySelectorAll(sel))]

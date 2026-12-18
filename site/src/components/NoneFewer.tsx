@@ -5,7 +5,7 @@ import { fill } from "../lib/tokens";
 import { useReader, useYearParam } from "../lib/url";
 import { Plot, XYears, YAxis, band, halfWidth, path } from "./chart";
 import { ChartMenu } from "./ChartMenu";
-import { FigureHead, Hatch, Select, useHatchId, useYearOptions, Waiting } from "./figure";
+import { FigureHead, Hatch, MineButton, Select, useHatchId, useYearOptions, Waiting } from "./figure";
 
 const ID = "menos-o-ninguno-parte", FROM = 1940, TO = 1980;
 
@@ -45,23 +45,24 @@ function Body({ data }: { data: F06 }) {
   const mine = reader && reader >= first && reader <= last ? reader : null;
   return (
     <>
-      <div className="pair">
+      <div className="pair versus">
         <Select label={t.from} value={a} options={options(data.year.slice(0, -1), mine)} onChange={setA} />
         <Select label={t.to} value={b} options={options(years, mine)} onChange={setB} />
-        {mine && mine > a && mine !== b && <button type="button" className="jump mine" onClick={() => setB(mine)}>{all.mine(mine)}</button>}
+        {mine && mine > a && mine !== b && <MineButton year={mine} onClick={() => setB(mine)} />}
       </div>
       <p className="step">{t.result(b, a, num(Math.abs(total), lang, 2), total < 0)}</p>
       {n * f < 0 && <p className="step quiet">{t.opposite}</p>}
       <p className="axis-title">{t.axis}</p>
       <Loss data={data} a={a} b={b} reader={mine} none={none} names={names} tip={(y) => <><b>{t.born(y)}</b><span>{t.children(two(data.ccf[y - first]))}</span><span>{t.perMother(two(perMother(y)))}</span><span>{t.without(whole(without(y)))}</span></>} />
-      <p className="source"><strong>{all.tier.component}. {kind}.</strong> {t.note} {all.source}: {all.f05.source}</p>
-      <ChartMenu file="menos-o-ninguno" csv={csv} table={table}
+      <ChartMenu about={<><strong>{all.tier.component}. {kind}.</strong> {t.note} {all.source}: {all.f05.source}</>}
+        file="menos-o-ninguno" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: t.result(b, a, num(Math.abs(total), lang, 2), total < 0), source: `${all.tier.component}. ${kind}. ${all.f05.note} ${all.source}: ${all.f05.source}`, section: ID }} />
     </>
   );
 }
 
-const LEFT = 34, TOP = 14, LOW = 1.2, HIGH = 2.9;
+/** HIGH leaves the highest birth year just enough room for its label, right under the axis title. */
+const LEFT = 34, TOP = 24, LOW = 1.2, HIGH = 2.7;
 /** The two parts, fewer and none: their name, their size and their percentage. */
 type Names = { label: string; value: string; share: string }[];
 
@@ -70,7 +71,7 @@ function Loss({ data, a, b, reader, none, names, tip }: { data: F06; a: number; 
   const { year, ccf } = data, first = year[0], last = year[year.length - 1], base = ccf[a - first];
   const X = (y: number, W: number) => LEFT + 4 + ((y - first) / (last - first)) * (W - LEFT - 14);
   return (
-    <Plot heights={[436, 440]} label={`${t.label(a, b, num(base, lang, 2), num(ccf[b - first], lang, 2))} ${names.map((m) => `${m.label}: ${m.value}${m.share && ` (${m.share})`}`).join(". ")}.`}
+    <Plot heights={[408, 414]} label={`${t.label(a, b, num(base, lang, 2), num(ccf[b - first], lang, 2))} ${names.map((m) => `${m.label}: ${m.value}${m.share && ` (${m.share})`}`).join(". ")}.`}
       at={(x, W) => { const y = Math.round(first + ((x - LEFT - 4) / (W - LEFT - 14)) * (last - first)); return y >= first && y <= last ? y : null; }}
       tip={(y, W) => ({ x: X(y, W), content: tip(y) })}>
       {(W, H, hover) => {

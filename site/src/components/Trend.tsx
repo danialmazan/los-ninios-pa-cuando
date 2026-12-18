@@ -48,8 +48,8 @@ function Body({ data }: { data: F01 }) {
       </div>
       <Chart data={data} reader={mine} peers={peers} />
       {mine && <p className="yours">{t.yours(mine, tfr(mine))}</p>}
-      <p className="source"><strong>{all.kind.observed}.</strong> {t.note(data.lower_quality_until + 1)} {t.covid(num(-data.covid_dip_pct, lang, 0))} {all.source}: {from}</p>
-      <ChartMenu file="hijos-por-mujer" csv={csv} table={table}
+      <ChartMenu about={<><strong>{all.kind.observed}.</strong> {t.note(data.lower_quality_until + 1)} {t.covid(num(-data.covid_dip_pct, lang, 0))} {all.source}: {from}</>}
+        file="hijos-por-mujer" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: t.axis, source: `${all.kind.observed}. ${all.source}: ${from}`, section: ID }} />
     </>
   );

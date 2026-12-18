@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { useLang, useT } from "../i18n";
+import { useMedia } from "../lib/hooks";
 import { fill } from "../lib/tokens";
 import { Explains, Rich, type Part } from "./Mark";
 
@@ -34,10 +35,29 @@ export function Select<V extends string | number>({ label, value, options, onCha
     </label>
   );
 }
-/** Birth years or calendar years, with the reader's one named. */
+/** Birth years or calendar years, with the reader's one named where the list has room for it. */
 export function useYearOptions() {
+  const t = useT(), phone = useMedia("(max-width: 599px)");
+  return (years: number[], reader: number | null) => years.map((y) => ({ id: y, label: y === reader && !phone ? t.mine(y) : String(y) }));
+}
+
+/** Goes to the reader's own year. On phones it only says "your year", to stay on the row. */
+export function MineButton({ year, pressed, onClick }: { year: number; pressed?: boolean; onClick: () => void }) {
   const t = useT();
-  return (years: number[], reader: number | null) => years.map((y) => ({ id: y, label: y === reader ? t.mine(y) : String(y) }));
+  return <button type="button" className="jump mine" aria-pressed={pressed} onClick={onClick}><span className="wide">{t.mine(year)}</span><span className="narrow" aria-hidden="true">{t.mineShort}</span></button>;
+}
+
+/** The year of a chart that plays: the year itself, play, a slider and the reader's year, in one row. */
+export function YearControls({ year, first, last, mine, playing, toggle, go }: { year: number; first: number; last: number; mine: number | null; playing: boolean; toggle: () => void; go: (y: number) => void }) {
+  const t = useT();
+  return (
+    <div className="controls">
+      <span className="year">{year}</span>
+      <PlayButton playing={playing} onClick={toggle} />
+      <input type="range" min={first} max={last} value={year} aria-label={t.year} onChange={(e) => go(+e.target.value)} />
+      {mine && mine !== year && <MineButton year={mine} onClick={() => go(mine)} />}
+    </div>
+  );
 }
 
 export function PlayButton({ playing, onClick }: { playing: boolean; onClick: () => void }) {
@@ -49,18 +69,18 @@ export function PlayButton({ playing, onClick }: { playing: boolean; onClick: ()
   );
 }
 
-/** One choice among a few: a row of joined buttons, the active one filled in. */
+/** One choice among a few: a row of joined buttons, the active one filled in. Not a fieldset: Safari always gives a legend its own row. */
 export function Choice<V extends string>({ label, value, options, onChange }: { label: string; value: V; options: { id: V; label: string }[]; onChange: (v: V) => void }) {
   const name = useId();
   return (
-    <fieldset className="choice">
-      <legend>{label}</legend>
+    <div className="choice" role="radiogroup" aria-labelledby={`${name}l`}>
+      <span className="choice-name" id={`${name}l`}>{label}</span>
       <div className="options">
         {options.map((o) => (
           <label key={o.id}><input type="radio" name={name} checked={o.id === value} onChange={() => onChange(o.id)} /><span>{o.label}</span></label>
         ))}
       </div>
-    </fieldset>
+    </div>
   );
 }
 

@@ -131,15 +131,17 @@ export function download(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-/** Opens the system's share menu with the image; downloads it where that isn't possible. */
-export async function shareOrDownload(blob: Blob, filename: string, title: string, link: string) {
-  const file = new File([blob], filename, { type: blob.type });
-  if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file], title, text: `${title} · ${link}` }); return "shared"; }
-    catch (e) { if ((e as Error).name === "AbortError") return "cancelled"; }
+/** Opens the system's share menu with the image, or with the link alone where images can't be shared.
+ *  Browsers without that menu get the link copied. */
+export async function shareImage(image: () => Promise<Blob>, filename: string, title: string, link: string): Promise<"shared" | "copied"> {
+  const type = "image/png", can = (d: ShareData) => !!navigator.canShare?.(d), alone = { title, url: link };
+  const files = can({ files: [new File([], filename, { type })] }) ? [new File([await image()], filename, { type })] : null;
+  if (files || can(alone)) {
+    try { await navigator.share(files ? { files, title, text: `${title} · ${link}` } : alone); return "shared"; }
+    catch (e) { if ((e as Error).name === "AbortError") return "shared"; } // closed without choosing
   }
-  download(blob, filename);
-  return "downloaded";
+  await navigator.clipboard.writeText(link);
+  return "copied";
 }
 
 /** CSV with commas and a BOM for Excel. Missing values stay empty, never zero. */

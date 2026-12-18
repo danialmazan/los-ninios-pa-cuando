@@ -66,11 +66,11 @@ function Body({ files, year, example }: { files: Files; year: number; example: b
   return (
     <>
       <Card {...{ files, year, example, mine, then, other, kind }} />
-      <ChartMenu file={`tu-anio-${year}`} image={cardPng}
+      <ChartMenu about={<><strong>{kind}.</strong> {t.note} {all.source}: {t.source}</>}
+        file={`tu-anio-${year}`} image={cardPng}
         csv={() => [[t.measure, year, other], ...rows.map((r) => [...r])]}
         table={() => [[t.measure, String(year), String(other)], ...rows.map(([name, ...v], i) => [name, ...v.map((x) => (x == null ? null : num(x, lang, digits[i])))])]}
         meta={{ title: t.shareTitle(year), subtitle: "", source: "", section: ID }} />
-      <p className="source"><strong>{kind}.</strong> {t.note} {all.source}: {t.source}</p>
     </>
   );
 }

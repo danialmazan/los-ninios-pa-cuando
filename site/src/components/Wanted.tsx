@@ -50,8 +50,8 @@ function Body({ data }: { data: F10 }) {
       <Choice label={all.show} value={view} options={VIEWS.map((id) => ({ id, label: t.views[id] }))} onChange={setView} />
       <p className="axis-title">{t.axis[view]}</p>
       <Pairs groups={groups} view={view} />
-      <p className="source"><strong>{kind}.</strong> {note} {all.source}: {t.source}</p>
-      <ChartMenu file={`hijos-deseados-${view}`} csv={rows((v) => +v.toFixed(1), (v) => +v.toFixed(2))} table={rows((v) => sign(v, 1), (v) => sign(v, 2))}
+      <ChartMenu about={<><strong>{kind}.</strong> {note} {all.source}: {t.source}</>}
+        file={`hijos-deseados-${view}`} csv={rows((v) => +v.toFixed(1), (v) => +v.toFixed(2))} table={rows((v) => sign(v, 1), (v) => sign(v, 2))}
         meta={{ title: fill(t.title, lang), subtitle: t.axis[view], source: `${kind}. ${all.source}: ${t.source}`, section: ID }} />
       <Why data={data} />
     </>
@@ -158,8 +158,8 @@ function Why({ data }: { data: F10 }) {
       <p className="step"><strong>{t.why}.</strong></p>
       <p className="axis-title">{t.whyAxis}</p>
       <Reasons data={data} />
-      <p className="source"><strong>{all.kind.observed}.</strong> {t.whyNote} {all.source}: {t.whySource}</p>
-      <ChartMenu file="hijos-deseados-razones" csv={rows} table={rows}
+      <ChartMenu about={<><strong>{all.kind.observed}.</strong> {t.whyNote} {all.source}: {t.whySource}</>}
+        file="hijos-deseados-razones" csv={rows} table={rows}
         meta={{ title: fill(t.whyTitle, lang), subtitle: t.whyAxis, source: `${all.kind.observed}. ${t.whyNote} ${all.source}: ${t.whySource}`, section: ID,
           legend: [{ label: "2025", color: "var(--ink)" }, { label: "2018", color: "var(--muted)" }] }} />
     </details>

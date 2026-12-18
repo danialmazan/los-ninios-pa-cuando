@@ -42,8 +42,8 @@ function Body({ data }: { data: F04 }) {
         <li><BandKey />{t.band}</li>
         <li><svg viewBox="0 0 20 14" aria-hidden="true"><path className="edge-line single" d="M0 7h20" /></svg>{t.single(data.single.filter((y) => y > 2000).join(all.and))}</li>
       </ul>}
-      <p className="source"><strong>{all.tier.component}. {all.kind.modelled}.</strong> {t.note} {all.source}: {t.source}</p>
-      <ChartMenu file="efecto-del-retraso" csv={csv} table={table}
+      <ChartMenu about={<><strong>{all.tier.component}. {all.kind.modelled}.</strong> {t.note} {all.source}: {t.source}</>}
+        file="efecto-del-retraso" csv={csv} table={table}
         meta={{ title: fill(t.whyTitle, lang), subtitle: t.axis, source: `${all.tier.component}. ${all.kind.modelled}. ${all.source}: ${t.source}`, section: ID,
           legend: +step > 1 ? [{ label: t.official, color: "var(--ink)" }, { label: t.band, color: "var(--later)" }] : undefined }} />
     </>

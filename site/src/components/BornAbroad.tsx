@@ -85,8 +85,8 @@ function Body({ data }: { data: F09 }) {
       {view === "hijos" && <>
         <ul className="keys"><li><svg viewBox="0 0 20 14" aria-hidden="true"><rect className="abroad-band" width="20" height="14" /></svg>{t.bandKey}</li></ul>
       </>}
-      <p className="source"><strong>{tier}{all.kind.observed}.</strong> {note} {t.padron} {all.source}: {t.source}</p>
-      <ChartMenu file={views.file} csv={views.csv} table={views.table}
+      <ChartMenu about={<><strong>{tier}{all.kind.observed}.</strong> {note} {t.padron} {all.source}: {t.source}</>}
+        file={views.file} csv={views.csv} table={views.table}
         meta={{ title: fill(t.title, lang), subtitle: views.axis, source: `${tier}${all.kind.observed}. ${all.source}: ${t.source}`, section: ID, legend: views.legend }} />
     </>
   );

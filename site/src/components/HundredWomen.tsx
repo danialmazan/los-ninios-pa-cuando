@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { surveyYears, useFigure, type F05, type Sizes } from "../data";
 import { useLang, useT } from "../i18n";
-import { useWidth, usePlayback } from "../lib/hooks";
+import { showTogether, usePlayback, useReducedMotion, useWidth } from "../lib/hooks";
 import { fill } from "../lib/tokens";
 import { readParam, useReader, useYearParam } from "../lib/url";
 import { XYears } from "./chart";
 import { ChartMenu } from "./ChartMenu";
-import { FigureHead, Fold, Hatch, HatchKey, PlayButton, useHatchId, Waiting } from "./figure";
+import { FigureHead, Hatch, HatchKey, MineButton, PlayButton, useHatchId, Waiting } from "./figure";
 import { Page } from "./Page";
 
 /** The years in the headline (docs/DECISIONS.md, Years to compare). */
@@ -33,12 +33,18 @@ function Women({ data, head }: { data: F05; head: React.ReactNode }) {
   const mine = reader && reader <= last ? reader : null;
   const [born, setBorn] = useYearParam("nacidas", FROM, first, last);
   const { playing, toggle, stop } = usePlayback(first, last, born, setBorn, 170);
+  const box = useRef<HTMLDivElement>(null), still = useReducedMotion();
 
   // Go to the reader's birth year when they type it (or arrive with it and no other year in the link).
   const seen = useRef(readParam(location.search, "nacidas") ? mine : null);
   useEffect(() => { if (mine !== seen.current) { seen.current = mine; if (mine) { stop(); setBorn(mine); } } });
 
   const i = born - first, women = data.women[i], modelled = data.kind[i] === "modelled";
+  // While it plays, the year, the pages and the counts have to be on screen together.
+  const play = () => {
+    if (!playing) showTogether([...box.current!.querySelectorAll(".pick, .pages, .tally")], still);
+    toggle();
+  };
   const jump = (y: number) => { stop(); setBorn(y); };
   const summary = t.summary(born, women.map((n, k) => `${n} ${all.sizesIn[k]}`).join(", "));
   const state = modelled ? t.modelled(surveyYears(data.source[i])) : t.census(data.source[i] === "census_1991" ? 1991 : 2011);
@@ -49,14 +55,14 @@ function Women({ data, head }: { data: F05; head: React.ReactNode }) {
   const kind = all.kind[data.kind[i]];
   return (
     <>
-      <div className="hundred">
+      <div className="hundred" ref={box}>
         {head}
         <div className="pick">
           <p className="born-in"><span>{t.born}</span> <span className="year">{born}</span></p>
           <div className="buttons">
-            <PlayButton playing={playing} onClick={toggle} />
+            <PlayButton playing={playing} onClick={play} />
             {[FROM, TO].map((y) => <button key={y} type="button" className="jump" aria-pressed={born === y} onClick={() => jump(y)}>{y}</button>)}
-            {mine && mine !== FROM && mine !== TO && <button type="button" className="jump mine" aria-pressed={born === mine} onClick={() => jump(mine)}>{all.mine(mine)}</button>}
+            {mine && mine !== FROM && mine !== TO && <MineButton year={mine} pressed={born === mine} onClick={() => jump(mine)} />}
           </div>
         </div>
         <div className="pages"><Pages women={women} modelled={modelled} label={summary} /></div>
@@ -71,9 +77,8 @@ function Women({ data, head }: { data: F05; head: React.ReactNode }) {
         <li><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M10 0v14" className="seam" /></svg>{t.change(data.source_changes[0])}</li>
         <li><HatchKey />{t.hatched(...hatched)}</li>
       </ul>
-      <Fold title={t.why} text={t.because} />
-      <p className="source">{t.note} {all.source}: {t.source}</p>
-      <ChartMenu file="cien-mujeres" csv={csv} table={table}
+      <ChartMenu about={<>{t.note} {all.source}: {t.source}</>}
+        more={{ title: t.why, text: t.because }} file="cien-mujeres" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: `${t.born} ${born}. ${kind}.`, source: `${t.note} ${all.source}: ${t.source}`, section: ID,
           legend: DOWN.map((k) => ({ label: `${all.sizes[k]}: ${women[k]}`, color: `var(--k${k})` })) }} />
     </>

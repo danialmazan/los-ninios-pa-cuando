@@ -46,8 +46,8 @@ function Body({ data }: { data: F07 }) {
     <>
       <p className="axis-title">{t.axis}. {t.pick}</p>
       <Chart {...{ data, age, oldest, lines, at }} setAge={setAge} />
-      <p className="source"><strong>{kind}.</strong> {fill(t.note(first, last), lang)} {all.source}: {t.source}</p>
-      <ChartMenu file="sin-hijos-por-edad" csv={csv} table={table}
+      <ChartMenu about={<><strong>{kind}.</strong> {fill(t.note(first, last), lang)} {all.source}: {t.source}</>}
+        file="sin-hijos-por-edad" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: t.axis, source: `${kind}. ${t.women} ${all.source}: ${t.source}`, section: ID,
           legend: lines.map((l) => ({ label: t.born(l.name), color: l.color })) }} />
     </>

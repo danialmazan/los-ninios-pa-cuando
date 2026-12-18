@@ -51,7 +51,8 @@ function Chapter({ id }: { id: ChapterId }) {
   const t = useT();
   return (
     <section className="chapter" id={id} aria-labelledby={`${id}-t`}>
-      <h2 id={`${id}-t`}><Rich text={t.chapters[id]} /></h2>
+      {/* The card's own title says it already. */}
+      <h2 id={`${id}-t`} className={id === "tu-anio" ? "vh" : undefined}><Rich text={t.chapters[id]} /></h2>
       {t.bridges[id] && <p className="bridge"><Rich text={t.bridges[id]} /></p>}
       {FIGURES[id]?.map((F, i) => <F key={i} />)}
     </section>

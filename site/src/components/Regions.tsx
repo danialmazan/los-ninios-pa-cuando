@@ -7,7 +7,7 @@ import { fill } from "../lib/tokens";
 import { useNumberParam, useParam, useReader, useYearParam } from "../lib/url";
 import { Plot, XYears, YAxis, clamp, halfWidth, path } from "./chart";
 import { ChartMenu } from "./ChartMenu";
-import { Choice, FigureHead, PlayButton, Waiting } from "./figure";
+import { Choice, FigureHead, YearControls, Waiting } from "./figure";
 
 /** Madrid to start with: the region most readers live in or know. */
 const ID = "comunidades", REGION = 13;
@@ -62,12 +62,7 @@ function Body({ data }: { data: F12 }) {
   return (
     <>
       <Choice label={all.show} value={param} options={MEASURES.map((m) => ({ id: PARAM[m], label: t.measures[m] }))} onChange={setParam} />
-      <div className="controls">
-        <span className="year">{year}</span>
-        <PlayButton playing={playing} onClick={toggle} />
-        <input type="range" min={first} max={last} value={year} aria-label={all.year} onChange={(e) => { stop(); setYear(+e.target.value); }} />
-        {mine && mine !== year && <button type="button" className="jump mine" onClick={() => { stop(); setYear(mine); }}>{all.mine(mine)}</button>}
-      </div>
+      <YearControls {...{ year, first, last, mine, playing, toggle }} go={(y) => { stop(); setYear(y); }} />
       <div className="two">
         <div>
           <p className="axis-title">{t.axis[measure]}, {year}</p>
@@ -78,8 +73,8 @@ function Body({ data }: { data: F12 }) {
           <Trends {...{ data, measure, region, year, first, mine }} s={s} f={(v) => f(v) + unit} />
         </div>
       </div>
-      <p className="source"><strong>{all.kind.observed}.</strong> {measure === "abroad" ? `${all.f09.padron} ` : ""}{all.source}: {t.source}</p>
-      <ChartMenu file="comunidades" csv={csv} table={table}
+      <ChartMenu about={<><strong>{all.kind.observed}.</strong> {measure === "abroad" ? `${all.f09.padron} ` : ""}{all.source}: {t.source}</>}
+        file="comunidades" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: `${t.axis[measure]}, ${year}`, source: `${all.kind.observed}. ${all.source}: ${t.source}`, section: ID,
           legend: keys.map((label, i) => ({ label, color: `var(--${s.ramp}${i})` })) }} />
     </>

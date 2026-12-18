@@ -31,8 +31,8 @@ function Body({ data }: { data: F08 }) {
     <>
       <Panels data={data} reader={reader} years={years} />
       <ul className="keys"><li><HatchKey color="var(--edu1)" />{all.kind.modelled}</li></ul>
-      <p className="source"><strong>{all.tier.correlate}. {all.tier.component}.</strong> {t.note} {all.source}: {all.f05.source}</p>
-      <ChartMenu file="estudios" csv={csv} table={table}
+      <ChartMenu about={<><strong>{all.tier.correlate}. {all.tier.component}.</strong> {t.note} {all.source}: {all.f05.source}</>}
+        file="estudios" csv={csv} table={table}
         meta={{ title: fill(t.title, lang), subtitle: `${t.axis}: ${years(0)} → ${years(last)}`, source: `${all.tier.correlate}. ${all.tier.component}. ${all.kind.modelled}: ${data.from[modelled]}–${data.to[last]}. ${all.source}: ${all.f05.source}`, section: ID }} />
     </>
   );

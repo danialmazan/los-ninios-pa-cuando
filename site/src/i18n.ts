@@ -45,7 +45,7 @@ const es = {
     "quienes-y-donde": "¿Qué mujeres tienen [fewer:menos] hijos, o [none:ninguno]? ¿Importan los estudios superiores y el país de nacimiento?",
     "querer-y-tener": "¿Tienen las mujeres los hijos que quieren?",
   } as Partial<Record<ChapterId, string>>,
-  mine: (y: number) => `${y} (tu año)`, show: "Ver",
+  mine: (y: number) => `${y} (tu año)`, mineShort: "Tu año", show: "Ver",
   kind: { observed: "Observado", modelled: "Modelizado" }, tier: { component: "Componente", correlate: "Asociación" }, and: " y ",
   f01: {
     title: "España lleva desde {below_replacement_since} por debajo de {replacement} hijos por mujer, el nivel de reemplazo",
@@ -76,7 +76,6 @@ const es = {
     title: "En {latest_year} nacieron un {births_drop_1980_pct} menos de niños que en 1980, y no porque haya menos mujeres",
     dek: "Hay incluso más mujeres de 15 a 49 años que entonces; lo que más ha cambiado es que cada una tiene menos hijos de media.",
     compare: (y: number) => `Comparar ${y} con`, births: (y: number) => `Nacimientos en ${y}`,
-    result: (a: number, b: number, v: string, less: boolean) => `De ${a} a ${b}, los nacimientos ${less ? "bajan" : "suben"} en ${v}:`,
     women: (more: boolean): string => (more ? "Hay más mujeres de 15 a 49 años" : "Hay menos mujeres de 15 a 49 años"),
     ages: (older: boolean): string => (older ? "Más de ellas tienen 40 años o más" : "Cambian las edades de esas mujeres"), rates: (less: boolean): string => (less ? "Cada una tiene menos hijos" : "Cada una tiene más hijos"),
     sub: (a: number, b: number) => `Nacimientos, de ${a} a ${b}`,
@@ -106,8 +105,8 @@ const es = {
   f06: {
     title: "La mayor parte de la caída ({fewer_share_1940_1980}) se debe a que las madres tienen menos hijos; el resto ({none_share_1940_1980}), a que hay más mujeres sin hijos",
     dek: "Entre las nacidas en 1940 y las nacidas en 1980 hay dos cambios distintos:",
-    points: ["Las que son madres tienen [fewer:menos] hijos: {mothers_ccf_1980} de media, frente a {mothers_ccf_1940}.", "Hay más mujeres que no tienen [none:ninguno]: {childless_1980:0} de cada 100, frente a {childless_1940:0}."],
-    from: "Comparar las nacidas en", to: "con las nacidas en",
+    points: ["Las que son madres tienen [fewer:menos] hijos: de {mothers_ccf_1940} a {mothers_ccf_1980}.", "Hay más mujeres que no tienen [none:ninguno]: de {childless_1940:0} a {childless_1980:0} de cada 100."],
+    from: "Nacidas en", to: "vs nacidas en",
     result: (b: number, a: number, v: string, less: boolean) => `Las nacidas en ${b} tuvieron, de media, ${v} hijos ${less ? "menos" : "más"} que las nacidas en ${a}.`,
     fewer: (less: boolean): string => (less ? "Las madres tienen menos hijos" : "Las madres tienen más hijos"), none: (less: boolean): string => (less ? "Hay más mujeres sin hijos" : "Hay menos mujeres sin hijos"),
     axis: "Hijos por mujer al final de su etapa fértil, por año de nacimiento", born: (y: number) => `Nacidas en ${y}`, children: (v: string) => `${v} hijos por mujer`, perMother: (v: string) => `${v} hijos por madre`, without: (v: string) => `${v} de cada 100, sin hijos`,
@@ -118,7 +117,7 @@ const es = {
   },
   f07: {
     title: "¿Sin hijos a los 35? Entre las nacidas en {born_35_first}, solo {childless_35_first:0} de cada 100; entre las nacidas en {born_35_last}, ¡{childless_35_last:0} de cada 100!",
-    dek: "Algunas los tendrán después, y otras no: de las nacidas en 1980, a los 35 no tenían hijos {childless_35_1980:0} de cada 100, y a los 45, {childless_45_1980:0}.",
+    dek: "Algunas los tendrán después, y otras no: de las nacidas en 1980, a los 35 no tenían hijos {childless_35_1980:0} de cada 100, y a los 45, {childless_45_1980:0} de cada 100.",
     age: "Edad", years: (a: number) => `${a} años`, born: (y: string) => `Nacidas en ${y}`, out: (v: string) => `${v} de cada 100`, notYet: "aún sin datos a esa edad",
     axis: "Mujeres sin hijos a cada edad, de cada 100", pick: "Pulsa en el gráfico para elegir otra edad.", women: "Mujeres nacidas en España.",
     note: (a: number, b: number) => `Cada trazo fino es un año de nacimiento, de ${a} a ${b}. Son los primeros hijos del registro de nacimientos, corregidos con el censo de 2011, porque el registro anota como primeros algunos que no lo son. Para las nacidas en 1980 da {childless_45_1980:0} sin hijos de cada 100, y la encuesta que usamos arriba, {childless_1980:0}: la diferencia entra en el margen de esa encuesta. Mujeres nacidas en España.`,
@@ -241,7 +240,7 @@ const es = {
     source: "INE, microdatos de nacimientos y población por edad.",
     csv: ["año", "edad", "nacimientos por 1.000 mujeres"], table: "edad",
   },
-  actions: { group: "Guardar o compartir", share: "Compartir", csv: "CSV", link: "Copiar enlace", table: "Ver tabla", copied: "Enlace copiado", saved: "Imagen descargada", error: "No se ha podido completar. Inténtalo otra vez." },
+  actions: { about: "Sobre el gráfico", share: "Compartir", png: "Descargar PNG", csv: "Descargar CSV", link: "Copiar enlace", table: "Ver tabla", copied: "Enlace copiado", saved: "Imagen descargada", error: "No se ha podido completar. Inténtalo otra vez." },
   source: "Fuente", footer: (y: string) => `Datos del INE, hasta ${y}.`,
 };
 
@@ -271,7 +270,7 @@ const en: typeof es = {
     "quienes-y-donde": "Which women have [fewer:fewer] children, or [none:none]? Do higher education and country of birth matter?",
     "querer-y-tener": "Do women have the children they want?",
   },
-  mine: (y) => `${y} (your year)`, show: "Show",
+  mine: (y) => `${y} (your year)`, mineShort: "Your year", show: "Show",
   kind: { observed: "Observed", modelled: "Modelled" }, tier: { component: "Component", correlate: "Correlate" }, and: " and ",
   f01: {
     title: "Spain has been below {replacement} children per woman, the replacement rate, since {below_replacement_since}",
@@ -302,7 +301,6 @@ const en: typeof es = {
     title: "Births in {latest_year} were {births_drop_1980_pct} lower than in 1980, and not because there are fewer women",
     dek: "There are actually more women aged 15 to 49 than back then; the biggest change is that each has fewer children on average.",
     compare: (y) => `Compare ${y} with`, births: (y) => `Births in ${y}`,
-    result: (a, b, v, less) => `From ${a} to ${b}, births ${less ? "fall" : "rise"} by ${v}:`,
     women: (more) => (more ? "More women aged 15 to 49" : "Fewer women aged 15 to 49"),
     ages: (older) => (older ? "More of them are 40 or over" : "Their ages change"), rates: (less) => (less ? "Each has fewer children" : "Each has more children"),
     sub: (a, b) => `Births, ${a} to ${b}`,
@@ -332,8 +330,8 @@ const en: typeof es = {
   f06: {
     title: "Most of the fall ({fewer_share_1940_1980}) comes from mothers having fewer children; the rest ({none_share_1940_1980}), from more women having none",
     dek: "Between women born in 1940 and women born in 1980, two different things changed:",
-    points: ["Those who are mothers have [fewer:fewer] children: {mothers_ccf_1980} on average, against {mothers_ccf_1940}.", "More women have [none:none]: {childless_1980:0} in every 100, against {childless_1940:0}."],
-    from: "Compare women born in", to: "with women born in",
+    points: ["Those who are mothers have [fewer:fewer] children: from {mothers_ccf_1940} to {mothers_ccf_1980}.", "More women have [none:none]: from {childless_1940:0} to {childless_1980:0} in every 100."],
+    from: "Born in", to: "vs born in",
     result: (b, a, v, less) => `Women born in ${b} had on average ${v} ${less ? "fewer" : "more"} children than those born in ${a}.`,
     fewer: (less) => (less ? "Mothers have fewer children" : "Mothers have more children"), none: (less) => (less ? "More women have no children" : "Fewer women have no children"),
     axis: "Children per woman at the end of their childbearing years, by birth year", born: (y) => `Born in ${y}`, children: (v) => `${v} children per woman`, perMother: (v) => `${v} children per mother`, without: (v) => `${v} in 100 without children`,
@@ -344,7 +342,7 @@ const en: typeof es = {
   },
   f07: {
     title: "No children at 35? Among women born in {born_35_first}, only {childless_35_first:0} in 100; among those born in {born_35_last}, {childless_35_last:0} in 100!",
-    dek: "Some will have them later, and others won’t: among women born in 1980, {childless_35_1980:0} in 100 had no children at 35, and {childless_45_1980:0} at 45.",
+    dek: "Some will have them later, and others won’t: among women born in 1980, {childless_35_1980:0} in 100 had no children at 35, and {childless_45_1980:0} in 100 had none at 45.",
     age: "Age", years: (a) => `Age ${a}`, born: (y) => `Born in ${y}`, out: (v) => `${v} in 100`, notYet: "no data at that age yet",
     axis: "Women without children at each age, out of 100", pick: "Click or tap the chart to choose another age.", women: "Women born in Spain.",
     note: (a, b) => `Each fine line is one birth year, ${a} to ${b}. These are first births from the birth register, corrected with the 2011 census, because the register records some later births as first ones. For women born in 1980 that gives {childless_45_1980:0} in 100 without children, and the survey we use above gives {childless_1980:0}: the difference is within that survey’s margin. Women born in Spain.`,
@@ -467,7 +465,7 @@ const en: typeof es = {
     source: "INE, birth microdata and population by age.",
     csv: ["year", "age", "births per 1,000 women"], table: "age",
   },
-  actions: { group: "Save or share", share: "Share", csv: "CSV", link: "Copy link", table: "See table", copied: "Link copied", saved: "Image downloaded", error: "That didn’t work. Please try again." },
+  actions: { about: "About this chart", share: "Share", png: "Download PNG", csv: "Download CSV", link: "Copy link", table: "See table", copied: "Link copied", saved: "Image downloaded", error: "That didn’t work. Please try again." },
   source: "Source", footer: (y) => `Data from INE, up to ${y}.`,
 };
 
