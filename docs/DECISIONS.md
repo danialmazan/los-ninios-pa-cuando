@@ -124,15 +124,17 @@ Agreed in the design interview of 8 December 2026. Terms in **bold** are defined
   - **Choosing on the chart.** Where a chart follows one value, such as the age in F07, the reader picks it by clicking or tapping the chart, with no play button or slider. The chart is a slider for the keyboard and screen readers.
   - **Line breaks.** Titles and subtitles run wider (34 and 80 characters) and are no longer balanced.
 - **Personal entry point.** The reader's birth year is asked for (optionally) in the opening and carries through the **Cohort** charts. The article closes with a "Tu año" card for that birth year, shareable as an image.
-  - **The card** (11 December 2026) is a register page: the year, its births and children per woman, its stroke on the seal, and a hundred women born that year. Up to 1980 (1973 before the 2025 survey) they are drawn by family size and compared with women born in 1940 (1940 itself, with 1970). From 1974 they are drawn with or without children, at the latest age with data, and compared with women born in 1960 at the same age. Before any year is typed it shows 1990 as an example.
+  - **The card** (11 December 2026) is a register page: the year, its births and children per woman, its stroke on the seal, and a hundred women born that year. Up to 1980 (1973 before the 2025 survey) they are drawn by family size and compared with women born in 1940 (1940 itself, with 1980). From 1981 they are drawn with or without children, at the latest age with data, and compared with women born in 1960 at the same age. Before any year is typed it shows 1990 as an example.
   - After it, "Lo que aún no sabemos" lists what the data can't say: why, how younger women will end up, and men.
 - **Chapter menu.** A three-bar button in the fixed bar opens a floating list of chapters (11 December 2026). The bar no longer shows their names.
 - **Years to compare** (11 December 2026). Every figure follows the same order:
   1. A year the data choose: the last year at 2.1 children per woman (1980), or the first and last birth years with data at 35 (1960 and 1990).
-  2. If the data don't choose one, a year ending in 0 or 5. Family sizes compare women born in 1940 and 1970 (1970 replaced 1973, the last birth year with data, on 11 December 2026).
+  2. If the data don't choose one, a year ending in 0 or 5. Family sizes compare women born in 1940 and 1980, the last birth year with data since the 2025 survey (until 18 December 2026, 1970).
   3. The reader's year is the second comparison wherever it has data.
 
   Calendar-year figures (F01, F02, F03) all start from 1980. 2008, the last peak in births, stays in F02's text.
+- **Wanted and had in one chart** (18 December 2026). F10 shows, for each survey, two stacked bars (wanted and had) over the two averages and the gap between them. A toggle shows the changes from one survey to the next. The reasons are folded under the chart. Both bars are the same women, Spain-born and aged 40–49, so the text quotes their averages and no longer those of all women aged 18–49.
+- **F04 has no title** (18 December 2026). It opens with the box that explains why having children later lowers each year's figure.
 - **Chart menu.** Each chart has a link to the current view, a PNG and a CSV, with **Modelled** values flagged.
 - **Methodology page** (11 December 2026). One page per language, `/metodologia/` and `/en/methodology/`, linked from the menu, the footer and the end of the article. Its numbers come from `exports/web/v1/meta/methods.json`.
 - **No cheque-bebé on the site** (11 December 2026). The user took out its chapter (F11). The analysis stays in the pipeline. With it goes the site's only **Cause**, so every figure is a **Component**, a **Correlate** or has no tier.

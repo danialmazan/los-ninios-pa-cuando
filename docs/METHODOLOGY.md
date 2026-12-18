@@ -243,15 +243,22 @@ Children by each age for every birth year (1907–2010) come from HFD cohort rat
 Reasons are shown as shares of the women who report a **Gap**, never as effects.
 
 **As built (9 December 2026).**
-- **Calibrated children.** The **Gap** at 40–49 uses children calibrated to the register for Spain-born women: 1999 against HFD's cohort fertility to mid-1999, 2018 as in §5.1. It is **Modelled**; unadjusted figures for all women are kept alongside.
+- **Calibrated children.** The **Gap** at 40–49 uses adjusted children for Spain-born women: 1999 as below, 2018 as in §5.1. It is **Modelled**; unadjusted figures for all women are kept alongside.
 - **Job situation.** It counts under Work–life, as in INE's 2025 tables, which group "razones laborales o de conciliación" together.
 - **Still intends.** "Porque todavía quiero tener más hijos" is kept as its own category.
 - **Outlook under 40.** The intended number was asked only of women intending a child in the next three years. Women who intend one later count as intending one.
 
 **2025 microdata (17 December 2026).**
-- **Gap.** 2025 is now measured as 1999 and 2018: Spain-born women, their own children, calibrated to the register. **Modelled**.
+- **Gap.** 2025 is now measured as 2018: Spain-born women, their own children, calibrated to the register. **Modelled**.
 - **Reasons.** The 2025 questionnaire numbers its answers differently from 2018 and drops seven of them. Each one keeps the category its wording had in 2018 (`REASONS_GAP_2025` in `R/f_wanted.R`).
 - **Intentions.** In 2025 codes 1–2 mean yes and 3–4 no; in 2018, 1 yes and 6 no.
+
+**Family sizes wanted and had (18 December 2026).** The figure compares the children wanted and had by the same women, Spain-born and aged 40–49, as family sizes and on average.
+- **1999 is matched to the 2011 census.** Calibrating only the average left 10 in 100 women without children in 1999. The census gives 14 for the same birth years, and F05 already uses it. Each birth year (1948–1959) now takes the census's split into none, one, two and three or more (`match_family_sizes`). This is the rule of §5.1: up to 1966, the census.
+- **Effect.** Children had in 1999 go from 2.01 to 1.99, children wanted from 2.41 to 2.40, and the **Gap** from 0.40 to 0.41. The unadjusted survey gives 2.18, 2.50 and 0.32.
+- **Check.** The register, which is not used to build it, gives 2.00 children against 1.99 (HFD's cohort fertility to mid-1999). Children born after 1999 are in the census count, but almost no woman of these ages had any.
+- **Weights.** The adjustment changes the weight of each woman, so it also moves the family sizes she wanted.
+- **Margins.** From one survey to the next, changes in the sizes of less than 2–3 points can be down to the samples (95%, from the effective number of women).
 
 ## 8. Women born abroad (F1–F5)
 

@@ -3,9 +3,10 @@
 # Desired number of children (1999, 2018, 2025 as one series; 1985 as a
 # separate marker), the Gap at 40+ (desired minus children born), the outlook
 # under 40 (desired minus children so far plus children intended) and the
-# reasons women give. Children counts in the 1999 and 2018 surveys are
-# calibrated to the register for Spain-born women (ADR 0002, amended), because
-# the 1999 survey overstates and the 2018 survey understates them.
+# reasons women give. Children counts in the surveys are adjusted for Spain-born
+# women with the same sources as the family sizes (ADR 0002, amended): the 1999
+# survey, which overstates them, to the 2011 census; the 2018 and 2025 surveys,
+# which understate them, to the register.
 
 AGE_18_49 <- 18:49
 
@@ -27,7 +28,7 @@ desired_trend <- function(ef85, ef99, ef18, ef25) {
         one(ef18, "desired", 2018L, TRUE), one(ef25, "desired", 2025L, TRUE))[]
 }
 
-# Register target for the 1999 survey (women born 1950-1959, aged 40-49):
+# Register check for the 1999 survey (women born 1950-1959, aged 40-49):
 # HFD cohort fertility cumulated to mid-1999. Spain-born and all women differ
 # little for these birth years.
 register_target_1999 <- function(hfd_zip, years = 1940:1959) {
@@ -49,6 +50,43 @@ calibrate_by_year <- function(w, target) {
   w[]
 }
 
+# Weights for Spain-born women that reproduce a known split of each birth year
+# into none, one, two and three or more children. Used for the 1999 survey,
+# whose women (born 1948-1959) are in the 2011 census: the survey misses women
+# without children (8 in 100, against 14 in the census), and matching the mean
+# alone leaves them at 10. Almost none of these women had a child after 1999.
+match_family_sizes <- function(w, sizes) {
+  w <- data.table::copy(w)[, weight_cal := NA_real_]
+  for (y in intersect(unique(w$birth_year), sizes$birth_year)) {
+    idx <- which(w$birth_year == y & w$born_abroad %in% FALSE & !is.na(w$children))
+    size <- pmin(w$children[idx], 3L)
+    target <- unlist(sizes[birth_year == y, .(none, one, two, three_plus)])
+    have <- vapply(0:3, function(k) sum(w$weight[idx][size == k]), numeric(1)) / sum(w$weight[idx])
+    if (all(have > 0)) w$weight_cal[idx] <- w$weight[idx] * (target / have)[size + 1L]
+  }
+  w[]
+}
+
+# Check: mean children of the matched 1999 survey against the register, which is
+# not used to build it. Women aged 40-49 in 1999, weighted as in the survey.
+children_1999 <- function(ef99c, target) {
+  a <- merge(ef99c[age %in% 40:49 & !is.na(weight_cal)], target, by = "birth_year")
+  out <- a[, .(women = .N, unadjusted = sum(weight * children) / sum(weight), matched = sum(weight_cal * children) / sum(weight_cal),
+               register = sum(weight_cal * ccf) / sum(weight_cal))]
+  stopifnot(abs(out$matched - out$register) < 0.05)
+  out[]
+}
+
+# Split of a number of children into none, one, two, and three or more.
+size_shares <- function(x, w) vapply(0:3, function(k) sum(w * (pmin(x, 3L) == k)) / sum(w), numeric(1))
+
+# How far a change in the wanted sizes between two surveys can be down to their
+# samples (95%), from the effective number of women in each.
+change_margin <- function(a, b) {
+  pa <- unlist(a$wanted_sizes); pb <- unlist(b$wanted_sizes)
+  1.96 * sqrt(pa * (1 - pa) / a$effective + pb * (1 - pb) / b$effective)
+}
+
 gap_summary <- function(d, wcol) {
   d <- d[!is.na(desired) & !is.na(children)]
   w <- d[[wcol]]
@@ -56,7 +94,9 @@ gap_summary <- function(d, wcol) {
                          mean_children = sum(w * d$children) / sum(w),
                          fewer = sum(w * (d$children < d$desired)) / sum(w),
                          same = sum(w * (d$children == d$desired)) / sum(w),
-                         more = sum(w * (d$children > d$desired)) / sum(w))[, gap := mean_desired - mean_children][]
+                         more = sum(w * (d$children > d$desired)) / sum(w),
+                         wanted_sizes = list(size_shares(d$desired, w)), have_sizes = list(size_shares(d$children, w)),
+                         effective = sum(w)^2 / sum(w^2))[, gap := mean_desired - mean_children][]
 }
 
 # Gap at 40-49 by survey: all women unadjusted (Observed), and Spain-born

@@ -158,7 +158,8 @@ h3 { font-size: clamp(30px, 4.3vw, 50px); line-height: 1.06; letter-spacing: -.0
 .points li { position: relative; padding-left: 22px; }
 .points li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 .callout { max-width: 80ch; margin: 22px 0 26px; padding: 16px 20px 18px; background: var(--panel); border-left: 5px solid var(--fine); }
-.callout-title { font: 600 22px/1.25 var(--display); margin-bottom: 6px; }
+.callout-title { font: 600 22px/1.25 var(--display); margin-bottom: 6px; max-width: none; }
+h3.callout-title { font-size: clamp(24px, 2.6vw, 30px); margin-bottom: 8px; }
 .callout p + p { margin-top: .6em; }
 .callout + .why { margin-top: -12px; }
 .callout .callout-title + p { margin-top: 0; }
@@ -341,6 +342,9 @@ input[type="range"]:not(.vh) { flex: 1 1 220px; min-width: 0; height: 44px; marg
 .keys.steps i { width: 16px; height: 14px; border-radius: 2px; }
 
 /* Wanted and had */
+[data-chart="f10"] .plot { max-width: 820px; margin-top: 16px; }
+.name.small { font-size: 13px; }
+.tick.beside { fill: var(--ink); font-weight: 600; }
 .size { fill: var(--k); }
 .gap-bar { fill: var(--muted); opacity: .45; }
 .before-mark { stroke: var(--muted); stroke-width: 3; } .before-mark.ring { stroke: var(--bg); stroke-width: 7; }

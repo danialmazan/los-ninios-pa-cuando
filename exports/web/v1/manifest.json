@@ -74,10 +74,10 @@
     },
     {
       "path": "figures/f10.json",
-      "bytes": 2442,
-      "gzip": 1025,
+      "bytes": 2495,
+      "gzip": 966,
       "budget_gzip": 153600,
-      "sha256": "e8c648d75ad6a6dd7a79ac7e1f62a45e6c9b806940dad8e225eeb55dd4db4f62"
+      "sha256": "8629d7ce4b264a58516d010a7ac29d708656169d91ee7c951577118da8a6ad09"
     },
     {
       "path": "figures/f12.json",
@@ -89,16 +89,16 @@
     {
       "path": "meta/methods.json",
       "bytes": 5112,
-      "gzip": 1313,
+      "gzip": 1312,
       "budget_gzip": 153600,
-      "sha256": "aac048f1456edece09530d50f22fc6a8d25fb8f2f232c4a1ffa9cb2d4ab892cb"
+      "sha256": "4b395a61fa1c85f71db6401677ed72ebbfe609adbc4de4b15bdbd2373d36fd03"
     },
     {
       "path": "meta/tokens.json",
-      "bytes": 17291,
-      "gzip": 2145,
+      "bytes": 18125,
+      "gzip": 2274,
       "budget_gzip": 153600,
-      "sha256": "6dfaffce0ff22f3fc3d20462d36caa0762c9b0f49e99b9c6c274b992409fd800"
+      "sha256": "ee3a79d6b9aacce5364ffe76f30c55851edd476f869ccaaea42c68ff129c4a46"
     }
   ]
 }

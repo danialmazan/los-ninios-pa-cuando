@@ -20,7 +20,7 @@ tok <- function(id, value, unit = c("number", "percent", "children", "years", "y
 }
 
 REPLACEMENT <- 2.1
-BASE_BORN <- 1970L # women compared with those born in 1940: a round year, and one in both surveys
+BASE_BORN <- 1980L # women compared with those born in 1940: a round year, and the last one with family sizes
 BASE_YEAR <- 1980L # the last year at replacement level, and a round one (docs/DECISIONS.md, Years)
 
 build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percentiles, f04_timing,
@@ -69,7 +69,7 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("below_replacement_since", lr[tfr >= REPLACEMENT, max(year)] + 1L, "year", source = "f01_long_run (INE 1407)"),
     tok("boys_per_100_girls", boys_per_100, "number", 0L, "boys_per_100 (INE, birth microdata)"),
     tok("mothers_ccf_1940", mothers(1940L), "children", 2L, "family_sizes (census 1991)"),
-    tok("mothers_ccf_1970", mothers(BASE_BORN), "children", 2L, "family_sizes (2018 and 2025 surveys, calibrated)", "modelled"),
+    tok("mothers_ccf_1980", mothers(BASE_BORN), "children", 2L, "family_sizes (2025 survey, calibrated)", "modelled"),
     tok("share_40plus_latest", f03_tails[year == last, over40], "percent", 1L, "f03_tails"),
     tok("share_40plus_1980", f03_tails[year == 1980L, over40], "percent", 1L, "f03_tails"),
     tok("share_under20_latest", f03_tails[year == last, under20], "percent", 1L, "f03_tails"),
@@ -83,13 +83,13 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("childless_1967_1973_low", fs[birth_year %in% 1967:1973, min(none)], "percent", 0L, "family_sizes (2018 and 2025 surveys, calibrated)", "modelled"),
     tok("childless_1967_1973_high", fs[birth_year %in% 1967:1973, max(none)], "percent", 0L, "family_sizes (2018 and 2025 surveys, calibrated)", "modelled"),
     tok("three_plus_1940", lvl(1940L, "three_plus"), "percent", 0L, "family_sizes (census 1991)"),
-    tok("three_plus_1970", lvl(BASE_BORN, "three_plus"), "percent", 0L, "family_sizes (2018 and 2025 surveys, calibrated)", "modelled"),
+    tok("three_plus_1980", lvl(BASE_BORN, "three_plus"), "percent", 0L, "family_sizes (2025 survey, calibrated)", "modelled"),
     tok("three_plus_1973", lvl(1973L, "three_plus"), "percent", 0L, "family_sizes (2018 and 2025 surveys, calibrated)", "modelled"),
     tok("ccf_1940", lvl(1940L, "ccf"), "children", 2L, "family_sizes (census 1991)"),
-    tok("ccf_1970", lvl(BASE_BORN, "ccf"), "children", 2L, "family_sizes (2018 and 2025 surveys, calibrated)", "modelled"),
-    tok("ccf_drop_1940_1970", -nf$change, "children", 2L, "none_fewer_pairs", "modelled"),
-    tok("none_share_1940_1970", nf$none / nf$change, "percent", 0L, "none_fewer_pairs", "modelled"),
-    tok("fewer_share_1940_1970", nf$fewer / nf$change, "percent", 0L, "none_fewer_pairs", "modelled"),
+    tok("ccf_1980", lvl(BASE_BORN, "ccf"), "children", 2L, "family_sizes (2025 survey, calibrated)", "modelled"),
+    tok("ccf_drop_1940_1980", -nf$change, "children", 2L, "none_fewer_pairs", "modelled"),
+    tok("none_share_1940_1980", nf$none / nf$change, "percent", 0L, "none_fewer_pairs", "modelled"),
+    tok("fewer_share_1940_1980", nf$fewer / nf$change, "percent", 0L, "none_fewer_pairs", "modelled"),
     tok("high_edu_1941_1945", ep[group == "1941-1945" & edu3 == "high", share], "percent", 0L, "f08_pooled (census 1991)"),
     tok("high_edu_1974_1980", ep[group == "1974-1980" & edu3 == "high", share], "percent", 0L, "f08_pooled (2018 and 2025 surveys, calibrated)", "modelled"),
     tok("childless_rise_edu_mix", ed[measure == "none", mix], "percent", 0L, "f08_split", "modelled"),
@@ -102,7 +102,12 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     tok("tfr_born_abroad_2007", ct[year == 2007L, tfr_born_abroad], "children", 2L, "f09_contribution"),
     tok("desired_1999", des[survey == 1999L, mean_desired], "children", 2L, "f10_desired"),
     tok("desired_2025", des[survey == 2025L, mean_desired], "children", 2L, "f10_desired"),
-    tok("gap40_1999", g99$gap, "children", 2L, "f10_gap40 (calibrated)", "modelled"),
+    tok("gap40_1999", g99$gap, "children", 2L, "f10_gap40 (1999 survey, matched to census 2011)", "modelled"),
+    # Spain-born women aged 40-49, as in the figure.
+    tok("wanted40_1999", g99$mean_desired, "children", 2L, "f10_gap40 (1999 survey, matched to census 2011)", "modelled"),
+    tok("have40_1999", g99$mean_children, "children", 2L, "f10_gap40 (1999 survey, matched to census 2011)", "modelled"),
+    tok("wanted40_latest", g25$mean_desired, "children", 2L, "f10_gap40 (calibrated)", "modelled"),
+    tok("have40_latest", g25$mean_children, "children", 2L, "f10_gap40 (calibrated)", "modelled"),
     tok("gap40_2018", g18$gap, "children", 2L, "f10_gap40 (calibrated)", "modelled"),
     tok("fewer_than_wanted_40_2018", g18$fewer, "percent", 0L, "f10_gap40 (calibrated)", "modelled"),
     tok("regions_tfr_max", f12_regions[year == last & ccaa_code %in% 1:17, max(tfr)], "children", 2L, "f12_regions (INE 1441)"),
@@ -118,8 +123,9 @@ build_tokens <- function(f01_long_run, period, f02_split, f03_tails, f03_percent
     # The year in which having children later took most away from children per woman.
     tok("later_max_year", band[which.min(later_low), year], "year", source = "f04_timing", status = "modelled"),
     tok("later_max", band[, max(-later_low)], "children", 2L, "f04_timing", "modelled"),
-    tok("childless_1970", lvl(BASE_BORN, "none"), "percent", 0L, "family_sizes (2018 and 2025 surveys, calibrated)", "modelled"),
-    tok("two_1970", lvl(BASE_BORN, "two"), "percent", 0L, "family_sizes (2018 and 2025 surveys, calibrated)", "modelled"),
+    tok("childless_1980", lvl(BASE_BORN, "none"), "percent", 0L, "family_sizes (2025 survey, calibrated)", "modelled"),
+    # The pages drawn for a hundred women (42.45 rounds to 42, but the four sizes only reach 100 with 43).
+    tok("two_1980", to_100(unlist(fs[birth_year == BASE_BORN, .(none, one, two, three_plus)]))[[3L]] / 100, "percent", 0L, "family_sizes (2025 survey, calibrated), as drawn in f05", "modelled"),
     # The oldest and the youngest birth years followed to 35.
     tok("born_35_first", at35[1, birth_year], "year", source = "f07_childless", status = "modelled"),
     tok("born_35_last", at35[.N, birth_year], "year", source = "f07_childless", status = "modelled"),

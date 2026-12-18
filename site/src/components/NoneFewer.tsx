@@ -7,7 +7,7 @@ import { Plot, XYears, YAxis, band, halfWidth, path } from "./chart";
 import { ChartMenu } from "./ChartMenu";
 import { FigureHead, Hatch, Select, useHatchId, useYearOptions, Waiting } from "./figure";
 
-const ID = "menos-o-ninguno-parte", FROM = 1940, TO = 1970;
+const ID = "menos-o-ninguno-parte", FROM = 1940, TO = 1980;
 
 /** F06: how much of the change between two birth years comes from mothers' children, and how much from women with none. */
 export function NoneFewer() {

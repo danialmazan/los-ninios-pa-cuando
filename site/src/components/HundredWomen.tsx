@@ -9,8 +9,8 @@ import { ChartMenu } from "./ChartMenu";
 import { FigureHead, Fold, Hatch, HatchKey, PlayButton, useHatchId, Waiting } from "./figure";
 import { Page } from "./Page";
 
-/** The years in the headline (docs/DECISIONS.md, Years). The data go on to 1980. */
-const ID = "cien-mujeres", FROM = 1940, TO = 1970;
+/** The years in the headline (docs/DECISIONS.md, Years to compare). */
+const ID = "cien-mujeres", FROM = 1940, TO = 1980;
 /** Family sizes are drawn from the largest to none. */
 const DOWN = [3, 2, 1, 0] as const;
 

@@ -246,22 +246,27 @@ figure_f12 <- function(regions, sources) {
 # and why those who have fewer say they do. Housing and preference are too few
 # to show on their own, so they count under "other".
 F10_REASONS <- c(health = "Health and age", worklife = "Work-life", money = "Money", partner = "Partner", later = "Still intends", other = "Other")
-figure_f10 <- function(desired, gap40, reasons, sources) {
-  d <- desired[comparable == TRUE][order(survey)]
+# Spain-born women aged 40-49 in each survey: the children they want and the
+# ones they have, by family size and on average.
+figure_f10 <- function(gap40, reasons, sources) {
   g <- gap40[women_group == "spain_born" & version == "calibrated"][order(survey)]
   r <- data.table::copy(reasons)[category %in% c("Housing", "Preference"), category := "Other"][, .(share = sum(share)), by = .(survey, category)]
-  stopifnot(identical(d$survey, g$survey), all(r$category %in% F10_REASONS))
+  stopifnot(identical(g$survey, c(1999L, 2018L, 2025L)), all(r$category %in% F10_REASONS))
+  sizes <- function(v) lapply(g[[v]], function(x) round(100 * x, 2))
+  margin <- vapply(2:3, function(i) change_margin(g[i - 1L], g[i]), numeric(4))
   # Two decimals, so that the whole numbers on the chart round the same as the text.
   share <- function(y) round(100 * r[survey == y][match(F10_REASONS, category), share], 2)
   list(
-    id = "f10", tier = NA, units = list(wanted = "children per woman", sizes = "percent of women", reasons = "percent of women"),
-    year = d$survey,
-    sizes = lapply(rows(d[, .(none, one, two, three_plus)]), function(v) round(100 * v, 1)), mean = round(d$mean_desired, 2),
-    # At 40-49: Spain-born women, children adjusted to the register.
-    gap = list(wanted = round(g$mean_desired, 2), have = round(g$mean_children, 2), gap = round(g$gap, 2), kind = g$status,
-               fewer = round(100 * g$fewer, 1)),
+    id = "f10", tier = NA, units = list(mean = "children per woman", sizes = "percent of women", gap = "children per woman", reasons = "percent of women"),
+    year = g$survey, kind = g$status,
+    wanted = list(sizes = sizes("wanted_sizes"), mean = round(g$mean_desired, 4)),
+    have = list(sizes = sizes("have_sizes"), mean = round(g$mean_children, 4)),
+    gap = round(g$gap, 4),
+    # Changes between surveys smaller than this can be down to the samples (95%):
+    # the smallest and the largest margin, in points.
+    margin = round(100 * range(margin), 1),
     reasons = list(id = names(F10_REASONS), before = share(2018L), latest = share(2025L)),
-    provenance = list(sources = sources, caveats = c("survey_calibrated_to_register", "reported_reasons_not_effects"))
+    provenance = list(sources = sources, caveats = c("survey_1999_matched_to_census_2011", "surveys_2018_2025_calibrated_to_register", "reported_reasons_not_effects"))
   )
 }
 

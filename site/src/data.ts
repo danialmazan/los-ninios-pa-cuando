@@ -46,10 +46,11 @@ export interface F09 {
 /** Code 0 is the whole of Spain; the rest are INE's region codes. Each measure is [code][year]. */
 export interface F12 { year: number[]; code: number[]; tfr: number[][]; mab: number[][]; abroad: (number | null)[][]; provenance: Provenance }
 
-/** Wanted family sizes (none to three or more, out of 100) and, at 40-49, children wanted and had. */
+/** Children wanted or had in each survey: family sizes (none to three or more, out of 100) and the average. */
+export interface Family { sizes: Sizes[]; mean: number[] }
+/** Women aged 40-49 in each survey. `margin`: the smallest and largest change, in points, that can be down to the samples. */
 export interface F10 {
-  year: number[]; sizes: Sizes[]; mean: number[];
-  gap: { wanted: number[]; have: number[]; gap: number[]; kind: Kind[]; fewer: (number | null)[] };
+  year: number[]; kind: Kind[]; wanted: Family; have: Family; gap: number[]; margin: [number, number];
   reasons: { id: string[]; before: number[]; latest: number[] }; provenance: Provenance;
 }
 /** children[i][j]: children per woman so far, at age first_age + j, for women born in year[i]. */

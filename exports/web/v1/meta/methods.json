@@ -61,7 +61,7 @@
         "https://www.ine.es/ftp/microdatos/censopv/cen11/Microdatos_personas_nacional.zip",
         "https://www.ine.es/ftp/microdatos/censopv/cen91_p/cen91_per_2.zip"
       ],
-      "figures": ["f05", "f06", "f07", "f08"]
+      "figures": ["f05", "f06", "f07", "f08", "f10"]
     },
     {
       "group": "ef_microdata",
@@ -102,7 +102,7 @@
       "urls": [
         "https://www.humanfertility.org/File/Download/Files/zip/HFD.zip"
       ],
-      "figures": ["f01", "f04", "f10"]
+      "figures": ["f01", "f04"]
     },
     {
       "group": "hfd_stff",

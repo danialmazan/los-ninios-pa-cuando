@@ -34,3 +34,12 @@ F07 (still childless at each age) used the 2018 survey's birth histories, which 
 - **What it rests on:** that registers over-report first births among women born after 1979 about as much as among those born 1974–79. Without any correction, 50.7% of women born in 1990 had no children at 35; with it, 52.1%. "About half" holds either way.
 
 Rejected: waiting for the 2025 survey microdata (it will be a check on this series, with a few hundred women per birth year, not a replacement), and INE's 2025 tables (five-year age groups only).
+
+## Amendment, 18 December 2026: the 1999 survey's family sizes, matched to the 2011 census
+
+F10 now shows the family sizes women aged 40–49 want and have, not only the averages. For 1999 the survey was calibrated on the average alone, which left 10 in 100 women without children; the 2011 census gives 14 for the same birth years, and F05 shows the census.
+
+- **What changes:** in F10, the 1999 survey's weights reproduce the census's split of each birth year (1948–1959) into none, one, two and three or more. The **Gap** in 1999 goes from 0.40 to 0.41.
+- **What stays:** the 2018 and 2025 surveys are still calibrated to the register's average, as there is no later census with this question. The 1999 survey is still not used for levels.
+
+Rejected: showing the calibrated 1999 survey as it was, with a note. The same page would have given two childlessness figures, 4 points apart, for the same women.

@@ -147,7 +147,8 @@ list(
 
   # F10: wanted vs had ------------------------------------------------------
   tar_target(target_1999, register_target_1999(hfd_zip)),
-  tar_target(ef99_cal, calibrate_by_year(ef99_women, target_1999)),
+  tar_target(ef99_cal, match_family_sizes(ef99_women, family_sizes[role == "level" & source == "census_2011"])),
+  tar_target(check_1999, children_1999(ef99_cal, target_1999)),
   tar_target(ef18_cal, calibrate_by_year(ef18_women, target_2018_all)),
   tar_target(ef25_cal, calibrate_by_year(ef25_women, target_2025_all)),
   tar_target(f10_desired, desired_trend(ef85_women, ef99_women, ef18_women, ef25_women)),
@@ -204,8 +205,8 @@ list(
     provenance(c("^mnp/nacim_", "^ine/t56937", "^ine/t56938"), lock_file, sources_file))), format = "file"),
   tar_target(fig_f12, write_figure(figure_f12(f12_regions,
     provenance(c("^ine/t1441", "^ine/t1580", "^mnp/nacim_"), lock_file, sources_file))), format = "file"),
-  tar_target(fig_f10, write_figure(figure_f10(f10_desired, f10_gap40, f10_reasons,
-    provenance(c("datos_fecun_99", "^ef/Mujeres_Individual", "^ef2025/Mujeres_Individual", "^mnp/nacim_", "^ine/t56934", "^hfd/HFD"), lock_file, sources_file))), format = "file"),
+  tar_target(fig_f10, write_figure(figure_f10(f10_gap40, f10_reasons,
+    provenance(c("datos_fecun_99", "cen11_personas_nacional", "^ef/Mujeres_Individual", "^ef2025/Mujeres_Individual", "^mnp/nacim_", "^ine/t56934"), lock_file, sources_file))), format = "file"),
   tar_target(fig_born, write_figure(figure_born(cohort_cum,
     provenance(c("^mnp/nacim_", "^ine/t56934", "^ine/t56938"), lock_file, sources_file))), format = "file"),
   tar_target(methods_json, write_methods(methods_page(gates, check_calibration, f07_check, f07_factors, family_sizes,

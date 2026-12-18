@@ -55,14 +55,14 @@ test("the seal goes through the years and comes back to the latest", async ({ pa
 test("100 women: buttons, keyboard and URL", async ({ page }) => {
   await page.goto("./");
   expect(await counts(page)).toEqual([3, 2, 1, 0].map((k) => women(1940)[k]));
-  await page.locator(".pick").getByRole("button", { name: "1970" }).click();
-  expect(await counts(page)).toEqual([3, 2, 1, 0].map((k) => women(1970)[k]));
-  expect(await drawn(page)).toEqual([3, 2, 1, 0].map((k) => women(1970)[k]));
+  await page.locator(".pick").getByRole("button", { name: "1980" }).click();
+  expect(await counts(page)).toEqual([3, 2, 1, 0].map((k) => women(1980)[k]));
+  expect(await drawn(page)).toEqual([3, 2, 1, 0].map((k) => women(1980)[k]));
   await expect(page.locator(".state")).toContainText("Modelizado");
-  await expect(page).toHaveURL(/nacidas=1970/);
+  await expect(page).toHaveURL(/nacidas=1980/);
   await page.locator(".timeline input").focus();
   await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(".born-in .year")).toHaveText("1969");
+  await expect(page.locator(".born-in .year")).toHaveText("1979");
 });
 
 test("100 women: dragging never goes into the years without data", async ({ page }) => {
@@ -146,6 +146,7 @@ test("births split: from 1980, from another year and from the reader's", async (
 test("timing: three steps", async ({ page }) => {
   await page.goto("./");
   const fig = page.locator("#efecto-del-retraso");
+  await expect(fig.getByRole("heading")).toHaveText("¿Por qué tener los hijos más tarde baja la cifra de cada año?"); // the explanation opens the figure
   await expect(fig.locator(".later-gap")).toHaveCount(1);
   await fig.getByRole("radio", { name: "1. La cifra" }).check();
   await expect(fig.locator(".later-gap, .later-band")).toHaveCount(0);
@@ -155,10 +156,10 @@ test("timing: three steps", async ({ page }) => {
 test("none or fewer: the split matches the headline and follows the years chosen", async ({ page }) => {
   await page.goto("./");
   const fig = page.locator("#menos-o-ninguno-parte"), chart = fig.locator(".plot svg");
-  await expect(fig.locator(".points li")).toHaveText([/1,90 de media, frente a 2,95/, /22 de cada 100, frente a 12/]);
-  await expect(fig.locator(".step")).toHaveText("Las nacidas en 1970 tuvieron, de media, 1,12 hijos menos que las nacidas en 1940.");
-  await expect(fig.locator(".inside")).toHaveText(["−0,89", "−0,24"]);
-  await expect(chart).toHaveAttribute("aria-label", /menos hijos: −0,89 \(79\s%\)\. Hay más mujeres sin hijos: −0,24 \(21\s%\)/);
+  await expect(fig.locator(".points li")).toHaveText([/1,76 de media, frente a 2,95/, /22 de cada 100, frente a 12/]);
+  await expect(fig.locator(".step")).toHaveText("Las nacidas en 1980 tuvieron, de media, 1,23 hijos menos que las nacidas en 1940.");
+  await expect(fig.locator(".inside")).toHaveText(["−1,00", "−0,23"]);
+  await expect(chart).toHaveAttribute("aria-label", /menos hijos: −1,00 \(81\s%\)\. Hay más mujeres sin hijos: −0,23 \(19\s%\)/);
   const [from, to] = [fig.getByRole("combobox").nth(0), fig.getByRole("combobox").nth(1)];
   await from.selectOption("1960"); await to.selectOption("1965");
   await expect(fig.locator(".step")).toContainText("nacidas en 1965");
@@ -244,16 +245,30 @@ test("regions: Madrid first, then any tile by click or with the arrow keys, and 
   await expect(fig.locator("input[type=range]")).toHaveAttribute("min", "2007");
 });
 
-test("wanted: three views", async ({ page }) => {
+test("wanted and had: the three surveys, the changes between them, and the reasons folded below", async ({ page }) => {
   await page.goto("./");
-  const fig = page.locator("#hijos-deseados"), chart = fig.locator(".plot svg");
-  await expect(chart).toHaveAttribute("aria-label", /1999: Ninguno, 12; Uno, 10; Dos, 49; Tres o más, 30\. 2,10 de media/);
-  await fig.getByRole("radio", { name: "Tienen" }).check();
-  await expect(chart).toHaveAttribute("aria-label", /2025: querían 1,98, tienen 1,35/);
-  await expect(fig).not.toContainText("provisional");
-  await fig.getByRole("radio", { name: "Razones" }).check();
-  await expect(page).toHaveURL(/deseo=razones/);
-  await expect(chart).toHaveAttribute("aria-label", /^Salud y edad: 31, 2025; 30, 2018\. Trabajo y conciliación: 30, 2025; 28, 2018/);
+  const fig = page.locator("#hijos-deseados"), chart = fig.locator(".plot svg").first();
+  await expect(chart).toHaveAttribute("aria-label", /^1999\. Quieren: ninguno, 6; uno, 9; dos, 46; tres o más, 39; 2,40 de media\. Tienen: ninguno, 14; uno, 14; dos, 44; tres o más, 28; 1,99 de media\. Diferencia: 0,41\. 2018\..* 2025\..*1,98 de media\..*1,35 de media\. Diferencia: 0,63\.$/);
+  await expect(chart.locator(".group")).toHaveCount(3);
+  await expect(chart.locator(".group .size")).toHaveCount(24); // four sizes, wanted and had, in three surveys
+  await fig.getByRole("radio", { name: "Cambio desde la anterior" }).check();
+  await expect(page).toHaveURL(/deseo=cambios/);
+  await expect(chart).toHaveAttribute("aria-label", /^De 1999 a 2018\. Quieren: ninguno, \+2; uno, \+5; dos, \+5; tres o más, −12; −0,34 de media\. Tienen: ninguno, \+9; uno, \+8; dos, \+0,4; tres o más, −18; −0,56 de media\. Diferencia: \+0,22\. De 2018 a 2025\./);
+  await expect(chart.locator(".group")).toHaveCount(2);
+  // Nothing sticks out of the chart, and the thin blocks' numbers don't touch each other.
+  const frame = (await chart.boundingBox())!, texts = await chart.locator("text").evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((b) => [b.left, b.right]));
+  for (const [left, right] of texts) { expect(left).toBeGreaterThan(frame.x - 2); expect(right).toBeLessThan(frame.x + frame.width + 2); }
+  const names = async () => { const r = await chart.locator(".group .name").evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((b) => [b.left, b.right])); r.forEach(([left], i) => { if (i) expect(left, "Quieren and Tienen apart").toBeGreaterThan(r[i - 1][1] + 2); }); };
+  await names();
+  await fig.getByRole("radio", { name: "Cada encuesta" }).check(); await names();
+  await fig.getByRole("radio", { name: "Cambio desde la anterior" }).check();
+  await fig.getByRole("button", { name: "Ver tabla" }).first().click();
+  await expect(fig.locator("tbody tr").first()).toHaveText("De 1999 a 2018Quieren+1,6+5,1+5,2−11,9−0,34Modelizado");
+  const reasons = fig.locator("details svg.chart-svg");
+  await expect(reasons).toBeHidden();
+  await fig.getByText("¿Por qué tienen menos hijos de los que querían?").click();
+  await expect(reasons).toBeVisible();
+  await expect(reasons).toHaveAttribute("aria-label", /^Salud y edad: 31, 2025; 30, 2018\. Trabajo y conciliación: 30, 2025; 28, 2018/);
 });
 
 test("the card: an example first, then the reader's year, and what isn't known", async ({ page }) => {
@@ -264,7 +279,7 @@ test("the card: an example first, then the reader's year, and what isn't known",
   await box.fill("1940");
   await expect(birthYear(page)).toHaveValue("1940");
   await expect(card).toContainText("Tu año");
-  await expect(card).toHaveAttribute("aria-label", /al final de su etapa fértil: 49 tres o más, 29 dos, 10 uno, 12 ninguno; hijos por mujer, 2,61\. Nacidas en 1970: 22 sin hijos/);
+  await expect(card).toHaveAttribute("aria-label", /al final de su etapa fértil: 49 tres o más, 29 dos, 10 uno, 12 ninguno; hijos por mujer, 2,61\. Nacidas en 1980: 22 sin hijos/);
   await expect(card.locator("g > .page")).toHaveCount(104); // a hundred women and the key
   await box.fill("2008");
   await expect(card).toContainText("Aún es pronto para contar sus hijos");
@@ -321,7 +336,8 @@ test("the menu opens, marks the current chapter, goes to another and closes", as
 test("every figure can be saved as an image and as data", async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(navigator, "canShare", { value: undefined }); });
   await page.goto("./");
-  await expect(page.locator(".chart-menu")).toHaveCount(12);
+  await expect(page.locator(".chart-menu")).toHaveCount(13);
+  await page.locator("#hijos-deseados summary").click(); // the reasons are folded
   for (const menu of await page.locator(".chart-menu").all()) {
     const png = page.waitForEvent("download"); await menu.getByRole("button", { name: "Compartir" }).click();
     expect(readFileSync(await (await png).path()).length).toBeGreaterThan(30_000);

@@ -13,7 +13,7 @@ import { sealStrokes } from "./Seal";
 
 const ID = "tu-ficha", EXAMPLE = 1990;
 /** The years in the texts (docs/DECISIONS.md, Years to compare). */
-const OLD = 1940, NEW = 1970, REGISTER = 1960;
+const OLD = 1940, NEW = 1980, REGISTER = 1960;
 
 interface Files { f01: F01; f03: F03; f05: F05; f07: F07; born: Born }
 /** Everything the card says about one birth year. Values it doesn't have are null and shown as missing. */

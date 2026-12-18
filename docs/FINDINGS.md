@@ -106,3 +106,10 @@ The sections above keep the figures signed off in December; these replace them.
 - **F10, gap at 40–49:** 0.63 in 2025, not 0.51. The provisional table counted partners' children. The gap is the same as in 2018 (0.63), and 44% have fewer children than they wanted (42% in 2018).
 - **F10, reasons:** health and age 31%, work–life 30%, partner 16%, money 13%. Partner passes money because answers such as "my partner didn't want to" were inside "other" in INE's table. In 2018 the order was health and age 30%, work–life 28%, money 19%, partner 13%.
 - **Surprise 2 is settled.** Most of the rise in childlessness at 35–39 is real. Among women born in Spain the register series goes from 34% in 2018 to 43% at the end of 2025, and the calibrated surveys from 32% to 41%: about 9 points, against 12 in INE's table (28% to 40%).
+
+## Changes with the comparison of 1940 and 1980 (18 December 2026)
+
+- **F05 and F06** now compare women born in 1940 and in 1980. Born 1980: 22% had none, 27% one, 42% two, 8% three or more; 1.38 children on average, and 1.76 for each mother. **Fewer** is 81% of the change and **None** 19%.
+- **Two figures for women born in 1980.** The calibrated 2025 survey (F05, F06) gives 22% without children, and the register (F07) 24% at 45. The survey has 315 women born that year, so its margin is about 5 points. F07's note says so.
+- **F10** compares the children wanted and had by the same women, Spain-born and aged 40–49. Wanted: 2.40 in 1999, 2.06 in 2018, 1.98 in 2025. Had: 1.99, 1.43 and 1.35. **Gap**: 0.41, 0.63 and 0.63 (it was 0.40 in 1999, see ADR 0002).
+- **Most of the change came between 1999 and 2018.** Women with three or more went from 28 to 10 in 100, and those wanting three or more from 39 to 27. Between 2018 and 2025 wanted and had both fell by 0.08, so the **Gap** stayed the same.

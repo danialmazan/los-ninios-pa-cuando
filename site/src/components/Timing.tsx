@@ -19,8 +19,8 @@ export function Timing() {
   const { data, failed } = useFigure<F04>("f04");
   return (
     <article className="figure" id={ID} data-chart="f04">
-      <FigureHead title={t.title} dek={t.dek} explains={[0]} />
-      <Callout title={t.whyTitle} text={t.why} />
+      <Callout title={t.whyTitle} text={t.why} heads />
+      <FigureHead dek={t.dek} explains={[0]} />
       {data ? <Body data={data} /> : <Waiting failed={failed} />}
     </article>
   );
@@ -44,7 +44,7 @@ function Body({ data }: { data: F04 }) {
       </ul>}
       <p className="source"><strong>{all.tier.component}. {all.kind.modelled}.</strong> {t.note} {all.source}: {t.source}</p>
       <ChartMenu file="efecto-del-retraso" csv={csv} table={table}
-        meta={{ title: fill(t.title, lang), subtitle: t.axis, source: `${all.tier.component}. ${all.kind.modelled}. ${all.source}: ${t.source}`, section: ID,
+        meta={{ title: fill(t.whyTitle, lang), subtitle: t.axis, source: `${all.tier.component}. ${all.kind.modelled}. ${all.source}: ${t.source}`, section: ID,
           legend: +step > 1 ? [{ label: t.official, color: "var(--ink)" }, { label: t.band, color: "var(--later)" }] : undefined }} />
     </>
   );

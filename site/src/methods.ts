@@ -77,8 +77,9 @@ const es: MethodsText = {
       "Los hijos por mujer y la edad media son los oficiales del INE. El porcentaje de nacimientos de madre nacida en el extranjero lo calculamos con los microdatos, según dónde vive la madre.",
     ] },
     { id: "querer", title: "Querer y tener", blocks: [
-      "La encuesta pregunta cuántos hijos les gustaría o les habría gustado tener. La pregunta es comparable en 1999, 2018 y 2025; en 1985 fue otra, y no la usamos. Son mujeres de 18 a 49 años.",
-      "La diferencia entre querer y tener se mide entre los 40 y los 49 años, en mujeres nacidas en España y con los hijos ajustados al registro, igual en las tres encuestas.",
+      "La encuesta pregunta cuántos hijos les gustaría o les habría gustado tener. La pregunta es comparable en 1999, 2018 y 2025; en 1985 fue otra, y no la usamos.",
+      "Comparamos los hijos que quieren y los que tienen las mujeres de 40 a 49 años nacidas en España. Los que tienen los ajustamos en las tres encuestas. La de 1999 recoge muy pocas mujeres sin hijos, así que la ajustamos al censo de 2011, que incluye los mismos años de nacimiento. Las de 2018 y 2025, al registro.",
+      "El ajuste da más peso a unas mujeres que a otras, así que también cambia un poco la media de los hijos que quieren.",
       "Los motivos son los que dan ellas. La lista de 2025 cambió un poco; cada motivo cuenta en el mismo grupo que en 2018.",
     ] },
     { id: "comprobaciones", title: "Comprobaciones", blocks: [
@@ -179,8 +180,9 @@ const en: MethodsText = {
       "Children per woman and average age are INE’s official figures. We work out the percentage of births to mothers born abroad from the microdata, by where the mother lives.",
     ] },
     { id: "querer", title: "Wanting and having", blocks: [
-      "The survey asks how many children women would like, or would have liked, to have. The question is comparable in 1999, 2018 and 2025; in 1985 it was a different one, and we don’t use it. These are women aged 18 to 49.",
-      "The difference between wanting and having is measured at ages 40 to 49, among women born in Spain and with their children adjusted to the register, in the same way in all three surveys.",
+      "The survey asks how many children women would like, or would have liked, to have. The question is comparable in 1999, 2018 and 2025; in 1985 it was a different one, and we don’t use it.",
+      "We compare the children wanted and had by women aged 40 to 49 born in Spain. The number they have is adjusted in all three surveys. The 1999 survey records too few women without children, so we adjust it to the 2011 census, which covers the same birth years. The 2018 and 2025 surveys are adjusted to the register.",
+      "The adjustment gives some women more weight than others, so it also changes the average number of children they want a little.",
       "The reasons are the ones women give. The 2025 list changed slightly; each reason counts in the same group as in 2018.",
     ] },
     { id: "comprobaciones", title: "Checks", blocks: [

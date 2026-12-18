@@ -3,11 +3,11 @@ import { useLang, useT } from "../i18n";
 import { fill } from "../lib/tokens";
 import { Explains, Rich, type Part } from "./Mark";
 
-export function FigureHead({ title, dek, points, explains }: { title: string; dek: string; points?: string[]; explains?: Part[] }) {
+export function FigureHead({ title, dek, points, explains }: { title?: string; dek: string; points?: string[]; explains?: Part[] }) {
   const lang = useLang();
   return (
     <div className="head">
-      <h3>{fill(title, lang)}</h3>
+      {title && <h3>{fill(title, lang)}</h3>}
       <p className="dek"><Rich text={dek} /></p>
       {points && <ul className="points">{points.map((p) => <li key={p}><Rich text={p} /></li>)}</ul>}
       {explains && <Explains parts={explains} />}
@@ -15,10 +15,10 @@ export function FigureHead({ title, dek, points, explains }: { title: string; de
   );
 }
 
-/** A highlighted box for the one idea a chart needs explained first. */
-export function Callout({ title, text }: { title: string; text: string[] }) {
-  const lang = useLang();
-  return <div className="callout" role="note" aria-label={fill(title, lang)}><p className="callout-title">{fill(title, lang)}</p>{text.map((p) => <p key={p}><Rich text={p} /></p>)}</div>;
+/** A highlighted box for the one idea a chart needs explained first. With `heads`, it opens the figure and stands in for its title. */
+export function Callout({ title, text, heads }: { title: string; text: string[]; heads?: boolean }) {
+  const lang = useLang(), Title = heads ? "h3" : "p";
+  return <div className="callout" role="note" aria-label={fill(title, lang)}><Title className="callout-title">{fill(title, lang)}</Title>{text.map((p) => <p key={p}><Rich text={p} /></p>)}</div>;
 }
 
 /** A longer explanation, folded until the reader asks for it. */
